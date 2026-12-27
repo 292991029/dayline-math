@@ -1,0 +1,15 @@
+期号,月份,公告编号,落款日,采用披露日,引进全机型,退出全机型,机队总数,C919引进,C919退出,C919自有,C919融资租赁,C919经营租赁,C919总数,原件,备注
+M0,2024-12,临2025-004,2025-01-15,2025-01-16,10,2,804,1,0,4,6,0,10,https://static.cninfo.com.cn/finalpage/2025-01-16/1222342795.PDF,仅用月末存量
+M1,2025-01,临2025-016,2025-02-17,2025-02-18,6,2,808,0,0,4,6,0,10,https://static.cninfo.com.cn/finalpage/2025-02-18/1222558807.PDF,
+M2,2025-02,临2025-019,2025-03-17,2025-03-18,5,1,812,0,0,4,6,0,10,https://static.cninfo.com.cn/finalpage/2025-03-18/1222820948.PDF,
+M3,2025-03,临2025-029,2025-04-15,2025-04-16,4,0,816,0,0,4,6,0,10,https://global.ceair.com/global/static/AboutChinaEasternAirlines/intoEasternAirlines/InvestorRelations/announcement/ShanghaiExchangeReleased/shExcReleased2025/202504/P020250416310405398198.pdf,正文来自东航官网。采用同号公告归档日
+M4,2025-04,临2025-035,2025-05-15,2025-05-16,1,3,814,0,0,4,6,0,10,https://static.cninfo.com.cn/finalpage/2025-05-16/1223554802.PDF,
+M5,2025-05,临2025-039,2025-06-16,2025-06-17,4,4,814,0,0,4,6,0,10,https://static.cninfo.com.cn/finalpage/2025-06-17/1223886971.PDF,
+M6,2025-06,临2025-050,2025-07-15,2025-07-16,4,2,816,1,0,4,7,0,11,https://static.cninfo.com.cn/finalpage/2025-07-16/1224176539.PDF,
+M7,2025-07,临2025-057,2025-08-15,2025-08-16,2,4,814,0,0,4,7,0,11,https://static.cninfo.com.cn/finalpage/2025-08-16/1224497605.PDF,
+M8,2025-08,临2025-064,2025-09-15,2025-09-16,4,,818,0,,4,7,0,11,https://static.cninfo.com.cn/finalpage/2025-09-16/1224659556.PDF,正文未单列退出。两处空白不作已报零
+M9,2025-09,临2025-067,2025-10-15,2025-10-16,4,2,820,0,0,4,7,0,11,https://dataclouds.cninfo.com.cn/shgonggao/2025/2025-10-16/147ee843a9a411f0bb23fa163e957f7a.pdf,
+M10,2025-10,临2025-075,2025-11-17,2025-11-18,4,2,822,0,0,4,7,0,11,https://static.cninfo.com.cn/finalpage/2025-11-18/1224809085.PDF,
+M11,2025-11,临2025-080,2025-12-15,2025-12-16,5,2,825,2,0,4,9,0,13,https://static.cninfo.com.cn/finalpage/2025-12-16/1224877211.PDF,
+M12,2025-12,临2026-002,2026-01-15,2026-01-16,5,4,826,1,0,4,10,0,14,https://static.cninfo.com.cn/finalpage/2026-01-16/1224935260.PDF,
+M13,2026-01,临2026-008,2026-02-13,2026-02-14,0,1,825,0,0,4,10,0,14,https://www.ceair.com/global/static/AboutChinaEasternAirlines/intoEasternAirlines/InvestorRelations/announcement/ShanghaiExchangeReleased/shExcReleased2026/202602/P020260213612158372881.pdf,披露日见上海证券报2026-02-14。用于下一截面回验

@@ -1,0 +1,955 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\usepackage[hidelinks,unicode]{hyperref}
+\newtheoremstyle{result}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt plus 0.5pt}
+\linespread{1.11}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{10pt plus 2pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}\LARGE\@title\par\end{center}}
+\makeatother
+\title{\bfseries Worst-Case Observation Thresholds for Portfolio Drawdown with Unequal Share Counts and the Option to Keep the Original Basket}
+\hypersetup{pdftitle={Worst-Case Observation Thresholds for Portfolio Drawdown with Unequal Share Counts and the Option to Keep the Original Basket}}
+\linespread{1.075}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose we know each stock's initial, high, low and final prices and a constraint on the original portfolio's maximum drawdown. How much can hindsight help in choosing a portfolio? We allow the original basket or the replacement of any one holding by its initial value in cash. Over synchronous price paths consistent with the summary, we compare the worst maximum drawdown under advance selection with that under retrospective selection. How many interior observations guarantee equality? With arbitrary positive integer monetary steps, the least uniform threshold for three stocks is eight whether the original drawdown is capped or specified exactly. For $n\ge3$, an interval order merges drawdown pairs and shared extrema give the upper bound $2n+3$. A two-layer integer construction shows that this bound is sharp for every $n\ge4$ under a cap. With exact drawdown the threshold drops to $10$ for four stocks and equals $2n+3$ for $n\ge6$. The remaining five-stock threshold is either $12$ or $13$.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad maximum portfolio drawdown, OHLC summaries, worst-case analysis, interval orders, integer lattice constructions
+
+\noindent\textbf{MSC 2020}\quad 90C27, 06A07, 91G10
+
+\section{Introduction and model}
+
+Consider three holdings, each worth 10 at both endpoints, with a high of 12 and a low of 8. There are only two observations in between, so each holding must attain its two extrema in those rows, in some order. The original portfolio's maximum drawdown is known to be exactly $1/8$. A drawdown measures the fractional fall from an earlier value to a later one, possibly across several observations.
+
+How many holdings are at their highs at the first interior observation? For counts of 0, 1, 2 and 3 the respective maximum drawdowns are $1/5,1/15,1/8,1/3$. Exactly two stocks must therefore peak first, and the portfolio values are $30,32,28,30$. Replace either of those two holdings by 10 in cash and the changes in the remaining holdings cancel. The drawdown vanishes. Replacing the one that reaches its low first instead gives $30,34,26,30$ and a drawdown of $4/17$.
+
+Someone who sees the table can always choose a portfolio with zero drawdown. The summary alone does not identify the stock that reaches its low first. For any replacement chosen in advance, some compatible order makes that replacement the worst choice. Keeping the basket minimizes the worst loss at $1/8$. This gap measures the worst-case value of the missing timing information. Retrospective selection is a benchmark and assumes no ability to trade at an earlier price.
+
+More interior observations can accommodate adverse peak--trough pairs for different choices on one path. Even hindsight then cannot evade a common loss threshold on that path. We ask for the smallest observation count that always suffices. In the three-stock example of Section \ref{sec:three}, four interior rows suffice to attain the worst drawdown of each choice separately, yet at least eight are needed to force all choices to the common threshold at once.
+
+Section 6.1 of Proietti's working paper \cite{proietti} uses highs and lows of a single asset to bound drawdown at the close. Work on component summaries \cite{ohlc} studies bounds and attainable drawdowns for a fixed portfolio. Here every alternative's peak and trough must respect the original basket's drawdown constraint, and all alternatives must share a limited number of observations. We first use an interval order to place prescribed pairs on one path \cite{kt}. We then use the monetary step sizes of the holdings to decide when several extrema can share a row.
+
+\subsection{Notation and objectives}
+
+The increment in the value of holding $i$ above its low lies in $\{0,w_i,\ldots,W_i\}$, where $w_i$ is a positive integer and $W_i$ a nonnegative multiple of it, $1\le i\le n$. With 100 shares per lot and a price tick of one cent, $w_i$ is the lot count and values are in currency units. Repetitions and jumps are allowed. The times of the highs and lows are unspecified. Write $b>0$ for the all-low value and $o,c$ for the initial and final increment vectors. The original basket and the alternative replacing holding $i$ by cash from the first row have values
+\begin{equation}\label{eq:values}
+ A(x)=b+\sum_{i=1}^n x_i,\quad B_i(x)=A(x)-x_i+o_i,\quad O=A(o),\quad C=A(c).
+\end{equation}
+On a path $X=(x^0,\ldots,x^{m+1})$ with $m$ interior observations, let
+\begin{equation}\label{eq:d}
+ D(V;X)=\max_{0\le p\le q\le m+1}\left(1-\frac{V(x^q)}{V(x^p)}\right).
+\end{equation}
+Fix $d\in[0,1)$. A compatible path goes from $o$ to $c$, attains both specified extrema in every column, and satisfies $D(A;X)\le d$ in the capped model or $D(A;X)=d$ in the exact model. Write $\mathcal X_m$ for these paths and $\mathcal V=\{A,B_1,\ldots,B_n\}$ for the valuations. When $\mathcal X_m\ne\varnothing$, define the worst losses for advance and retrospective selection by
+\begin{equation}\label{eq:fg}
+ F_m=\min_{V\in\mathcal V}\max_{X\in\mathcal X_m}D(V;X),\qquad
+ G_m=\max_{X\in\mathcal X_m}\min_{V\in\mathcal V}D(V;X).
+\end{equation}
+Over all finite compatible paths put $a=\max_X D(A;X)$ and $U_i=\max_X D(B_i;X)$. Only finitely many rows and pairs exist, so these maxima are attained for compatible summaries. The capped model may have $a<d$. Put
+\begin{equation}\label{eq:band}
+\begin{aligned}
+ r&=1-a,\quad \lambda=rO,\quad \mu=C/r,\quad \Delta=\mu-\lambda,\\
+ \theta&=\min\{a,U_1,\ldots,U_n\},\qquad I_i=W_i-o_i,\qquad J_i=W_i-c_i .
+\end{aligned}
+\end{equation}
+On the left of \eqref{eq:fg}, each valuation can have its own worst path. On the right, a single path must test every valuation. The opening example has $F_2=1/8$ and $G_2=0$. On any path the minimum loss is bounded above by the loss of each fixed choice. Maximizing over paths and then minimizing over choices gives $G_m\le F_m$. Allowing unrestricted lengths can only increase each individual worst loss, hence $F_m\le\theta$.
+
+It therefore suffices to find a compatible path of at most $m$ interior observations on which the original basket attains $a$ and every $B_i$ attains at least $\theta$. Repeating the initial row changes neither extrema nor drawdowns. Padding to the specified length thus gives $G_m=F_m=\theta$. Individual worst losses may differ. The construction need only bring every choice up to a common threshold.
+
+\subsection{Main results}
+
+For either model the uniform threshold is the least integer $m_0$ such that $F_m=G_m$ for every $m\ge m_0$ and every summary compatible at that length. Intervals in Table \ref{tab:bounds} give lower and upper bounds. Endpoints are excluded.
+\begin{table}[htbp]
+\centering
+\caption{Least uniform thresholds for arbitrary positive integer steps}\label{tab:bounds}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Stocks & Drawdown cap & Exact drawdown \\
+\midrule
+$n=3$ & $8$ & $8$ \\
+$n=4$ & $11$ & $10$ \\
+$n=5$ & $13$ & $[12,13]$ \\
+$n\ge6$ & $2n+3$ & $2n+3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+For four stocks, specifying the drawdown exactly saves one observation. Every path must then contain a pair attaining the original drawdown. A row can be saved if that pair also supplies an extremum or meets the threshold for an alternative. With six or more stocks, even after reserving the mandatory pair, two different alternatives can each require two additional rows.
+
+Section \ref{sec:merge} gives the merging lemma and column-wise row bounds. Section \ref{sec:three} determines the threshold for three stocks. Section \ref{sec:general} proves the general bound and sufficient conditions for saving one row. Section \ref{sec:large} constructs two integer layers that force the extra row under a cap for four or more stocks. Appendices \ref{app:exactfour} and \ref{app:exactn} prove the four-stock upper bound and the lower bound for six or more stocks in the exact model.
+
+\section{Merging interval orders and counting rows by column}\label{sec:merge}
+
+First reduce the original portfolio's path constraint to restrictions on pairs of rows. Comparing the initial row with any row $x$ gives $A(x)\ge rO$. Comparing that row with the final row gives $rA(x)\le C$. Every compatible path therefore stays in the band $\lambda\le A(x)\le\mu$, with $\mu\ge O$ since $C\ge rO$. An in-band pair $x\to y$ is admissible exactly when $rA(x)\le A(y)$. It qualifies for column $i$ if also $B_i(y)\le(1-\theta)B_i(x)$.
+
+Simply concatenating admissible pairs can fail. A peak in an early pair and a low trough in a later pair could create a larger drawdown. The next lemma interleaves rows from different pairs to avoid such comparisons.
+
+\begin{lemma}[Interval-order merging]\label{lem:merge}
+Any finite family of admissible pairs and single in-band rows can be ordered into a path respecting the original drawdown bound $a$ and each prescribed pair order. Interior occurrences for distinct pairs are counted separately. Quotes may repeat. An initial peak or a final trough may use the fixed endpoint directly.
+\end{lemma}
+\begin{proof}
+The intervals $[rA(x),A(x)]$ define an interval order. This is the singleton and disjoint-pair case of Lemma 5.4 of Kierstead and Trotter \cite{kt}. For a direct proof add two kinds of edges among interior occurrences. Insert $u\to v$ whenever $A(u)<rA(v)$, and insert the prescribed edges $x_i\to y_i$. The first relation is transitive and acyclic. The prescribed edges have disjoint interior endpoints. Contracting consecutive first-kind edges on any cycle would leave alternating edges with
+\[
+ rA(x_i)\le A(y_i)<rA(x_{i+1}).
+\]
+Peak values would strictly increase around the cycle. In a topological order, an earlier $v$ and a later $u$ satisfying $A(u)<rA(v)$ would violate the first-kind edge $u\to v$. This rules out excess drawdown even between a peak and a trough selected for different alternatives. The band conditions allow the fixed endpoints to be restored.
+\end{proof}
+
+Inserting the required column extrema and a pair with $A(Y)=rA(X)$ for the original basket ensures compatibility. Reserve two rows for this equality pair throughout. If $\theta=0$, one high and one low per column suffice in addition. Henceforth $0<\theta\le a<1$, so $0<r<1$ and $\Delta\ge aO>0$. If $W_i=0$, then $B_i=A$ and the equality pair already covers it. We count only nonconstant columns below.
+
+For column $i$ choose a qualifying pair. Its peak is free if initial and its trough free if final. Each other endpoint costs one row. Add one row for each column extremum missing from the pair and the fixed endpoints. Write $q_i$ for the minimum such cost and call a column with $q_i=3$ a three-row column.
+
+Costs count occurrences. The same quote can be copied to different positions. To save an occurrence by sharing a row, we must also preserve the ordering requirements of the prescribed pairs.
+
+\begin{lemma}[Column costs and two constructions]\label{lem:fee}
+Every column has $q_i\le3$. A three-row column admits at least one of the following constructions. In a low supplement, a fixed endpoint or the qualifying trough supplies the column high and one adds the low. In a high supplement, a fixed endpoint or the qualifying peak supplies the low and one adds the high.
+\end{lemma}
+\begin{proof}
+If a fixed endpoint supplies an extremum we are done. Otherwise take a qualifying pair $x\to y$. Lowering $x_i$ or raising $y_i$ preserves both values of $B_i$ and relaxes admissibility. If the peak can reach the low or the trough the high within the band, the claim follows. Otherwise decrease the peak coordinate to its lowest admissible level, giving $x'$ with
+\[
+ A(x')<\lambda+w_i,\qquad A(y)-y_i+W_i>\mu .
+\]
+Every in-band high row $H$ of this column satisfies $B_i(H)=A(H)-I_i\le\mu-I_i<B_i(y)$. If it can follow $x'$, we obtain a low supplement. Otherwise $I_i\ge w_i$ gives
+\[
+ B_i(H)<rA(x')-I_i<r^2O+rw_i-I_i\le rO .
+\]
+The initial row followed by $H$ qualifies. Adding the low costs at most two rows in all.
+\end{proof}
+
+\begin{lemma}[Necessary conditions for three rows]\label{lem:ineq}
+If $q_i=3$, every high row $H$ and low row $L$ of the column satisfy
+\begin{equation}\label{eq:necessary}
+ A(H)>\lambda+I_i,\qquad rA(L)<C-c_i+a o_i,\qquad I_i<\Delta,\qquad w_i<\Delta .
+\end{equation}
+If a low supplement is possible, then
+\begin{equation}\label{eq:low}
+ A(L)>O,\qquad o_i>aO,\qquad 0<c_i<C-\lambda+a o_i\le\Delta .
+\end{equation}
+If a high supplement is possible, then
+\begin{equation}\label{eq:high}
+ A(H)<C,\qquad J_i>a\mu,\qquad w_i\le I_i<C-O,\qquad C>O .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If either of the first two inequalities of \eqref{eq:necessary} fails, the initial row to $H$ or $L$ to the final row gives drawdown at least $a$. One further extremum suffices, a contradiction. Also $A(H)\le\mu$ gives $I_i<\Delta$.
+
+In a low supplement, setting the peak coordinate to zero would suffice in two rows, so this is impossible and its $B_i$ value is below $\lambda+o_i$. If $A(L)\le O$, then $B_i(L)\ge\lambda+o_i$ and $rA(L)\le\lambda$. Replacing the peak by $L$ gives a contradiction. Zeroing the initial coordinate must take the value below $\lambda$, so $o_i>aO$. The final coordinate is positive, and $rA(L)>\lambda$ together with $C-\lambda+a o_i\le\Delta$ gives \eqref{eq:low}.
+
+In a high supplement, the trough cannot be raised to the high, so every high row gives a smaller $B_i$ than the trough. A high row of value at least $C$ could follow any in-band peak and replace the trough, reducing the cost to two. Raising the final coordinate to the high thus exceeds $\mu$, giving $J_i>a\mu$. Also $I_i<C-\lambda=r(\mu-O)$, so raising the initial coordinate to the high stays in the band and $O+I_i<C$. The initial row is not high, proving \eqref{eq:high}. Finally, unless the initial row is high, $w_i\le I_i<\Delta$. Otherwise a low supplement is possible and $w_i\le c_i<\Delta$.
+\end{proof}
+
+\begin{proposition}[Columns admitting only a high supplement]\label{prop:unique}
+For any number of stocks at most one three-row column admits only a high supplement.
+\end{proposition}
+\begin{proof}
+Suppose two such columns $i,k$ exist, with $I_i\ge I_k\ge w_k$. If $o_k\ge aO$, let $t=\lceil aO/w_k\rceil w_k\le o_k$, so $t<aO+w_k$. Raise $i$ to its high in the initial row and decrease $k$ by $t$ to obtain $y$ with
+\[
+ \lambda<A(y)=O+I_i-t<C,\qquad B_i(y)=O-t\le rO .
+\]
+This qualifies from the initial row and only the low remains, a contradiction. If $o_k<aO$, take $x$ to be the initial row with only $k$ raised to its high, and $y$ the initial row with $i$ high and $k$ low. By \eqref{eq:high},
+\[
+ A(x)=O+I_k\le O+I_i<C,\qquad C>A(y)=O+I_i-o_k>r(O+I_k)\ge\lambda .
+\]
+The loss of $B_i$ is $W_k\ge J_k>a\mu\ge a(O+I_k)$. The qualifying trough supplies the high of $i$, permitting a low supplement, a contradiction.
+\end{proof}
+
+\section{The sharp uniform threshold for three stocks}\label{sec:three}
+
+\begin{theorem}\label{thm:three}
+For $n=3$, the least uniform number of interior observations is eight in both models.
+\end{theorem}
+
+\subsection{Upper bound}
+
+\begin{proof}[Upper bound in Theorem \ref{thm:three}]
+Reserve two rows for the original equality pair. With a constant column, at most two other columns need three rows each. If $\sum_i q_i\le6$, direct merging also suffices. Assume $\sum_i q_i>6$. The difficulty is to supply a missing extremum for one column when the others have used their entire row allowance. Two observations help locate rows supplying extrema for two columns at once.
+
+First, if one column is fixed high and another low, and the remaining step is at most $\Delta$, an in-band row exists. Moving the free column from low to high starts no higher than $\mu$ and ends no lower than $\lambda$ by compatibility of the two fixed extrema. No step can skip the band.
+
+Second, if $o_j>aO$, zeroing column $j$ in the initial row takes the value below $\lambda$. Raise the other columns successively to their highs. Eventually the value reaches $\lambda$. The first crossing column $k\ne j$ leaves a total below $\lambda+I_k$. If this exceeds $\mu$, any in-band high of column $k$ has a smaller total. Thus $k$ qualifies from the initial row and $q_k\le2$. In particular, if the two other columns both cost three rows, then $o_j\le aO$.
+
+\textbf{Case one. A three-row column $i$ admits a low supplement.} Choose a row $L$ of minimum total among lows of $i$. Since $A(L)>O$, some $j\ne i$ has $L_j>o_j$. Write $k$ for the remaining column. Decreasing $L_j$ by one step goes below $\lambda$, so $w_j>A(L)-\lambda>aO$. Raising $L_j$ to its high instead gives a row $H$ with
+\[
+ A(H)=A(L)+W_j-L_j<\lambda+I_j .
+\]
+If $H$ is in the band, column $j$ qualifies from the initial row. If $A(H)>\mu$, then $I_j>\Delta$. Every high of $j$ qualifies from the initial row, and for $w_k\le\Delta$ one can combine a low of $i$ and a high of $j$. In either sharing case, if $q_k\le2$, two rows for the pair of $i$, one shared row, one low of $j$ and two for $k$ give six. If $q_k=3$, the second observation gives $o_j\le aO<w_j$, hence $o_j=0$. The low of $j$ is free and six still suffice.
+
+It remains to consider $I_j>\Delta,\ w_k>\Delta$. By \eqref{eq:necessary}, $q_j,q_k\le2$, so $\sum_i q_i>6$ forces $q_j=q_k=2$. Every high of $j$ qualifies from the initial row. If $o_j=0$ that single row would suffice for $j$, contradicting $q_j=2$. Hence $o_j\ge w_j>aO$.
+
+In fact $o_k=W_k$ is impossible. Otherwise take the row $Z$ with $i,k$ at their highs and $j$ at its low. It maximizes the total among all rows with $j$ at its low, at least one of which is in the band by compatibility. Using $I_i<\Delta$ gives
+\[
+ \lambda\le A(Z)=O+I_i-o_j<\lambda+I_i<\mu,\qquad B_i(Z)=O-o_j<rO .
+\]
+Thus the initial row followed by $Z$ qualifies for $B_i$ and supplies the high of $i$. Only its low remains, contradicting $q_i=3$.
+
+We must have $o_k<W_k$, giving $I_k\ge w_k>\Delta$. Since $w_i<\Delta$, combine the high of $k$ with the low of $j$ in one row. Add a high of $j$ and a low of $k$. Both highs qualify from the initial row. With three rows for $i$ this uses six rows.
+
+\textbf{Case two. Every three-row column admits only a high supplement.} Proposition \ref{prop:unique} leaves exactly one such column $i$. Choose its high row $H$ with maximum total and put $h=A(H)$ and $D=\mu-h$. By \eqref{eq:high}, $O+I_i\le h<C$ and $D>a\mu$. Some $j\ne i$ has $c_j>H_j$. Write $k$ for the remaining column. Maximality gives $w_j>D$.
+
+If $c_j\ge o_j$, zero $H_j$ to obtain $Z$. When $A(Z)\ge\lambda$, the pair from $Z$ to the final row qualifies for $B_j$ because
+\[
+ c_j-a o_j\ge r c_j\ge r(H_j+w_j)>r(H_j+D)=C-rA(Z).
+\]
+If $A(Z)<\lambda$, then $H_j>h-\lambda$ and $w_j>\mu-h$, so $c_j\ge H_j+w_j>\Delta$. Every low row $L$ of $j$ satisfies $C-rA(L)\le r\Delta<r c_j\le c_j-a o_j$ and therefore qualifies with the final row. If $w_k\le\Delta$, combine a high of $i$ and a low of $j$. If $o_k=W_k$, take the row of total $b+W_i+W_k=O+I_i-o_j<C$. It maximizes the total with $j$ at its low and thus reaches at least $\lambda$. Once the row is shared, the pair for $i$, the shared row, a high of $j$ and two rows for $k$ use six rows.
+
+This leaves $A(Z)<\lambda,\ w_k>\Delta,\ o_k<W_k$. Now $I_k>\Delta$, so every high of $k$ qualifies from the initial row. Use $w_i<\Delta$ to combine a high of $k$ and a low of $j$. This row is both a trough for $B_k$ relative to the initial row and a peak for $B_j$ relative to the final row. Add a high of $j$ and a low of $k$. With three rows for $i$ this again takes six rows.
+
+If $c_j<o_j$, then $C>O+I_i$ gives
+\[
+ c_k-o_k=C-O+o_i-c_i+o_j-c_j>J_i+(o_j-c_j)\ge w_i+w_j .
+\]
+The last two terms are positive multiples of their respective steps. Thus $I_k>\max(w_i,w_j)$ and $o_j\ge2w_j>aO$. Set $k$ high and the others low. Then $b+W_k=O+I_k-o_i-o_j<\lambda+I_k$ and this value is at most $\mu$. If it is below $\lambda$, increase only $i$ in steps. Compatibility of the low of $j$ ensures an endpoint at least $\lambda$, and $w_i<\min(\Delta,I_k)$. The first crossing yields a high of $k$ qualifying from the initial row.
+
+If $w_j\le\Delta$ or $o_j=W_j$, combine a high of $i$ with a low of $k$ as before, adding the pair of $i$, a high of $k$ and two rows for $j$. Otherwise $w_j>\Delta,\ o_j<W_j$, so every high of $j$ qualifies from the initial row. Use $w_i<\Delta$ to combine a high of $j$ with a low of $k$. Add a low of $j$, a high of $k$ and the three rows of $i$. Both counts are six.
+
+In every case a shared row belongs to at most one prescribed pair with both endpoints interior. Other requirements using the initial peak or the final trough add no ordering edge between interior rows. Include the original equality pair separately and apply Lemma \ref{lem:merge}.
+\end{proof}
+
+\subsection{Why seven rows fail}
+
+\begin{proof}[Lower bound in Theorem \ref{thm:three}]
+Set all lows to 2.00, hold 100, 100 and 200 shares, and take highs of 2.20, 2.20 and 2.10. Both endpoint price vectors are 2.12, 2.12 and 2.06. Thus
+\[
+ b=800,\quad w=(1,1,2),\quad W=(20,20,20),\quad o=c=(12,12,12),\qquad d=39/839 .
+\]
+The original basket ranges from 800 to 860. A loss of 40 or more exceeds the bound, so attaining $d$ forces a drop from 839 to 800. Each $B_i$ ranges from 812 to 852. Qualifying requires a drop from 852 to 812, since any smaller decline gives at most $39/851<d$. The other two columns move from their highs to their lows, while the designated column rises by at least one. Each peak has exactly two high coordinates and each trough exactly two low coordinates. The six rows are distinct. Peak totals are at least 840 and trough totals lie between 801 and 820. None can serve the original equality pair, and neither fixed endpoint can supply any of the eight requirements.
+
+In the following eight rows the first pair realizes equality and the next three pairs serve the three alternatives in order.
+\begin{equation}\label{eq:eight}
+\begin{aligned}
+ &(19,0,20),\ (0,0,0),\qquad (0,20,20),\ (20,0,0),\\
+ &(20,0,20),\ (0,20,0),\qquad (20,20,0),\ (0,0,20).
+\end{aligned}
+\end{equation}
+The first pair and any one other pair supply all extrema. Padding with the initial row gives seven rows. Thus $F_7=d$, but the eight incompatible requirements give $G_7<d$.
+
+Exact drawdown precludes a complete peak and trough for at least one alternative, so $G_7\le39/851$. Delete the two rows for the second column in \eqref{eq:eight} and repeat the initial row once. The original equality pair now takes the second alternative from 851 to 812, giving equality. Under a cap, if the original basket misses equality, a loss of 39 starts at 840 or more. A smaller loss gives at most $38/838<39/840$. If equality holds, an alternative still misses its full decline. Delete the first pair, change the trough for the first column to $(1,0,0)$ and pad with the initial row. All alternatives still qualify and the original basket drops from 840 to 801. Thus $G_7=39/840$ in this model.
+\end{proof}
+
+\section{A general upper bound and conditions for saving a row}\label{sec:general}
+
+With more stocks, looking for shared rows separately may count the same extremum several times. We handle all outstanding lows together and then treat the one possible column that admits only a high supplement.
+
+Again reserve two rows for the original equality pair $X\to Y$. If $W_i=o_i=w_i$, then $Y_i$ is zero or $W_i$. In the first case the low is supplied and at most two further rows are needed. In the second case $Y_i\ge rX_i+a o_i$, hence $B_i(Y)\le rB_i(X)$ and only the low remains. Set these columns aside. Let $S$ consist of the remaining three-row columns admitting a low supplement. At most one further column costs three rows.
+
+\begin{lemma}[A common low row]\label{lem:common}
+If $S\ne\varnothing$, choose for $i\in S$ a low row $L_i$ of minimum total and put $m_i=A(L_i)$. For $k\in S$ maximizing $m_k$, we have $L_{k,i}=0$ for every $i\in S$.
+\end{lemma}
+\begin{proof}
+First, distinct $i,j\in S$ must satisfy $I_i<w_j$. Otherwise raise $i$ to its high in the initial row and reduce $j$ by $t=\lceil aO/w_j\rceil w_j\le o_j$. Since $t<aO+w_j$,
+\[
+ \lambda<O+I_i-t\le\lambda+I_i<\mu,\qquad B_i(y)=O-t\le rO ,
+\]
+where $y$ denotes the new row. This contradicts $q_i=3$. In particular, at most one column of $S$ starts below its high, since otherwise each of two steps would be strictly smaller than the other.
+
+Second, if $i\in S$ starts high and $w_i>aO$, then $rm_i>O$. Single-step columns starting high have been removed, so $o_i=W_i\ge2w_i>2aO$. Since $o_i<O$, we have $r>1/2$ and $o_i>aO/r$. If $rm_i\le O$, a copy of the initial row may follow $L_i$. Then $rB_i(L_i)=r(m_i+o_i)>O$ and two rows suffice, a contradiction.
+
+Suppose $L_{k,i}>0$ for some $i\in S$. Necessarily $i\ne k$. Decreasing one step would contradict minimality, so $w_i>m_k-\lambda\ge m_i-\lambda>aO$. If $o_i=W_i$, the second step gives $rm_i>O$. Placing $L_i$ before $L_k$ is admissible, and the loss of $B_i$ satisfies
+\[
+ m_i-m_k+L_{k,i}>m_i-\lambda>a(m_i+o_i),
+\]
+using $rm_i>O\ge\lambda+a o_i$. Two rows supply the low and the initial row supplies the high, a contradiction. If $o_i<W_i$, the first step gives $o_k=W_k$ and $w_k>I_i\ge w_i>aO$. Consequently $rm_k>O$, and \eqref{eq:necessary} gives
+\[
+ I_i<w_k\le c_k<C-rm_k+a o_k<C-O+a o_k\le\mu-O .
+\]
+Raising only $i$ to its high in the initial row therefore gives an admissible row $H$. Also $o_i\ge w_i>m_k-\lambda>O/r-\lambda>aO/r$, so $rB_i(L_i)>O=B_i(H)$. If $rm_i\le O+I_i$, then $L_i\to H$ completes the task in two rows. Otherwise $m_i-\lambda>I_i\ge w_i$, again a contradiction.
+\end{proof}
+
+\begin{lemma}[Both supplements present]\label{lem:both}
+If $S\ne\varnothing$ and another three-row column $i$ admits only a high supplement, reserving two rows per column and one additional row suffices for both classes.
+\end{lemma}
+\begin{proof}
+The first step of Lemma \ref{lem:common} only needs $i$ to cost three rows and $j\in S$, so $I_i<w_j$. Starting at the common low $L_k$, raise only column $i$. If it reaches its high without exceeding $\mu$, we have the shared row. Otherwise the last admissible level gives a row $Z$ with $A(Z)>\mu-w_i$ and $Z_j=0$ for all $j\in S$. By \eqref{eq:necessary},
+\[
+ w_j\le c_j<C-rA(Z)+a o_j<r w_i+a o_j<I_i+aO .
+\]
+If $w_j\ge aO$, raise $i$ to its high and reduce $j$ by one step in the initial row. The total $O+I_i-w_j$ lies between $\lambda$ and $O$, and $B_i$ falls to $O-w_j\le rO$, a contradiction. Thus
+\[
+ w_i\le I_i<w_j<aO\le a\mu=\mu-C\qquad(j\in S).
+\]
+Take a high supplement $x\to y$ for $i$. Raising $y_i$ to $W_i$ must exceed $\mu$, since otherwise two rows would suffice. Keep $i$ high and reduce every column in $S$ to zero one step at a time. The first return to at most $\mu$ would leave a total greater than $C$, since each step is smaller than $\mu-C$. Such a high of $i$ contradicts \eqref{eq:high}, so the value stays above $\mu$. Now decrease only $i$ in steps. Returning to the original $y_i$ gives at most $A(y)$, so a first return row $y'$ exists. As before,
+\[
+ rA(x)\le C<A(y')\le\mu,\qquad B_i(y')=B_i(y)-\sum_{j\in S}y_j\le B_i(y).
+\]
+The pair $x\to y'$ still qualifies, and its trough supplies all missing lows of $S$. Add just the high of $i$. Intermediate vectors outside the band are never inserted in the path.
+\end{proof}
+
+\begin{theorem}[General upper bound]\label{thm:general}
+For every $n\ge3$, both models satisfy $F_m=G_m=\theta$ for every $m\ge2n+3$.
+\end{theorem}
+\begin{proof}
+Reserve two rows for each of the $n'$ nonconstant columns. Proposition \ref{prop:unique} leaves at most one three-row column admitting only a high supplement. If only lows remain, Lemma \ref{lem:common} supplies them all in one row. If only one high remains, add it directly. Lemma \ref{lem:both} handles coexistence at the same extra cost. Including two rows for the original equality pair gives at most $2n'+3\le2n+3$ rows. Apply Lemma \ref{lem:merge}.
+\end{proof}
+
+\begin{proposition}[Saving one row and a restriction in the exact model]\label{prop:save}
+If there are no distinct indices $j,\ell$ with
+\begin{equation}\label{eq:gap}
+ I_j>\Delta,\qquad w_\ell>\Delta,\qquad W_\ell>0 ,
+\end{equation}
+then $2n+2$ rows suffice in both models. In particular this holds when all steps are at most $\Delta$ or all $I_j\le\Delta$. In the exact model, if all but at most one column satisfy $I_i\ge\Delta$ or $c_i-a o_i\ge r\Delta$, then $F_m=G_m$ at every compatible length.
+\end{proposition}
+\begin{proof}
+For the first assertion, if there is a constant column, the preceding count already saves two rows. Assume all columns are nonconstant. Consider sharing the high of a three-row column $i$ admitting only a high supplement with the low of $j$. If all $I_\ell\le\Delta$, raise $i$ to its high and lower $j$ to zero in the initial row. The total is $O+I_i-o_j<C$. Raise the other coordinates one step at a time to their highs. The final total reaches at least $\lambda$ and no actual increment exceeds $\Delta$, so some row is in the band. If $I_j>\Delta$, all other active steps are at most $\Delta$ by hypothesis. Start the other coordinates at zero with total at most $\mu$ and argue as before.
+
+If $S\ne\varnothing$, the common low row $L_k$ has $m_k>O$. Thus some $j$ satisfies $L_{k,j}>o_j$ and minimality gives $w_j>m_k-\lambda$. Raising that column to its high gives a total
+\[
+ m_k+W_j-L_{k,j}<\lambda+I_j .
+\]
+If admissible, this qualifies for $B_j$ from the initial row and supplies all lows of $S$. If it exceeds $\mu$, then $I_j>\Delta$, so any high of $j$ qualifies from the initial row. Fix $j$ high and all of $S$ low. Raise the other columns from their lows to their highs. The initial total is at most $\mu$, the final total is at least $m_k$ and steps are at most $\Delta$. The desired row again exists.
+
+Only the low of $j$ remains, so $q_j\le2$. If a column $i$ admits only a high supplement, share the high of $i$ with the low of $j$ by the opening argument. The only case left is $I_j\le\Delta$ with some $I_p>\Delta$. Then any high of $p$ qualifies from the initial row. Share the low of $p$ with the high of $i$ instead. All columns stay within the two-row allowance.
+
+If $S=\varnothing$, only a possible unique high supplement for $i$ remains. If some $I_j>\Delta$, use the preceding argument. Suppose all $I_j\le\Delta$. If some $j\ne i$ has $o_j>aO$, zeroing $j$ in the initial row takes the value below $\lambda$. Raise the other columns successively to their highs. The first column $p$ crossing $\lambda$ leaves a total below $\lambda+I_p\le\mu$, so it qualifies from the initial row, $q_p\le2$ and $p\ne i$. Share the low of $p$ with the high of $i$.
+
+Finally suppose $o_j\le aO$ for every $j\ne i$. Choose the high row $H$ of $i$ with maximum total $h=A(H)<C$. Some $j\ne i$ has $c_j>H_j$, hence $w_j>\mu-h>a\mu\ge aO$ and $o_j=0$. Since $c_j-rH_j\ge w_j>C-rh$, the pair from $H$ to the final row qualifies for $B_j$. Only one high of $j$ remains. Including the original equality pair gives at most $2n+2$ rows.
+
+For the second assertion, if $I_i\ge\Delta$, each high row $H$ satisfies $B_i(H)\le\mu-I_i\le\lambda$ and qualifies from the initial row. If $c_i-a o_i\ge r\Delta$, every low row $L$ satisfies $rA(L)\ge r\lambda=C-r\Delta\ge C-c_i+a o_i$ and qualifies with the final row. Both guarantees hold on every compatible path. In the exact model the original drawdown is always $a$. Take a path of the specified length maximizing the remaining alternative's loss, or any compatible path if there is no such alternative.
+\end{proof}
+
+\begin{proposition}[A common lower bound]\label{prop:uniformlower}
+For any $n\ge3$, both uniform thresholds are at least $2n+2$.
+\end{proposition}
+\begin{proof}
+Set $w_1=1$ and all other $w_i=2$, with $W_i=4$ and $o_i=c_i=2$ throughout. Take $b=1000(2n-1)$, $L=4(n-1)$ and $d=(L-1)/(b+L-1)$. Since $b>4(L-1)$, a drop of at least $L$ in the original basket gives drawdown at least $L/(b+L+4)>d$. Thus equality forces the total increment from $L-1$ to zero. Each $B_i$ must take all other columns from their highs to their lows to qualify, since otherwise its drawdown is at most $(L-1)/(b+2+L-1)<d$. The designated coordinate must then rise by at least one.
+
+Each peak therefore has just one coordinate below its high, and each trough just one above its low. Since $n\ge3$, the resulting $2n$ rows are distinct. Their total increments are at least $L$ or between 1 and 4, disjoint from the equality pair. The fixed endpoints are strictly interior and $2n<L-1$. Use the equality pair
+\[
+ (3,0,4,\ldots,4)\ \longrightarrow\ (0,\ldots,0)
+\]
+followed for each column by a pair moving that coordinate from zero to four and all others from four to zero. The original drawdown is $d$ and each alternative attains at least $L/(b+2+L)>d$. The equality pair and any one other pair supply all extrema. Thus $F_{2n+1}=d$, whereas disjointness gives $G_{2n+1}<d$.
+\end{proof}
+
+For four stocks Theorem \ref{thm:exactfour} in Appendix \ref{app:exactfour} lowers the upper bound to the common lower bound $10$ in the exact model. For $n\ge6$, Theorem \ref{thm:exactn} in Appendix \ref{app:exactn} attains the general bound $2n+3$ with short paths that all retain an equality pair. The same summary supplies a lower bound under a cap. Indeed, any capped path attaining at least $d$ for all valuations attains exactly $d$ for the original basket and hence also meets the exact constraint. We first give a direct construction under a cap.
+
+\section{A matching cap lower bound for four or more stocks}\label{sec:large}
+
+\begin{theorem}\label{thm:lower}
+For every $n\ge4$ a compatible summary with positive integer quotes and lot counts exists for which the capped model has
+\begin{equation}\label{eq:separation}
+ F_{2n+2}>G_{2n+2},\qquad F_{2n+3}=G_{2n+3}.
+\end{equation}
+Consequently the uniform threshold in this model is exactly $2n+3$.
+\end{theorem}
+
+Each alternative needs two rows in the common lower bound. To force a further extremum on its own row, split the quotes into two layers. The lower layer supplies all extrema of the large holdings and the peak and trough of the small holding's cash alternative. The low of the small holding and the equality pair for the original basket occupy three distinct rows in the upper layer. No return to the lower layer is possible.
+
+For four and five stocks finite enumeration suffices. The four-stock example allows several upper-layer vectors for the large holdings and uses parity to rule out sharing. The five-stock example uses just one such vector. From six stocks onwards an integer lattice controls the extrema of all large holdings. Under advance selection the path may depend on the choice, so we can omit either the original equality pair or the qualifying pair for the small holding's alternative.
+
+\subsection{An eleven-row certificate for four stocks}\label{sec:fourcap}
+
+The upper layer can accommodate several distinct price vectors. If the range of the fourth cash alternative on that layer is small enough, its qualifying peak and trough must both lie on the lower layer. We arrange for the original basket to have an even offset whenever the fourth price is at its low. Equality for the original basket will require two odd offsets, so these three rows must be distinct.
+
+Measure price offsets in cents from a reference price of 5.00 yuan per share. Let $q$ be the integer vector of offsets for the first three stocks and $x$ the integer offset for the fourth. Take
+\[
+\begin{aligned}
+ &|q_1|\le22,\quad |q_2|\le27,\quad |q_3|\le25,\quad 0\le x\le40,\\
+ &w=(11476,10930,12460,1),\quad T=500\sum_{j=1}^4w_j=17\,433\,500,\\
+ &v(q)=\sum_{j=1}^3w_jq_j,\quad q^*=(15,-26,9),\qquad d=\frac{20}{T+121}.
+\end{aligned}
+\]
+The opening row is $(0,0,0,40)$ and the closing row is $(q^*,2)$. We have $A=T+v(q)+x$ and $B_4=T+v(q)+40$. As $v(q^*)=100$, the opening and closing values are $T+40$ and $T+102$. Comparing every row with both endpoints under the cap $d$ and rounding to integers gives
+\[
+ 21\le A-T\le122,\qquad -19\le v(q)\le122 .
+\]
+
+The 45 possible values of $q_1$ suffice to enumerate all admissible vectors $q$. Write $z=105q_1+100q_2+114q_3$. Since $10v=1093z-5q_1-2q_3$ and $|5q_1+2q_3|\le160$, we have $z\in\{0,1\}$ with parity determined by $q_1$. Set $t=(z-105q_1)/2$. Using $50q_2+57q_3=t$ and $7(-7)\equiv1\pmod{50}$ gives
+\[
+ q_3\equiv-7t\pmod {50},\qquad q_2=(t-57q_3)/50 .
+\]
+Keeping the solutions within the stated bounds gives 21 vectors on the lower layer $z=0$. The values $-10,-8,\ldots,10$ of $v$ have multiplicities $(1,2,2,2,2,3,2,2,2,2,1)$. On the upper layer $z=1$ there are 17 vectors, with values $100,102,\ldots,118$ of $v$ and multiplicities $(1,1,2,2,2,2,2,2,2,1)$. The unique maximizers of $q_1,q_2,q_3$ and of the lower-layer value of $v$, respectively, are
+\[
+ (22,-6,-15),\quad (-4,27,-20),\quad (-10,-18,25),\quad p=(-20,21,0).
+\]
+Their negatives are the unique minimizers. These eight vectors are distinct and all lie on the lower layer.
+
+The lower layer has $A-T\le50$ and the upper layer has $A-T\ge100$. Returning to the lower layer would breach the cap. Since $19/(T+21)<d<21/(T+122)$, equality for the original basket requires a fall from $T+121$ to $T+101$. Both rows are on the upper layer and have nonzero $x$ because $v$ is even. The fourth stock can attain its low $x=0$ only on the upper layer. These three rows are distinct and neither endpoint can supply any of them.
+
+The largest possible fall in $B_4$ is 18 on the upper layer and 20 on the lower layer. To reach $d$, it must fall from $p$ to $-p$ on the lower layer. Together with the six extrema of the first three stocks this requires eight interior rows. The three upper-layer rows bring the total to at least eleven.
+
+Conversely, list the six extremal vectors of the first three stocks in any order, followed by $p,-p$. Set $x=30-v(q)$ in all eight rows. Next hold $q=q^*$ fixed and take $x=0,21,1$ in that order, followed by the closing row. The original basket is worth $T+30$ on each of the eight interior rows in the lower layer and attains the cap on the upper layer. The drawdown of $B_4$ is $20/(T+50)>d$. Each of the first three alternatives qualifies from the opening row to its stock's high, where $B_j=T+30-w_jq_j$. Deleting $p,-p$ retains equality for the original basket. Deleting the two upper rows with $x=21,1$ instead keeps all alternatives above the threshold. Both paths have nine interior rows, so padding with the opening row gives $F_{10}=d$.
+
+With ten interior rows, a fall of less than 20 in $B_4$ gives drawdown at most $19/(T+30)$. A fall of 20 requires eight lower rows and a further row for $x=0$, precluding equality for the original basket. If the original basket still falls by 20, its peak must be at least $T+122$. A smaller fall gives drawdown at most $19/(T+21)$. Both bounds with numerator 19 are strictly below $20/(T+122)$. Replacing the two rows with $x=21,1$ in the eleven-row construction by the single row $(q^*,22)$ attains the bound using the closing row as the trough. Thus
+\[
+ G_{10}=\frac{20}{T+122}<\frac{20}{T+121}=F_{10}.
+\]
+Theorem \ref{thm:general} now gives the exact uniform threshold of 11 for four stocks under a cap.
+
+\subsection{A thirteen-row certificate for five stocks}\label{sec:five}
+
+Table \ref{tab:five} gives price offsets in cents from 5.00. Denote a row by $(q,x)$, where $q$ contains the first four offsets. Let
+\[
+ T=500\sum_{i=1}^5 w_i=1\,254\,250\,000,\qquad
+ v(q)=\sum_{i=1}^4 w_iq_i,\qquad d=\frac{14}{T+65}.
+\]
+\begin{table}[htbp]
+\centering
+\caption{Synthetic five-stock summary. Prices are cent offsets from the common reference.}\label{tab:five}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Column & Lots & Initial & Low & High & Final \\
+\midrule
+1 & 296\,912 & 0 & $-36$ & 36 & $-35$ \\
+2 & 507\,401 & 0 & $-33$ & 33 & 32 \\
+3 & 1\,108\,625 & 0 & $-24$ & 24 & $-23$ \\
+4 & 595\,561 & 0 & $-34$ & 34 & 33 \\
+5 & 1 & 22 & 0 & 22 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The original value is $A=T+v(q)+x$ and the fifth alternative is $B_5=T+v(q)+22$. The initial value $T+22$, final value $T+52$ and cap $d$ impose $9\le A-T\le66$, hence $-13\le v(q)\le66$. Write $y$ for the contribution of the first three columns. For each of their $73\cdot67\cdot49=239659$ combinations the fourth coordinate must lie in
+\[
+ [-34,34]\cap
+ \left[\left\lceil\frac{-13-y}{595561}\right\rceil,
+       \left\lfloor\frac{66-y}{595561}\right\rfloor\right].
+\]
+The interval contains at most one integer. Finite integer enumeration at this step gives 32 vectors $q$ and 451 complete rows. The lower layer has 31 vectors $q$, with $-7\le v\le7$ and $9-v\le x\le22$, so $9\le A-T\le29$. The upper layer consists only of $q^*=(-35,32,-23,33)$, with $v=50$ and $0\le x\le16$, so $50\le A-T\le66$. Returning from the upper to the lower layer loses at least 21 and violates the cap. The unique maximizers are in Table \ref{tab:owners}, with negatives giving the minima.
+
+\begin{table}[htbp]
+\centering
+\caption{Lower-layer maxima and their unique four-column vectors}\label{tab:owners}
+\begin{tabular}{@{}lcr@{}}
+\toprule
+Quantity maximized & $q$ & $v(q)$ \\
+\midrule
+$q_1$ & $(36,30,-18,-10)$ & $2$ \\
+$q_2$ & $(21,33,-3,-33)$ & $-3$ \\
+$q_3$ & $(-33,-12,24,-18)$ & $-6$ \\
+$q_4$ & $(8,-14,-14,34)$ & $6$ \\
+$v$ & $(26,1,-23,29)$ & $7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first four columns require eight extremal rows and the fifth low is possible only at $(q^*,0)$. Since $14$ and $T+65$ are coprime, equality for $A$ requires a drop from $T+65$ to $T+51$, namely $(q^*,15)\to(q^*,1)$. The alternative $B_5$ is constant in the upper layer, which cannot precede the lower layer. Since $13/(T+15)<d$, qualifying requires the lower-layer transition from $v=7$ to $-7$. These thirteen requirements use distinct interior rows.
+
+In the lower layer use $x=15-v$ to maintain a total of $T+15$. Insert the eight extrema, low then high for each column, followed by $v=7,-7$. Then take $x=0,15,1$ in the upper layer and append the fixed final row. For each large holding $i$, the alternative $B_i$ loses twice the monetary half-width of that holding from low to high, giving drawdown greater than $d$. The fifth alternative attains $14/(T+29)>d$ and the original basket attains equality. Deleting $v=7,-7$ or instead the upper rows $x=15,1$ yields two eleven-row paths. Thus $F_{11}=F_{12}=d$ under a cap, and disjointness gives \eqref{eq:separation}.
+
+Table \ref{tab:fivescores} gives the exact values for this summary. With eleven rows, a loss of 14 in the original basket needs a peak at least $T+65$, adding a row to the nine mandatory extrema and leaving no room for both $v=7,-7$. One of $A,B_5$ therefore loses at most 13, and both troughs are at least $T+9$. The smaller drawdown is at most $13/(T+22)$. Attain it by omitting just the upper equality pair and changing the first interior row to $x=9-v$. With twelve rows, equality for $A$ leaves a loss of at most 13 for $B_5$. If $A$ misses equality, a loss of 14 must start at $T+66$, so $14/(T+66)$ is an upper bound. Replace the equality pair by the single upper row $x=16$ and use the final row as trough to attain it.
+
+\begin{table}[htbp]
+\centering
+\caption{Worst losses for the five-stock certificate under the two conventions}\label{tab:fivescores}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Interior rows & Capped $F_m$ & Capped $G_m$ & Exact $F_m=G_m$ \\
+\midrule
+$11$ & $d$ & $13/(T+22)$ & $12/(T+28)$ \\
+$12$ & $d$ & $14/(T+66)$ & $13/(T+28)$ \\
+$\ge13$ & $d$ & $d$ & $d$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under exact drawdown the equality pair is mandatory. With eleven rows the lower layer contains only the large-column extrema and the initial row, so $v$ lies in $[-6,6]$ and the drawdown of $B_5$ is at most $12/(T+28)$. Twelve rows can add only one extreme, and a loss of 13 requires a peak at least $T+28$. Omit $v=7,-7$ or omit only $v=7$, respectively, to attain these bounds. Each is already the largest drawdown attainable by $B_5$ alone, so advance and retrospective values coincide.
+
+\subsection{A two-layer construction for six or more stocks}
+
+We first describe the required structure. The first $n-1$ columns are large holdings. The last is a one-lot small holding with increment $x\in\{0,\ldots,4s\}$. Here $s\ge6$ is an integer monetary parameter. Put $D=20s$ and take a sufficiently large integer $T$. Set
+\begin{equation}\label{eq:layers}
+ O=T+4s,\qquad C=T+D+2,\qquad d=\frac{2s}{T+D+2s+1}.
+\end{equation}
+Temporarily compute the band using $1-d$. A path attaining equality will follow. From \eqref{eq:layers},
+\[
+ T+2s<(1-d)O<T+2s+1,\qquad
+ \frac C{1-d}=T+D+2s+2+\frac{2s}{T+D+1}.
+\]
+In the required lower layer an integer vector $t$ parametrizes $A=T+u\cdot t+x$. The linear function $u\cdot t$ attains its extrema $\pm s$ only at $\pm p$, respectively. Each large column has its own pair of parameters $\pm v$ uniquely realizing its high and low. All these pairs are distinct and disjoint from $\pm p$. The upper layer has a single parameter $t=\beta$, no large-column extrema and $A=T+D+x$. The first row is $(0,4s)$ and the last $(\beta,2)$. The band forces $x>0$ below and permits $x=0,\ldots,2s+2$ above. Since $(1-d)(T+D)>T+5s$, no upper row may precede a lower row.
+
+A drop of $2s-1$ or less in the original basket falls short of $d$, while a drop of $2s+1$ or more exceeds it, since
+\[
+ \frac{2s-1}{T}<d<\frac{2s+1}{T+D+2s+2}.
+\]
+Equality therefore requires the upper-layer transition from $x=2s+1$ to $x=1$. The small alternative $B=A-x+4s$ is constant above and equals $T+4s+u\cdot t$ below. It qualifies only by moving from $p$ to $-p$. Including the large-column extrema and the small low $(\beta,0)$ requires at least
+\[
+ 2(n-1)+2+2+1=2n+3
+\]
+distinct interior rows. Conversely, insert all large-column extrema in the lower layer with low before high in each column, followed by $p,-p$. In each row choose $x=3s-u\cdot t$ for a constant total $T+3s$. For a large monetary half-width $h\ge s$ the corresponding alternative attains at least $2h/(T+3s+h)>d$, while the small alternative attains $2s/(T+5s)>d$. Insert $x=0,2s+1,1$ in the upper layer before the final row. The loss from the initial row to the lower layer is only $s$ and the original basket attains equality above.
+
+Omit $p,-p$ or the upper equality pair to obtain two paths of $2n+1$ rows. The former preserves original equality and the latter qualifies every alternative. Padding gives $F_{2n+2}=d$, while disjointness and finiteness force $G_{2n+2}<d$. The second short path omits original equality, preventing transfer to the exact model.
+
+\subsection{Linear forms for the large columns and their integer realization}\label{sec:lattice}
+
+It remains to ensure that the two layers exhaust the in-band quotes. First assign distinct unique maximizers to linear forms on a lower-dimensional integer parameter set. Then turn those forms into price offsets. The key is to exclude spurious integer quotes. An integer left inverse provides integer parameters for every integer quote in the chosen real subspace, while positive lot counts keep all quotes outside the subspace far from the band.
+
+First suppose $n\ge8$. Choose an even $s\ge6$ with $n=s+2$ or $s+3$. Set the lattice dimension $k=s$ and $\beta=\mathbf1$. Require $t\in\mathbb Z^k$ and integral $z=\sum_jt_j/s$. Free coordinates $y=(t_1,\ldots,t_{k-1},z)$ give $t_k=sz-\sum_{j<k}t_j$. Under $|t_j|\le1$, the only possibilities are the zero-sum lower layer, $t=\mathbf1$ or $t=-\mathbf1$.
+
+Among the $\binom{s}{s/2}/2\ge s+3$ pairs of balanced sign vectors reserve $\pm u,\pm\sigma$ and set $p=u$. Assign distinct remaining pairs $\pm v_i$ to the first $s$ columns, oriented by $v_{i,i}=\sigma_i$. For $n=s+3$ reserve a further pair $\pm v_*$. The count is 10 at $s=6$ and at least doubles every two dimensions. With $Q=20s$ define
+\begin{equation}\label{eq:forms}
+ g_i(t)=Q\sigma_i t_i+v_i\cdot t\quad(1\le i\le s),\qquad
+ g_{s+1}=-\sum_{i=1}^s g_i,\qquad g_{s+2}(t)=v_*\cdot t .
+\end{equation}
+Use the last form only for an extra column. The coefficient signs of the first $s$ forms are the corresponding $v_i$, and those of the balancing column are $-\sigma$. Each form is uniquely maximized at its sign vector, and the extra column at $v_*$. Minima follow by symmetry. If $M=\max_j|t_j|\ge2$, a coordinate attaining it gives absolute value at least $(Q-s)M>Q+s$, outside its half-width. Even perturbing each coefficient by less than one leaves $(Q-2s)M>Q+2s$. Only finitely many strict comparisons remain in the box, so sufficiently small perturbations preserve all conclusions.
+
+Write the forms as an integer matrix $G$ in coordinates $y$, of size $(n-1)\times k$. Its first $k$ rows are invertible by strict diagonal dominance before the invertible coordinate change. A positive vector $a_0$ satisfies $G^\mathsf T a_0=0$. Without the extra column use all ones. Otherwise fix the balancing weight at one, give the extra column a small positive weight, and solve for the first $k$ weights. Continuity preserves a positive solution under sufficiently small perturbations.
+
+Use integer Euclidean elimination below successive diagonal entries to obtain a unimodular $P_0$ such that $P_0G$ has a triangular upper block of order $k$ and zeros below. Let $J$ have the identity matrix in rows 2 through $k+1$ and zeros elsewhere. For a sufficiently large positive integer $N$ put
+\begin{equation}\label{eq:lift}
+ M_0=NG+P_0^{-1}J .
+\end{equation}
+Rows 2 through $k+1$ of $P_0M_0$ are upper triangular with unit diagonal, so $M_0$ has an integer left inverse. The normalized matrix $M_0/N$ is sufficiently close to $G$ to preserve the strict properties. For each large column define its symmetric range of cent offsets by the extrema of the corresponding coordinate of $M_0y$ on the finite parameter set.
+
+Write $q$ for the vector of large-column quote offsets. The integer left inverse gives an integer vector $e$ with $e^\mathsf T M_0y=u\cdot t+Dz$. Rational approximation within the left null space followed by clearing denominators yields a positive integer vector $k_0$. In codimension one use $k'=k_0$. In codimension two choose an independent integer relation $\ell$ and let $k'=Kk_0+\ell$. On the finite quote box take $K>\max_q|\ell\cdot q|$ large enough that $k'$ is strictly positive. Then $k'\cdot q=0$ holds exactly when both relations vanish.
+
+Take large lot counts $w=Rk'+e$ with $R>\max_q|e\cdot q|+D+10s+10$ an integer large enough that every count is at least $s$. Use a sufficiently large integer $P$ cents as both the common central price for the large holdings and the low for the small one. Then $T=P(1+\sum_i w_i)$ and $A=T+w\cdot q+x$. All prices are positive integers. If $k'\cdot q\ne0$, its magnitude is at least one, forcing the absolute deviation from $T$ to be at least $R-|e\cdot q|-4s$, outside the band. Thus $q$ belongs to the real column space of $M_0$, and the integer left inverse yields unique integer coordinates $y$. After excluding parameters outside the box, $t=-\beta$ gives at most $T-D+4s$, below the band. Precisely the two required layers remain.
+
+\subsection{Parameters for six and seven stocks}
+
+In these two cases fix the monetary parameter $s=8$ and take the lattice dimension $k=n-2$. The half-width vector $\beta$ is $(1,1,1,2)$ for six stocks and $(1,1,1,1,1)$ for seven. Both satisfy $\sum_j\beta_j=5$. Require integral $z=\sum_j t_j/5$ and $|t_j|\le\beta_j$. Outside the zero-sum lower layer only $\pm\beta$ remain. Set $f(v)_j=2v_j/\beta_j$ and let the last two entries of $\sigma$ be minus one and the rest one. Using the distinct vector pairs in Table \ref{tab:small}, take
+\begin{equation}\label{eq:small}
+ u=f(p),\qquad g_i(t)=100\sigma_i t_i+f(v_i)\cdot t\quad(1\le i\le k),\qquad
+ g_{k+1}=-\sum_{i=1}^k g_i .
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters for six and seven stocks. The balancing column is $g_{k+1}$.}\label{tab:small}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Parameter & Six stocks & Seven stocks \\
+\midrule
+$v_1$ & $(1,-1,-1,1)$ & $(1,-1,-1,0,1)$ \\
+$v_2$ & $(-1,1,-1,1)$ & $(-1,1,-1,0,1)$ \\
+$v_3$ & $(-1,0,-1,2)$ & $(-1,-1,1,0,1)$ \\
+$v_4$ & $(0,1,1,-2)$ & $(-1,0,1,-1,1)$ \\
+$v_5$ & --- & $(-1,0,1,1,-1)$ \\
+Balancing maximizer & $(-1,-1,1,1)$ & $(0,-1,-1,1,1)$ \\
+$p$ & $(-1,-1,0,2)$ & $(-1,-1,0,1,1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Direct substitution involves only 27 and 53 vectors satisfying the divisibility condition in the two boxes. In order of the first $k$ columns, the balancing column and $u\cdot t$, the maxima and their gaps to the next values are
+\[
+\begin{aligned}
+ n=6:\quad &(107,107,108,208,402,8),\qquad (3,3,2,2,6,2),\\
+ n=7:\quad &(108,108,108,108,108,394,8),\qquad (2,2,2,2,2,4,2).
+\end{aligned}
+\]
+The unique maximizers are precisely those in Table \ref{tab:small}, the minimizers their negatives, and $u\cdot\beta=0$. If $L=\max_j |t_j|/\beta_j>1$, then $L\ge3/2$. A coordinate $i$ attaining the largest ratio satisfies $|g_i(t)|\ge L(100\beta_i-10)>100\beta_i+10$, beyond its in-box half-width. The first $k$ rows are still strictly diagonally dominant and the balancing column gives a positive relation. Thus the small perturbation, integer left inverse and positive lot construction of Section \ref{sec:lattice} apply. Together with Theorem \ref{thm:general} this proves Theorem \ref{thm:lower}.
+
+\section{Finite examples and numerical checks}
+
+The three-stock lower example admits 4,851 possible single rows. Enumerating admissible pairs after projection onto the original and each alternative value, then lifting back to rows, gives disjoint role sets of sizes 130, 1, 20, 20, 20, 20, 10 and 10. Of 8,000 random small grids, 2,447 were compatible. With step sizes and step counts in each column equal to one or two and $b=100\sum_i w_i$, we identified column permutations and applied necessary tests for original equality and attainable extrema. Of 98,639 surviving inputs, 98,600 were compatible. Each compatible instance yielded a path of at most eight interior rows, checked by all ordered pairs.
+
+A peak for one valuation may serve as a trough for another. Take $w=(6,35,53)$, $W=(12,210,212)$, $b=9400$, $o=(6,35,159)$, $c=(0,105,106)$ and $d=1/4806$. There are just 7 in-band quotes. Checking all pairs gives $\theta=1/4809$ and $(q_1,q_2,q_3)=(3,2,2)$. The only qualifying pair for the first column runs from $X=(0,0,212)$ to $Y=(0,210,0)$. The first-column high with largest total is $H=(12,35,159)$. Zeroing its second coordinate takes it below the band. This is the crossing case $c_j\ge o_j$ of Section \ref{sec:three}, with $i=1,j=2,k=3$.
+
+Row $X$ supplies both the third high and the second low. From the initial row to this row, $B_3$ falls from 9600 to 9559. From this row to the final row, $B_2$ falls from 9647 to 9541. The path $o,H,X,Y,c$ also takes $A$ from 9612 to 9610 and $B_1$ from 9618 to 9616. Three interior rows are minimal because the first high must occur outside its unique qualifying pair.
+
+Two further cases use $w=(8,35,36)$, $W=(24,140,144)$, $b=7900$, $o=(16,70,36)$, $c=(c_1,35,108)$ and $d=1/2011$. At $c_1=0,8$ the separate costs are $(3,2,2)$. An independent breadth-first search appended one row at a time, recording running peaks, attained targets and observed extrema. Both cases had common target $1/2015$ and a shortest witness of three rows.
+
+For four stocks we compare the congruence calculation with all $45\cdot55\cdot51=126225$ triples. Of the $651^2=423801$ ordered pairs on 651 full rows, 322618 are legal. There are 17 equality pairs for the original basket and 245 qualifying pairs for the fourth alternative. The eleven sets of eligible rows are pairwise disjoint.
+
+The five-stock certificate checks 451 rows and $451^2=203401$ ordered pairs. Explicit matrices with integer left inverses provide additional checks for six, seven and eight stocks. At $N=100$, an integer perturbation of magnitude at most one per entry in the free-coordinate matrix and a Bézout identity for maximal minors give a left inverse. The parameter bounds were checked separately. The resulting 419, 835 and 1,707 admissible rows were tested in all ordered pairs, verifying 15, 17 and 19 disjoint requirements, two short paths and the full path. The finite certificates may use perturbations different from the existence construction in \eqref{eq:lift}.
+
+For exact drawdown the six- and seven-stock instances in Appendix \ref{app:exactn} have 156 and 229 full rows. We check all $156^2=24336$ and $229^2=52441$ ordered pairs and verify every time comparison on two short paths and a simultaneous construction in each case.
+
+\section{Conclusions and open questions}
+
+Component summaries omit the timing of gains and losses across holdings. With two interior rows in the opening example, hindsight reduces the worst loss from $1/8$ to zero. With three stocks and at least eight interior observations, every compatible summary admits a common path containing the necessary extrema and qualifying pairs for all choices. Hindsight then has no worst-case advantage. Particular paths can still favor one choice over another.
+
+With only a cap on the original drawdown, the threshold is exactly $2n+3$ for four or more stocks. A single row can decide mathematical equality even when the loss difference is small. At ten interior rows the four-stock example gives a gap of just $20/[(17\,433\,621)(17\,433\,622)]$. For five stocks at twelve rows it is $14/[(T+65)(T+66)]$, with $T$ the baseline value in that example. The constructions also use highly unequal holdings and give no estimate of investment losses.
+
+Specifying the drawdown exactly changes the answer for four stocks. In Section \ref{sec:fourcap} the short path for the fourth alternative omits the equality pair on the upper layer. With that pair mandatory, Appendix \ref{app:exactfour} shows that ten observations always suffice. For six or more stocks, two distinct alternatives can require separate pairs of observations. Each can meet the target on a short path retaining an equality pair, yet no short path can meet every target at once.
+
+Only the five-stock case with exact drawdown remains open. Proposition \ref{prop:uniformlower} gives twelve as a lower bound and Theorem \ref{thm:general} gives thirteen as an upper bound. By Appendix \ref{app:f4count}, a strict gap at twelve requires exactly three or four columns with steps exceeding the band width. In exactly two or three of these columns the increase from the opening to the high exceeds that width. In all other columns it does not. Four columns exceed the latter bound in Section \ref{sec:five}, so that example cannot close the gap.
+
+\clearpage
+\appendix
+\section{The exact-drawdown threshold for four stocks}\label{app:exactfour}
+
+\begin{theorem}\label{thm:exactfour}
+For $n=4$ under exact drawdown, the least uniform threshold is $10$ interior observations.
+\end{theorem}
+
+Proposition \ref{prop:uniformlower} gives the lower bound. For the upper bound it usually suffices to share a row between two extrema. The difficult case has three steps larger than the width of the band. If sharing still fails, fixing the fourth column at the missing extremum leaves an open interval containing no attainable total. We will construct a total in this interval by integer translations in the other three columns.
+
+\subsection{A reduction for general portfolios and the remaining four-stock case}\label{app:f4count}
+
+For now let $n\ge4$. Suppose that, under exact drawdown, $F_m>G_m$ at a compatible length $m\ge2n+2$. Define
+\[
+ T=\{s:W_s>0,\ w_s>\Delta\},\qquad P=\{s:I_s>\Delta\}.
+\]
+We will prove that
+\[
+ P\subseteq T,\qquad 2\le |P|\le n-2,\qquad 3\le |T|\le n-1 .
+\]
+
+\textbf{Counting rows.} Proposition \ref{prop:save} requires $P$ to be nonempty, with at most $n-2$ columns satisfying $I_s\ge\Delta$ or $c_s-a o_s\ge r\Delta$. Reserve two rows for the equality pair of the original basket. If $2n$ further rows suffice, Lemma \ref{lem:merge} and padding with the opening row give a contradiction. We can assume $\theta>0$ and all columns nonconstant. As in the proof of Theorem \ref{thm:general}, charge at most two rows for a column with $W_s=o_s=w_s$ using the equality pair. The other three-row columns need a supplementary extremum. For any set $\mathcal J$ of columns, reserve the equality pair only once. Lemmas \ref{lem:common} and \ref{lem:both} cover the remaining requirements in at most $2|\mathcal J|+1$ rows. Thus every column must cost at least two and at least one must need a supplement.
+
+By \eqref{eq:necessary}, all columns needing a supplement lie outside $T\cup P$. Use a common low for those admitting one. At most one further column $h$ needs a high. Every column in $P$ qualifies from the opening row to any high, so both endpoints are strictly interior in that column or one row would suffice. Extrema of distinct columns in $P$ cannot share a row. Otherwise the two columns cost three and the other $n-2$ cost at most $2(n-2)+1$. If only one column needs a supplement, none of its admissible supplements can share an extremum of a column in $P$. Sharing a row for a requirement starting at the fixed opening adds no interior order edge. Also $o_k=W_k$ for all $k\in T\setminus P$.
+
+\textbf{Excluding a singleton.} Suppose $P=\{j\}$. If $o_j>aO$, lower $j$ to zero in the opening row and raise the other columns one by one directly to their highs. Since a low of $j$ is feasible, some column $p$ first brings the total back to or above $\lambda$. The increase is $I_p\le\Delta$ and the total is less than $\lambda+I_p$. This row lies in the band and qualifies $p$ from the opening. It supplies both the high of $p$ and the low of $j$, so the two columns cost three.
+
+If $o_j\le aO$, then $w_j\le o_j\le\Delta$. Every large-step column opens at its high. If low supplements are needed, take the common low $L=L_s$ of Lemma \ref{lem:common}. Since $A(L)>O$, some $L_p>o_p$. Lowering it one step violates minimality, so $w_p>A(L)-\lambda>aO$ and hence $p\ne j$. Raising $p$ to its high gives a total below $\lambda+I_p\le\mu$. This row supplies all missing lows and qualifies $p$ from the opening, so $p$ needs no supplement. If no low supplement is needed, set $p=j$.
+
+If $h$ still needs a high, change the opening row to a low of $p$ and a high of $h$, giving $O+I_h-o_p<C$. Raise the remaining columns one step at a time. Every actual increase is at most $\Delta$. The final total is the maximum with $p$ low, so the band is reached. Otherwise take a low of $p$ separately. Two rows per column suffice.
+
+\textbf{Excluding small steps.} Now $|P|\ge2$. Suppose $s\in P$ and $w_s\le\Delta$. Choose another $j\in P$. In any extremal row of $j$, fix all coordinates except $s$ and the columns needing supplements. Let $D$ be the total when the free coordinates are low and let $U$ be the sum of widths of the columns needing supplements. Neither extremum of $s$ can share this row, so
+\[
+ D+U<\lambda,\qquad D+W_s>\mu .
+\]
+Indeed, $D\le\mu$ and $D+W_s+U\ge\lambda$, and each column needing a supplement can be raised in steps no larger than the band width. Prescribe all their levels arbitrarily. Raising $s$ alone then reaches the band. Use the high of $j$ to supply all missing lows and its low to supply a possible missing high. Again two rows per column suffice. Thus $P\subseteq T$.
+
+If $|T|=2$, both columns belong to $P$. Fix one high and one low and raise the other columns step by step from their lows to their highs. Feasibility of the high bounds the initial total above by $\mu$, while feasibility of the low bounds the final total below by $\lambda$. The two extrema could share a row, a contradiction. Some column outside $T$ needs a supplement, so $|T|\le n-1$. This proves the restrictions. It follows that for $n=4$ we must have
+\begin{equation}\label{eq:f4shape}
+ T=\{j,\ell,k\},\qquad P=\{j,\ell\},\qquad o_k=W_k,
+ \qquad q_i=3 .
+\end{equation}
+
+\subsection{The third large step and shared rows}\label{app:f4step}
+
+In \eqref{eq:f4shape}, fix $j$ high and $\ell$ low. Feasibility of a high of $j$ ensures that there is a largest level $e$ of $k$ with $D=b+W_j+e\le\mu$. If $D+W_i\ge\lambda$, raising $i$ stepwise would put the two extrema in one row. Thus $D+W_i<\lambda$. Any high row $x$ of $j$ and low row $y$ of $\ell$ therefore satisfy $x_k\le e<y_k$, the latter inequality following from $y_j\le W_j$. Since $y_k>e$, the next level exists. Maximality gives $D+w_k>\mu$, whence
+\begin{equation}\label{eq:f4step}
+ w_k>\Delta+W_i .
+\end{equation}
+Both types of supplement give $W_i>aO$ and $w_i<\Delta-a\mu+a o_i$. For a low supplement use $o_i>aO$ and $w_i\le c_i<C-\lambda+a o_i$ in \eqref{eq:low}. For a high supplement use $W_i\ge J_i>a\mu$ and $w_i\le I_i<C-O$ in \eqref{eq:high}. Since $o_i+W_k<O$, \eqref{eq:f4step} gives
+\[
+ \rho:=w_k-aW_k>\Delta+W_i-aW_k>\Delta+a o_i>w_i+a\mu .
+\]
+If $c_k>0$, then $c_k-a o_k\ge\rho>\Delta$. Together with the two columns of $P$ this meets the exact-model condition of Proposition \ref{prop:save}. Hence $c_k=0$.
+
+Both extrema of $k$ now occur at the fixed endpoints. We can save a row if either end of a qualifying pair for $B_k$ supplies an extremum of a column of $P$ or a supplement for $i$. The equality pair costs two rows, the extrema of the two columns of $P$ four, the pair and supplement for $i$ three, and the pair for $k$ two, making eleven. Sharing as above saves one and lets a single interior pair supply an extremum without intersecting another interior pair.
+
+For the rows $x,y$ above, if $i$ admits a low supplement, lower coordinate $i$ to its lowest in-band level in each row. For a high supplement, raise it to the highest available level in each. Neither row can supply the missing extremum, so the adjusted totals both lie in $[\lambda,\lambda+w_i)$ or both in $(\mu-w_i,\mu]$, respectively. Keeping the notation $x,y$ for the adjusted rows gives
+\begin{equation}\label{eq:f4rise}
+ rB_k(x)-B_k(y)\ge\rho-\bigl(A(y)-rA(x)\bigr)>\rho-w_i-a\mu>0.
+\end{equation}
+If $x\to y$ were admissible, it would save a row. Hence $A(y)<rA(x)$. For a low supplement, $O<A(x)<\lambda+w_i$ gives $w_i>aO$. For a high supplement, $\mu-w_i<A(y)<C$ gives $w_i>a\mu$.
+
+We also have $W_i\ge2w_i$. Columns with only one step and an initial high were handled in the count. A column with one step and an initial low can need only a high supplement. If the equality pair of the original basket contains a high of $i$, that row supplies the supplement. Otherwise $i$ is zero at both ends, so $B_i$ attains equality as well and only the high remains. Thus $W_i>2aO$, and \eqref{eq:f4step} gives
+\[
+ w_k-aW_k>\Delta+a\lambda\ge A(v)-rA(u)
+\]
+for any in-band rows $u,v$. Hence by the calculation in \eqref{eq:f4rise}, any admissible pair $u\to v$ with $u_k<v_k$ qualifies for $B_k$. In particular, every high row $x$ of $j$ and low row $y$ of $\ell$ must satisfy
+\begin{equation}\label{eq:f4order}
+ x_k<y_k,\qquad A(y)<rA(x),\qquad A(x)>O/r,\qquad A(y)<rC .
+\end{equation}
+Otherwise at least one of $x\to y$, $x$ to a copy of the initial row, or a copy of the final row to $y$ would work. Such copies are included in the two rows for $k$. The conclusions hold with $j,\ell$ interchanged.
+
+\subsection{Translations in an integer box}\label{app:f4box}
+
+The next lemma concerns only the discrete levels of three columns. Opposite choices of coordinate direction will reduce the two types of supplements to the same problem.
+
+\begin{lemma}\label{lem:f4box}
+Let $\mathcal B=\prod_{s\in\{j,\ell,k\}}\{0,w_s,\ldots,W_s\}$ and $\sigma(Z)=Z_j+Z_\ell+Z_k$. No $R\in\mathcal B$, $0<\eta\le\min(w_j,w_\ell)$ and $\mathcal E\subseteq\mathcal B$ satisfy all the following conditions.
+\begin{enumerate}
+\item No point in the box has total in $(\sigma(R)-\eta,\sigma(R))$.
+\item In $\mathcal E$, each of $j,\ell$ attains both extrema, and the range of totals has width less than $\eta$. Every $Z\in\mathcal E$ satisfies $\sigma(Z)<\sigma(R)$ and $Z_k\ge R_k$.
+\item Whenever $X,Y\in\mathcal E$ have $X_j=W_j,\ Y_\ell=0$, we have $X_k<Y_k$ and $\sigma(X)>\sigma(Y)$. The same holds with $j,\ell$ interchanged.
+\item Some $F\in\mathcal E$ has $F_k=W_k$ with both other coordinates strictly interior. For any $Y$ in $\mathcal E$ at a low of $j$ or $\ell$, if $Y_k<W_k$, then $\sigma(F)<\sigma(Y)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By the first two conditions, if $X,Y\in\mathcal E$ and $\sigma(X)>\sigma(Y)$, then $R+Y-X$ cannot be in the box. Its coordinates are still multiples of their steps, but its total lies in the open interval of the first condition.
+
+Take $X_j=W_j,\ Y_\ell=0$ and write $u=Y_j$. The second condition gives $R_j+R_\ell>W_j+X_\ell$. Since $R_k\le X_k<Y_k$, the $k$ coordinate of $R+Y-X$ lies in the box, as does its $\ell$ coordinate $R_\ell-X_\ell$. By the third condition, only the $j$ coordinate can be out of bounds, and it must be negative. Hence
+\[
+ u<W_j-R_j<R_\ell .
+\]
+Likewise, for $Y'\in\mathcal E$ with $Y'_j=0$, we have $v=Y'_\ell<W_\ell-R_\ell<R_j$. Interchange the columns and their chosen highs and lows if needed so that $u\le v$. Then
+\[
+ u<\min\{R_j,W_j-R_j,R_\ell,W_\ell-R_\ell\}.
+\]
+
+The bound on the range of totals and $Y_k\le F_k$ give $F_j+F_\ell<u+\eta\le u+\min(w_j,w_\ell)$. Each summand is at least its step, so $0<F_j,F_\ell<u$. The first two coordinates of $R+F-Y$ thus lie in the box, as does the third coordinate $R_k+W_k-Y_k$. If $Y_k<W_k$, the strict comparison in the fourth condition would contradict the first. Hence $Y_k=W_k$. Now $R+Y-F$ also lies in the box. Both translations are possible, forcing $\sigma(F)=\sigma(Y)$, or $F_j+F_\ell=u$. Consequently
+\[
+ g=F_\ell=u-F_j>0
+\]
+is a multiple of both $w_\ell$ and $w_j$.
+
+Return to $Z=R+Y-X$. Only the $j$ coordinate is negative, and
+\[
+ Z_j+Z_\ell=R_j+R_\ell+u-W_j-X_\ell>u>g.
+\]
+Take $N=\lceil-Z_j/g\rceil$, add $Ng$ to $j$ and subtract $Ng$ from $\ell$. Then
+\[
+ 0\le Z_j+Ng<g<W_j,\qquad
+ 0<u-g<Z_\ell-Ng\le Z_\ell\le W_\ell .
+\]
+The resulting grid point lies in the box but its total remains in the open interval of the first condition, a contradiction.
+\end{proof}
+
+\subsection{Excluding both types of supplement}\label{app:f4end}
+
+\begin{proof}[Proof of Theorem \ref{thm:exactfour}]
+By Sections \ref{app:f4count} and \ref{app:f4step}, it remains to exclude the cases satisfying \eqref{eq:f4shape} and \eqref{eq:f4order}. Fix $j,\ell,k$ and group together the in-band rows obtained by varying $i$, considering only nonempty groups. Within a group $D=A(x)-x_i$ and $B_i(x)=D+o_i$ are constant. Denote the minimum and maximum totals by $s,t$. If the lowest available level is positive, then $s<\lambda+w_i$. If the highest available level falls short of the high, then $t>\mu-w_i$.
+
+\textbf{A high supplement is possible.} Raise $i$ to its high in the initial row to obtain $H_0$. By \eqref{eq:high}, its total is $h_0=O+I_i<C$ and $I_i\ge w_i$. A group with $k$ coordinate below $W_k$ must have $s>h_0/r$. Otherwise its lowest level followed by $H_0$ would give an admissible rise in $k$ and share the supplement. All such groups therefore contain level zero, since $h_0>\lambda+w_i$.
+
+In particular, we can lower $i$ to zero in the group of the final row. If $c_i>0$, the resulting total is $C-c_i\le\mu-w_i$. Any group with $\ell$ low must omit the high of $i$, so $t>\mu-w_i$, and its $k$ coordinate is positive by \eqref{eq:f4order}. The preceding row followed by the highest available level in this group would save a row. Hence $c_i=0$.
+
+Choose a maximum-total high row $H$ of $i$ and put $h=A(H)$, so $h_0\le h<C$. Every group containing an extremum of a column of $P$ omits the high of $i$, hence $D+W_i>\mu$ and
+\[
+ r(D+o_i)>r(\mu-I_i)=C-rI_i>h-I_i=B_i(H).
+\]
+If $s\le h/r$, the lowest level followed by $H$ is admissible and qualifies. The final row already supplies the low, contradicting $q_i=3$. Hence $s>h/r>\lambda+w_i$. Each such group thus admits $i=0$ and has $D=s>h$. Its $k$ coordinate is at most $H_k$, since otherwise moving from $H$ to that group would give an admissible rise in $k$ and share the supplement.
+
+Both applications of Lemma \ref{lem:f4box} below have $0<\eta\le\Delta<\min(w_j,w_\ell)$. Here use reversed coordinates, setting
+\[
+ Z(x)=(W_j-x_j,W_\ell-x_\ell,W_k-x_k),\qquad
+ R=Z(H),\quad F=Z(c),\quad \eta=\mu-h .
+\]
+Let $\mathcal E$ consist of $F$ and the reversed coordinates of all groups containing extrema of columns of $P$, choosing the representative with $i=0$ in each. We verify the four conditions in order.
+\begin{enumerate}
+\item If a grid point has total $\delta\in(0,\eta)$ below $\sigma(R)$, reversing its coordinates and setting $i=W_i$ gives a high of total $h+\delta<\mu$, contradicting maximality of $h$.
+\item The representatives and the final row have totals in $(h,\mu]$. Each such row $x$ has $\sigma(R)-\sigma(Z(x))=W_i+A(x)-h>0$. The reversed sums have range of width less than $\eta$. Their reversed $k$ coordinates are at least $R_k$.
+\item A reversed high of $j$ and low of $\ell$ correspond to an original low of $j$ and high of $\ell$. Both strict comparisons in the third condition follow after reversal from \eqref{eq:f4order}.
+\item Since $c_k=0$ and both columns of $P$ end strictly inside their ranges, $F$ has the required coordinates. A reversed low $Y$ represents a high row $y$ of a column of $P$. If $Y_k<W_k$, then $y_k>0$. A copy of the final row cannot admissibly precede $y$, so $A(y)<rC<C$.
+\end{enumerate}
+This contradicts the lemma and also excludes the possibility of admitting both supplements.
+
+\textbf{Only a low supplement is possible.} In any group with $j$ high, the lowest available level is positive. By \eqref{eq:f4order},
+\[
+ \lambda+w_i>s>O/r,\qquad o_i\ge w_i>O/r-\lambda>aO/r .
+\]
+Take a minimum-total low row $L$ of $i$ and write $M=A(L)>O$. Then $rB_i(L)=r(M+o_i)>O$, and also $rM>O$. To prove the latter, suppose $rM\le O$ and raise only $i$ to its high in the initial row. If in band, the new row may follow $L$ and qualify for $B_i$. If above the band, then $I_i>\mu-O$ and hence $I_i\ge w_i$. Any high row $H$ of $i$ satisfies $B_i(H)\le\mu-I_i<O$ and $A(H)>\lambda+I_i>O$. It too may follow $L$ and qualify. Both cases contradict $q_i=3$.
+
+A group containing an extremum of a column of $P$ cannot contain a low of $i$, so $D<\lambda$. Thus
+\[
+ rB_i(L)=rM+r o_i>O+r o_i>\lambda+o_i>D+o_i .
+\]
+If $t\ge rM$, then $L$ followed by the highest available level in the group is admissible and qualifies. If that level or a fixed endpoint attains $W_i$, two rows suffice. Otherwise a high supplement works, already ruled out. Hence $t<rM$. Also, by \eqref{eq:necessary} and \eqref{eq:low},
+\[
+ rM<C-c_i+a o_i\le C-w_i+a o_i<\mu-w_i .
+\]
+Thus the highest available level is $W_i$. The group's $k$ coordinate is at least $L_k$, since otherwise a move from the group to $L$ would give an admissible rise in $k$ and share the supplement.
+
+Take the lowest available level in any group with $j$ high as $x$, and the highest available level in any group with $\ell$ low as $y$. By \eqref{eq:f4order} and \eqref{eq:necessary},
+\[
+ \lambda+I_i<A(y)<rA(x)<\lambda+w_i .
+\]
+Consequently $I_i=0$, or $o_i=W_i$. Use the original coordinates in Lemma \ref{lem:f4box}, setting
+\[
+ Z(x)=(x_j,x_\ell,x_k),\qquad R=Z(L),\quad F=Z(o),\quad \eta=M-\lambda .
+\]
+Let $\mathcal E$ consist of $F$ and the original coordinates of all groups containing extrema of columns of $P$, with representative $i=W_i$ in each.
+\begin{enumerate}
+\item If a grid point has total $\delta\in(0,\eta)$ below $\sigma(R)$, setting $i=0$ gives a low of total $M-\delta>\lambda$, contradicting minimality of $M$.
+\item The representatives and the initial row have totals in $[\lambda,rM)$ and all have $i=W_i$. The three-coordinate sums are below $\sigma(R)=M-b$ and their range has width less than $rM-\lambda<\eta$. Each row has $k$ coordinate at least $L_k$.
+\item Both strict comparisons of the third condition follow from \eqref{eq:f4order}.
+\item The initial row gives the required $F$. For the representative $Y$ of a low row $y$ of a column of $P$, if $Y_k<W_k$, a copy of the initial row cannot admissibly follow $y$, so $A(y)>O/r>O$.
+\end{enumerate}
+This again contradicts the lemma. Both types of supplement have been excluded, so $F_m=G_m$ at every compatible length $m\ge10$.
+\end{proof}
+
+\clearpage
+\section{The exact-drawdown threshold for six or more stocks}\label{app:exactn}
+
+The layered constructions under a cap allow us to omit the equality pair of the original basket. Under exact drawdown both short paths must retain this pair. We give two alternatives separate pairs of their own. One qualifies when a stock falls one tick from its high and returns to its high. The other qualifies when changes in the holdings offset one another at constant basket value. The equality pair of the original basket stays in the final group throughout.
+
+\begin{theorem}\label{thm:exactn}
+For each $n\ge6$ there is a single summary with positive integer quotes and lot counts such that in both the exact and capped models
+\[
+ F_{2n+1}=F_{2n+2}=d>G_{2n+2},\qquad F_{2n+3}=G_{2n+3}=d .
+\]
+Consequently the least uniform threshold in either model is $2n+3$.
+\end{theorem}
+
+\subsection{Why both short paths retain equality}
+
+Write $\ell=n-2$ and call the first $\ell$ columns ordinary. The remaining columns are $k=n-1$ and $i=n$. Write $q$ for the ordinary price offsets. Column $k$ is $\nu$ ticks above its low, with value $K$ per tick and $\nu\in\{0,\ldots,\eta\}$. The value increment in column $i$ is $x\in\{0,f,2f,3f\}$. Both columns open at their highs. Take opening value $T$, closing value $T+D+1$ and $d=1/(T+D+1)$. With $\alpha$ and $\gamma$ denoting the offsets of the original basket and $B_i$ from their opening values, we have
+\[
+ A=T+\alpha,\qquad B_i=T+\gamma,\qquad
+ \gamma=\alpha+3f-x,\qquad B_k=T+\alpha+(\eta-\nu)K .
+\]
+The endpoint constraints under the cap give $0\le\alpha\le D+2$ after rounding. We first specify the rows in this range and then construct integer quotes. Take $\eta\in\{1,2\}$, $K>D+2$, $0<h\le h'<f$ and $h'+2f<D-f$. In the table $\varepsilon\in\{0,1\}$.
+\[
+\begin{array}{c|c|c|c|c}
+ &\nu&x&\alpha&\gamma\\ \hline
+ E&\eta&3f&0&0\\
+ L_{\tau}\ (0\le\tau\le h)&\eta-1&3f&\tau&\tau\\
+ P_{\tau}\ (h\le\tau\le h')&\eta-1&f,2f,3f&\tau+x-f&\tau+2f\\
+ Q_{\varepsilon}&0&0,f&D+\varepsilon+x-f&D+\varepsilon+2f
+\end{array}
+\]
+The opening row is $E$ and the closing row is $Q_1(f)$, with parentheses specifying $x$. Values of $\tau$ may be skipped or repeated. We require $L_0,L_h,P_h$ to exist. Each ordinary high and low occurs in a unique row. These $2\ell$ rows are distinct and belong to $L_\tau$ with $0<\tau<h$. Each ordinary lot count exceeds $D+2$. Its cash alternative therefore qualifies from the opening row to the stock's high, since at least one tick of appreciation is subtracted from the original basket value.
+
+\textbf{The original basket.} The largest value in the table is $T+D+1$. Integrality permits only one kind of strict decrease, from $\alpha=D+1$ to $\alpha=D$. Equality therefore forces $Q_1(f)\to Q_0(f)$. The closing quote equals the peak quote but cannot precede the trough. The low of column $i$ takes one further row $Q_\varepsilon(0)$. Under a cap, failing to attain equality leaves the original drawdown at zero.
+
+\textbf{Alternative $k$.} The value ranges are ordered as $E,L,P,Q$, with $L$ and $P$ meeting only at $\alpha=h$. The restriction on decreases prevents a return from $Q$ to the earlier groups. When $\eta=2$, the rows with $\nu=0$ are precisely those of $Q$, so no return to $1$ or $2$ is possible. The only possible increase in $\nu$ is $L_0\to E$, whose trough must be an interior copy of the opening row. This gives $B_k$ a drawdown of $K/(T+K)>d$. Without that pair, on a path attaining equality the only decrease in $B_k$ comes from the unit fall in the original basket, giving exactly $1/(T+D+1+\eta K)$.
+
+\textbf{Alternative $i$.} Within $Q$, the largest fall in $B_i$ is one unit, and the equality pair gives drawdown $1/(T+D+1+2f)$. There is no fall upon entering this group. Outside it, a fall can occur only between two $P$ rows or from $P_h(f)$ to $L_h$. Outside this group the peak is at most $T+h'+2f<T+D$, so even a one-unit drop qualifies. This latter pair keeps the original basket value constant while $B_i$ falls by $2f$, giving drawdown greater than $d$. However many qualifying pairs exist, each needs two further interior observations, disjoint from $L_0\to E$ and the ordinary extrema.
+
+The count is $2\ell+2+2+1+2=2n+3$. To attain it, let $\mathcal L$ list the ordinary extremal rows in nondecreasing order of $\tau$. Omitting the fixed endpoints, use
+\[
+ L_0,\ E,\ \mathcal L,\ P_h(f),\ L_h,\ Q_0(0),\ Q_1(f),\ Q_0(f).
+\]
+Delete either $L_0,E$ or $P_h(f),L_h$. Both paths with $2n+1$ interior rows retain exact drawdown, all ordinary extrema and the highs and lows of columns $i,k$. Each deletion affects only the corresponding alternative. Without equality the minimum drawdown is zero. On a path attaining equality with at most $2n+2$ interior rows, at least one of $B_k,B_i$ has no qualifying pair. Its drawdown is at most $1/(T+D+1+2f)$. Either short path can be padded with the opening row. Since $\eta K>2f$, keeping the qualifying pair for alternative $k$ gives the larger common lower bound. Hence in both models
+\[
+ F_{2n+1}=F_{2n+2}=d,\qquad
+ G_{2n+1}=G_{2n+2}=\frac{1}{T+D+1+2f}.
+\]
+
+\subsection{From linear forms to integer quotes}
+
+We first describe the ordinary price box by integer parameters. We explain how to realize the prescribed values while excluding extraneous integer quotes from the value band. Let $G$ be a full-column-rank integer matrix with $\ell$ rows and $p<\ell$ columns, admitting a strictly positive left null vector. Allow finitely many integer translations $c_r$ and initially represent the ordinary quotes by $Gy+c_r$, where $y\in\mathbb Z^p$. Each face of the price box has a unique parameter point of contact, and these contacts are in a single translated copy.
+
+Use \eqref{eq:lift} to obtain $M=NG+O(1)$ with an integer left inverse, scaling the translations to $Nc_r$. Define the faces of the new box by the corresponding coordinates of the original contacts. For sufficiently large $N$, the integer parameters in the box and its face contacts are unchanged. Indeed, after division by $N$ the box stays bounded and the image of the unit sphere under $M/N$ stays uniformly away from zero. Only finitely many parameters need checking. Every excluded point strictly violates at least one face inequality, while each interior point has a positive margin to every face. Full column rank also preserves the existence of a strictly positive left null vector under small perturbations.
+
+Given an integer coefficient vector $a_0$, choose an integer vector $e$ with $M^\mathsf T e=a_0$. For the finitely many integer differences $z$ to be tested in the price box, choose a strictly positive integer left null vector $b_0$ such that $b_0\cdot z=0$ exactly when $z$ lies in the real column space of $M$. In the positive region of the left null space, avoid finitely many proper hyperplanes, choose a rational vector and clear denominators. By the integer left inverse, $b_0\cdot z=0$ then implies $z=My$ for an integer vector $y$. Take the ordinary lot counts to be
+\[
+ w=C_0 b_0+e .
+\]
+For a sufficiently large positive integer $C_0$, every component of $w$ exceeds $D+2$. When $z=My$ we have $w\cdot z=a_0\cdot y$. For all remaining differences we can make $|w\cdot z|$ exceed any prescribed constant simultaneously. Choose sufficiently large positive integer reference prices in cents so that every price in the box is positive.
+
+\subsection{An asymmetric price box for six stocks}
+
+From here on, $r$ is a local integer parameter. Take $\eta=2$, $r=1-\nu$, $y=(u,t,s)$ and
+\[
+ (f,h,h',D)=(30,13,23,168).
+\]
+The first three columns of the following matrix form $G$ and its last column is $c$. Test $Gy+rc$ against the indicated box.
+\[
+ \left(\begin{array}{rrr|r}
+ -300&-10&-94&1505\\
+ 300&-10&94&1205\\
+ 10&300&-695&-1205\\
+ -10&300&695&905
+ \end{array}\right),\qquad
+ \begin{pmatrix}-1210\\-1530\\-1210\\-1210\end{pmatrix}
+ \le Gy+rc\le
+ \begin{pmatrix}1510\\1210\\1210\\1210\end{pmatrix}.
+\]
+The enumeration uses only small integers. Summing the last two rows, subtracting the first two and then subtracting the last two gives
+\[
+ |600t|\le2720,\qquad |600u+188s|\le3340,\qquad
+ |20u-1390s|\le4530 .
+\]
+Thus $|t|\le4,\ |u|\le6,\ |s|\le3$. Substitution for the three values of $r$ gives the counts and ranges of $u+t$ in all nonempty groups.
+\[
+ \begin{array}{c|rrrrrr}
+ (r,s)&(-1,3)&(-1,0)&(0,0)&(0,1)&(0,-1)&(1,0)\\ \hline
+ \#&2&2&70&27&27&2\\
+ \min(u+t)&-3&-2&-7&-6&-5&0\\
+ \max(u+t)&-2&-1&6&4&5&1
+ \end{array}
+\]
+All unique face contacts occur at $(r,s)=(0,0)$. In column order the pairs of $(u,t)$ for the low and high are
+\[
+ \bigl((4,1),(-5,-1)\bigr),\quad \bigl((-5,3),(4,-1)\bigr),\quad
+ \bigl((-1,-4),(1,4)\bigr),\quad \bigl((1,-4),(-1,4)\bigr).
+\]
+In this group the minimum and maximum of $u+t$ occur at $(-4,-3)$ and $(3,3)$ respectively, neither on a face.
+
+The matrix $G$ has full column rank. Its left null vector $(30,30,1,1)$ has dot product $81000$ with $c$. Apply the preceding construction with $a_0=(1,1,72)$, scale the translations and set
+\[
+ K=w\cdot(Nc)-221,\qquad z=q-Ncr.
+\]
+Continuity of the left null direction allows $K>D+2$. Column $k$ has offset $-r$ from its central price, so $w\cdot q-Kr=w\cdot z+221r$. Use opening row $(u,t,s,r,x)=(-2,0,3,-1,90)$. Every quote has $\alpha=7+w\cdot z+221r+x-90$. The band therefore requires $z=My$, giving
+\[
+ \alpha=7+u+t+72s+221r+x-90 .
+\]
+When $r=-1$ only the opening quote survives. For $r=0$, the case $s=0$ gives $L_\tau$ with $\tau=7+u+t$, and $s=1$ gives $P_\tau$ with $\tau=19+u+t$. All points with $s=-1$ lie outside the band. For $r=1$ we have only $(u,t,s)=(0,\varepsilon,0)$, giving $Q_\varepsilon$. Taking $Q_1(f)$ as the closing row completes the construction.
+
+\subsection{A planar construction for seven or more stocks}
+
+Now $\ell\ge5$. We want a separate pair of vertices for each ordinary column in a planar integer polygon, with a further pair reserved for $L_0,L_h$. Two additional integer coordinates place $P$ and $Q$ on other planes. We specify the directions first and then verify that the construction accounts for all quotes.
+
+Start with five planar vectors
+\[
+ a_1=(8,-1),\quad a_2=(8,1),\quad a_3=(4,7),\quad
+ a_4=(-4,7),\quad a_5=(7,4).
+\]
+Choose $\ell$ integer vectors $n_j$ of common length $\sqrt{J}=\sqrt{65}\,S$, each with relatively prime coordinates and no two parallel. Obtain the first five from $a_j$ by a common rotation of absolute angle less than $0.01$ radians followed by scaling by $S$. The remaining directions make angles less than $0.01$ radians with $a_5$. When $\ell=5$, simply take $n_j=a_j,\ S=1$.
+
+For $\ell>5$ we can take $S$ arbitrarily large. Identify planar vectors with complex numbers. Choose sufficiently many positive even integers $b_j$ with $b_1>1000$, $b_{j+1}>10b_j$, each $b_j$ a multiple of $65\prod_{v<j}(b_v^2+1)$. Multiply the first five vectors by $\prod_j(b_j+\mathrm i)$. For the others take $a_5\prod_j(b_j\pm\mathrm i)$ with different sign patterns excluding the all-positive one. The absolute arguments of the factors sum to less than $0.01$, and each exceeds the sum of the subsequent ones, so the directions are distinct. The squared norms $65,b_1^2+1,\ldots$ are pairwise coprime. A prime dividing both coordinates of a product would divide the squared norm of just one factor. All other factors are invertible modulo that prime, forcing it to divide both coordinates of the remaining factor, a contradiction.
+
+\textbf{Parameters in the box.} Write $y=(u,t)$, take integers $s,r$, and put $\delta=\lfloor S\rfloor$. Define the box $|g_j|\le J$ by
+\[
+\begin{aligned}
+ g_1&=n_1\cdot y+(J-\delta)(s+r),&
+ g_2&=n_2\cdot y-(J-\delta)(s+r),\\
+ g_3&=n_3\cdot y+(J-\delta)(s-r),&
+ g_4&=n_4\cdot y-(J-\delta)s+(J-8\delta)r,\\
+ g_j&=n_j\cdot y\quad(j\ge5).
+\end{aligned}
+\]
+Rotate $y$ back through the common angle and denote the result by $(U,V)$. The first five dot products become $S a_j\cdot(U,V)$. Adding the first two rows and then the third and fourth gives
+\[
+ |U|\le65S/8,\qquad |V|\le65S/7+|r|/2 .
+\]
+Taking the corresponding differences and using $J-\delta\ge64S^2$ gives
+\[
+ 64|s+r|\le75+|r|/2,\qquad
+ 64|s-r|\le 195/2+7|r|/2 .
+\]
+Adding gives $|r|<2$, and substitution gives $|s+r|,|s-r|<2$. Apart from $(s,r)=(0,0)$, it suffices to examine $(1,0),(0,1)$ and their negatives.
+
+Both positive cases satisfy $8|U|\le1+|V|$. For $(s,r)=(1,0)$ we also have $7|V|\le1+4|U|$, hence $U^2+V^2<1$ and only $y=0$ is possible. For $(s,r)=(0,1)$,
+\[
+ -\delta/S-4U\le7V\le8\delta/S+4U .
+\]
+Thus $|V|\le17/13,\ |U|\le15/52$ and $u^2+t^2<2$. Since the rotation angle has magnitude less than $0.01$, the horizontal unit vectors violate the bound on $U$ and the downward unit vector violates the lower bound on $V$. This leaves $y=(0,0),(0,1)$. Direct substitution with $\delta/S\ge0.99$ shows that all retained points in the noncentral cases lie strictly inside the box.
+
+\textbf{The central plane.} When $s=r=0$, each $y=\pm n_j$ belongs to the box. If $n_j\cdot y=J$, coprimality gives $y=n_j+a(-n_{j,2},n_{j,1})$ for an integer $a$. If $a\ne0$, its length is at least $\sqrt{2J}$. Consecutive directions among the first five and their negatives are separated by less than $\pi/2$. Some direction therefore makes an angle less than $\pi/4$ with this vector, giving a dot product of absolute value greater than $J$. Hence each face has a unique contact and all contacts are distinct.
+
+We also need an integer linear form $L(u,t)=Bu+t$ whose central maximum $H$ and minimum $-H$ are uniquely attained away from all faces. For $\ell=5$ take $B=0$. The bound $4|u|+7|t|\le65$ gives $H=9$, attained at $(0,9)$. Otherwise all direction vectors have horizontal coordinates of absolute value less than $8.02S$, while $(\lfloor8.1S\rfloor,0)$ belongs to the box since $8.1\cdot8.02<65$. Its horizontal coordinate exceeds those of all contacts. A sufficiently large positive integer $B$ makes $L$ compare horizontal coordinates first and vertical coordinates second.
+
+\textbf{Positive lot counts and the opening row.} Reverse the signs of the first four $g_j$ to obtain the matrix $G$ in coordinates $(u,t,s,r)$. Write $G_4$ for the square submatrix of its first four rows. A common rotation preserves the determinant. Expansion along the last two columns gives
+\[
+ \det G_4=448 S^2(J-\delta)(J-3\delta)>0 .
+\]
+For the first five rows a strictly positive left null vector is given below. The identity can be checked column by column.
+\[
+ (7(7J-9\delta),\,7(7J-25\delta),\,16(2J-9\delta),\,32(J-\delta),\,112(J-3\delta)).
+\]
+Assign sufficiently small positive weights to the remaining rows. Since $G_4$ is invertible, an arbitrarily small adjustment to the first four weights restores the zero sum while keeping every weight positive.
+
+Set $\eta=1$ and take
+\[
+ f=4H+1,\qquad D=20H+10,\qquad h=h'=2H,\qquad
+ a_0=(B,1,2f+H,D+2f-H).
+\]
+Scale the untranslated price box to obtain $M$ and denote its lower corner by $q_{\min}$. Choose $q_o=q_{\min}+\mathbf1$ at the opening, one tick above every ordinary low. Set
+\[
+ z=q-\nu q_o,\qquad K=-w\cdot q_o-H,\qquad
+ \alpha=H+w\cdot z+x-3f-H\nu .
+\]
+After scaling, all components of $q_o$ are negative, so we can make $K>D+2$. In the band, $z$ must belong to the integer column lattice of $M$. If $\nu=1$, every component of $z$ is at least $-1$ and $b_0\cdot z=0$. We can keep the ratio of largest to smallest component of $b_0$ uniformly bounded by choosing a positive solution near the original positive left null vector before rational approximation and common scaling. Thus $z$ stays bounded, whereas the minimum nonzero lattice length for $M$ tends to infinity. Only $z=0$ is possible, which forces $x=3f$ and gives precisely the opening row $E$.
+
+When $\nu=0$ we have $w\cdot z=L(u,t)+(2f+H)s+(D+2f-H)r$. The central plane gives $L_\tau$ with $\tau=H+L(u,t)$. The case $(s,r)=(1,0)$ gives $P_h$, and $(s,r)=(0,1)$ gives $Q_0,Q_1$. Both negative cases lie below the band. Taking $Q_1(f)$ as the closing row realizes all required rows. The count above and Theorem \ref{thm:general} prove Theorem \ref{thm:exactn}.
+
+\paragraph{Finite checks.} The accompanying program uses perturbed matrices and integer linear combinations of maximal minors to implement independent examples for six and seven stocks. Checking $156^2$ and $229^2$ ordered pairs gives 12486 and 27760 legal pairs, respectively. The original basket and $B_k$ each have just one qualifying pair, whereas $B_i$ has 985 and 1, respectively. The six-stock count includes falls between distinct $P$ rows. All qualifying pairs satisfy the stated disjointness conditions. Both short paths and the full path are also checked using exact fractions.
+\clearpage
+\section*{Data and computation}
+All inputs are synthetic integer grids. Supplementary programs use integer cross-products and exact rational arithmetic for the finite enumerations, paths and disjointness checks. No external market data are required.
+
+\section*{AI assistance}
+Carbon assisted with the structure and exposition. OpenAI Codex contributed to mathematical derivations, proof and reference checks, implementation and execution of the computations, bilingual drafting and typesetting.
+
+
+\begin{thebibliography}{9}
+\small
+\bibitem{proietti} T. Proietti.
+\href{https://ceistorvergata.it/RePEc/rpaper/RP576.pdf}{Ups and (Draw)Downs}.
+CEIS Research Paper 576 (2024), Section 6.1.
+\href{https://doi.org/10.1016/j.ijforecast.2025.07.008}{Journal version}, \emph{International Journal of Forecasting} \textbf{42} (2026), 457--473.
+
+\bibitem{ohlc} \emph{Sharp bounds and attainable portfolio drawdowns from component OHLC data}. Unpublished working paper in Chinese (2026).
+
+\bibitem{kt} H. A. Kierstead and W. T. Trotter.
+\href{https://doi.org/10.1016/S0012-365X(99)00178-8}{Interval orders and dimension}.
+\emph{Discrete Mathematics} \textbf{213} (2000), 179--188, Lemma 5.4.
+\end{thebibliography}
+\end{document}

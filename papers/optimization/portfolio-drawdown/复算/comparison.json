@@ -1,0 +1,138 @@
+{
+  "unequal min_value": {
+    "candidates": 12277,
+    "reduced": 123,
+    "rows": [
+      188,
+      293,
+      193,
+      196,
+      196,
+      194
+    ],
+    "shortest": [
+      75,
+      73,
+      72,
+      74
+    ],
+    "pairwise": [
+      [
+        5,
+        73,
+        2
+      ],
+      [
+        5,
+        69,
+        6
+      ]
+    ],
+    "changed": [
+      10,
+      15
+    ]
+  },
+  "unequal min_value_and_set": {
+    "candidates": 12277,
+    "reduced": 123,
+    "rows": [
+      189,
+      293,
+      193,
+      196,
+      197,
+      195
+    ],
+    "shortest": [
+      76,
+      74,
+      72,
+      74
+    ],
+    "pairwise": [
+      [
+        5,
+        74,
+        1
+      ],
+      [
+        5,
+        70,
+        5
+      ]
+    ],
+    "changed": [
+      9,
+      14
+    ]
+  },
+  "two_lots min_value": {
+    "candidates": 1748,
+    "reduced": 127,
+    "rows": [
+      187,
+      291,
+      200,
+      205,
+      198,
+      195
+    ],
+    "shortest": [
+      67,
+      64,
+      69,
+      73
+    ],
+    "pairwise": [
+      [
+        0,
+        78,
+        2
+      ],
+      [
+        5,
+        62,
+        13
+      ]
+    ],
+    "changed": [
+      5,
+      20
+    ]
+  },
+  "two_lots min_value_and_set": {
+    "candidates": 1748,
+    "reduced": 127,
+    "rows": [
+      187,
+      291,
+      200,
+      205,
+      198,
+      195
+    ],
+    "shortest": [
+      67,
+      64,
+      69,
+      73
+    ],
+    "pairwise": [
+      [
+        0,
+        78,
+        2
+      ],
+      [
+        5,
+        62,
+        13
+      ]
+    ],
+    "changed": [
+      5,
+      20
+    ]
+  }
+}

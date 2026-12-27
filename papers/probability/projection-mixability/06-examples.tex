@@ -1,0 +1,168 @@
+\section{\pair{Simultaneous limits in risk aggregation}%
+     {风险加总中的同时限额}}\label{sec:application}
+\pair{Given the joint loss distribution within each trading book, a risk manager may ask whether any cross-book dependence is consistent with a proposed report. Infeasibility rules out the report under its own assumptions. Feasibility alone supplies no market mechanism for implementing the dependence.}%
+     {已知每本交易账簿内部的损失联合分布，风险管理者可以追问，是否存在某种账簿间相依关系与拟议报告相容？不可行意味着报告在自身假设下即被排除。即使可行，也还需另外说明市场中如何实现这种相依关系。}
+
+\subsection{\pair{The size of the effect}%
+     {差异的量级}}
+\pair{For $d=n=c=3$, Table~\ref{tab:books} gives the single-book law. Translating each observation by $(6,6,6)$ makes all losses nonnegative without changing any variance. Theorem~\ref{thm:projection} gives $V_1=V_2=0$ and $V_3=1/60$. This is the variance of a sum. For the average of the three books it becomes $1/540$.}%
+     {当 $d=n=c=3$ 时，表~\ref{tab:books} 给出单本账簿的分布。将每个观测平移 $(6,6,6)$ 可使所有损失非负，并保持各方差不变。由定理~\ref{thm:projection} 得 $V_1=V_2=0$ 和 $V_3=1/60$。后者是总和的方差。若改为三本账簿损失的平均，方差变为 $1/540$。}
+
+\begin{table}[!t]
+\caption{\pair{A marginal law for which any two portfolios can be made constant together.}%
+     {任意两个组合均可同时成为常数的边缘分布。}}\label{tab:books}
+\centering\small
+\begin{tabular}{lccc}\toprule
+\pair{Component}{分量} & \pair{Loss vector}{损失向量} & \pair{Probability}{概率} & \pair{Mean count in three books}{三本账簿中的期望次数}\\\midrule
+A & $9e+Y$ & $1/6$ & $1/2$\\
+B & $-6e$ & $1/6$ & $1/2$\\
+C & $3e+Z$ & $1/2$ & $3/2$\\
+O & $0$ & $1/6$ & $1/2$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\pair{Here $\Sigma=\diag(20.2,0.2,0.2)$. Under independence the largest coordinate variance of the sum is $60.6$. The optimum $1/60$ is just $1/3636$ of that benchmark.}%
+     {此处 $\Sigma=\diag(20.2,0.2,0.2)$。在独立情形下，总和的最大坐标方差为 $60.6$。最优值 $1/60$ 仅为这一基准的 $1/3636$。}
+
+\pair{This comparison concerns the most favourable dependence consistent with the marginals. For fixed dependence, constancy along a spanning set forces the full residual to vanish. At the opposite extreme the triangle inequality gives $\Var(w^\top S)\le n^2 w^\top\Sigma w$, attained for all directions simultaneously by taking all books equal.}%
+     {这一比较考察与边缘分布相容的最有利相依关系。若相依关系固定，张成方向集上的常数性会迫使整个残差为零。在另一个极端，三角不等式给出 $\Var(w^\top S)\le n^2 w^\top\Sigma w$，令各账簿完全相同即可在所有方向同时取到上界。}
+
+\subsection{\pair{A finite law with five or six indispensable limits}%
+     {有五项或六项不可省限额的有限分布}}\label{sec:21}
+\pair{One rational model with three books and 21 states realises both positive-limit bounds. Put $D=\diag(1,1/2,1/2)$ and}%
+     {以下三本账簿、21 个状态的有理数模型同时实现两个正限额上界。令 $D=\diag(1,1/2,1/2)$，并设}
+\[
+ z_1=(1,0,0)^\top,\quad z_2=(0,1,1)^\top,\quad z_3=(0,1,-1)^\top.
+\]
+\pair{Complete the list with $(3z_i\pm4z_j)/5$ for $1\le i<j\le3$. All nine vectors satisfy $z_j^\top Dz_j=1$. The auxiliary vector $X$ takes $9e,-6e,0$ with probabilities $1/15,1/15,4/15$ and each $3e\pm z_j$ with probability $1/30$. For the actual book use $\widetilde X=F(X)$, where}%
+     {对 $1\le i<j\le3$，加入 $(3z_i\pm4z_j)/5$。全部九个向量都满足 $z_j^\top Dz_j=1$。辅助向量 $X$ 取 $9e,-6e,0$ 的概率依次为 $1/15,1/15,4/15$，每个 $3e\pm z_j$ 的概率为 $1/30$。实际账簿使用 $\widetilde X=F(X)$，其中}
+\[
+       F(x)=(x_1+4x_2-2x_3,\ x_1-2x_2+4x_3,\ x_1-2x_2-2x_3)^\top .
+\]
+\pair{Given $y=(y_1,y_2)$ set}%
+     {给定 $y=(y_1,y_2)$，令}
+\[
+ w(y)=\frac{\one}{3}+\frac{(y_1,y_2,-y_1-y_2)^\top}{6},\quad
+ a_y=(1,y_1,y_2)^\top,\qquad b_y=\frac{1+2\norm y^2}{3}.
+\]
+\pair{Then $w(y)^\top\widetilde X=a_y^\top X$. Take the ordered list}%
+     {则 $w(y)^\top\widetilde X=a_y^\top X$。取有序清单}
+\[
+ U=\big((1,0),(0,1),(0,-1),(-4/5,3/5),(-4/5,-3/5)\big).
+\]
+\pair{The five-test menu uses $y\in U$, giving $b_y=1$. The six-test menu uses $y\in(999/1000)U$ followed by $(201/200,0)$. Each $w(y)$ is strictly positive and each scale differs from one by less than one per cent.}%
+     {五项检验使用 $y\in U$，此时 $b_y=1$。六项检验先取 $y\in(999/1000)U$，再加入 $(201/200,0)$。各个 $w(y)$ 的分量均严格为正，每个尺度与一的差异都小于百分之一。}
+
+\pair{For either list or any nonempty sublist $I$ form the nine-column matrix $P_{yj}=(a_y^\top z_j)^2/b_y$. The exact value is}%
+     {对任一清单或其任一非空子清单 $I$，构造九列矩阵 $P_{yj}=(a_y^\top z_j)^2/b_y$。精确值为}
+\begin{equation}\label{eq:game21}
+ \val(\Law(\widetilde X),I)=\frac15\min_{p\in\Delta_9}
+              \max_{y\in I}\sum_j p_j P_{yj}.
+\end{equation}
+\pair{Here $I$ indexes the pairs $(w(y),b_y)$. For the upper bound use \eqref{eq:paired} with $x=0$ and a signed $z_j$ chosen with probability $p_j$ and fair sign, with row probability $q=1/5$. Use $(0,3e+z_j,3e-z_j)$ with probability $(1-p_j)/10$ for each $j$ and permute. These probabilities give the required marginals.}%
+     {这里 $I$ 索引各对 $(w(y),b_y)$。为得上界，以概率 $q=1/5$ 使用 \eqref{eq:paired}，其中 $x=0$，按概率 $p_j$ 选取 $z_j$ 并等概率赋正负号。对每个 $j$，以概率 $(1-p_j)/10$ 取 $(0,3e+z_j,3e-z_j)$。将各行均匀置换后即得所需边缘分布。}
+
+\pair{For the reverse bound put arbitrary probabilities $\theta_y$ on $I$ and let $h_*=\min_j\sum_y\theta_y P_{yj}$. The weighted cost of a matched row is at least $h_*$. On an unmatched row with $i\ge1$ A entries and $h$ C entries, the absolute scalar residual in each direction is at least $|J|-2h\ge3i+h$ by \eqref{eq:integer}, since $|a_y^\top z_j|\le\sqrt{1+2\norm y^2}<2$. The weighted squared cost is therefore at least $i h_*$, using $h_*\le\sum_y\theta_y/b_y$ from column one. The expected A count is $1/5$. Finite minimax proves \eqref{eq:game21}.}%
+     {为证下界，在 $I$ 上取任意概率 $\theta_y$，令 $h_*=\min_j\sum_y\theta_y P_{yj}$。匹配行的加权代价至少为 $h_*$。若非匹配行含 $i\ge1$ 个 A 项与 $h$ 个 C 项，由于 $|a_y^\top z_j|\le\sqrt{1+2\norm y^2}<2$，\eqref{eq:integer} 表明每个方向的标量残差绝对值至少为 $|J|-2h\ge3i+h$。由第一列知 $h_*\le\sum_y\theta_y/b_y$，故加权平方代价至少为 $i h_*$。A 项的期望数为 $1/5$。有限极小极大定理即证 \eqref{eq:game21}。}
+
+\begin{table}[tb]
+\caption{\pair{Least feasible multipliers. The full values are exact and the deletion values are rounded to eight decimal places.}%
+     {最小可行倍数。完整清单取精确值，删除后的数值四舍五入到小数点后八位。}}\label{tab:deletions}
+\centering\small
+\begin{tabular}{lcc}\toprule
+\pair{Test removed}{删除项} & \pair{Five tests, one scale}{五项，同一尺度} & \pair{Six tests, two scales}{六项，两种尺度}\\\midrule
+\pair{None}{无} & $1/5$ & $1/5$\\
+1 & 0.13333333 & 0.19982541\\
+2 & 0.16785714 & 0.16785774\\
+3 & 0.16190476 & 0.16187018\\
+4 & 0.16571429 & 0.16588816\\
+5 & 0.16883117 & 0.16897903\\
+6 & \multicolumn{1}{c}{---} & 0.19986656\\\bottomrule
+\end{tabular}
+\end{table}
+
+\pair{Table~\ref{tab:deletions} displays the values. A certificate of $h_*$ consists of probabilities $p,\theta$ satisfying $Pp\le h_*\one$ and $P^\top\theta\ge h_*\one$. For example, the full five-row game uses column one and row weights $(5/18,3/16,3/16,25/144,25/144)$, giving $h_*=1$. Appendix~\ref{app:checks} gives certificates for all 13 games via systems of order at most five. An independent enumeration of all $21^3$ ordered triples checks the pointwise lower bounds. At $t=0.1999$ both complete reports are infeasible, yet deleting any single test makes the corresponding report feasible.}%
+     {表~\ref{tab:deletions} 列出各值。验证 $h_*$ 的证书由满足 $Pp\le h_*\one$ 与 $P^\top\theta\ge h_*\one$ 的概率向量 $p,\theta$ 构成。例如，完整的五行博弈可取第一列，行权重为 $(5/18,3/16,3/16,25/144,25/144)$，得到 $h_*=1$。附录~\ref{app:checks} 通过至多五阶的方程组给出全部 13 个博弈的证书。另对 $21^3$ 个有序三元组全部枚举，核验逐点下界。在 $t=0.1999$ 时，两份完整报告都不可行，但各自删除任一项后都可行。}
+
+\pair{The same six tests can give a larger discrepancy for a different law. In Theorem~\ref{thm:delete} one may use $F_y=D^{-1/2}a_y a_y^\top D^{-1/2}/(3b_y)$ because $w(y)\mapsto a_y$ is induced by an invertible linear map. The Gram matrix has entries $(a_y^\top D^{-1}a_z)^2/(9b_yb_z)$. Inversion gives the dual basis, leading to}%
+     {对同一组六个检验，其他分布可以产生更大差异。由于 $w(y)\mapsto a_y$ 由可逆线性映射给出，在定理~\ref{thm:delete} 中可取 $F_y=D^{-1/2}a_y a_y^\top D^{-1/2}/(3b_y)$。Gram 矩阵元素为 $(a_y^\top D^{-1}a_z)^2/(9b_yb_z)$。求逆得到对偶基，进而有}
+\[
+             0.99736841827<\rho_5<0.99736841828 .
+\]
+\pair{The supplied rational certificate bisects on positive definiteness of $H_i+xI_3$ after congruence by $D^{1/2}$. Thus the greatest relative understatement $1-U_5/V$ is about $0.2632\%$, compared with $0.0667\%$ in Table~\ref{tab:deletions}.}%
+     {随附的有理数证书先对 $H_i+xI_3$ 施加由 $D^{1/2}$ 给出的合同变换，再按正定性二分。因此最大的相对低估 $1-U_5/V$ 约为 $0.2632\%$，而表~\ref{tab:deletions} 中约为 $0.0667\%$。}
+
+\subsection{\pair{A common percentage of independent variance}%
+     {独立方差的统一比例}}\label{sec:25}
+\pair{A four-state addition turns the preceding example into a test of \eqref{eq:benchmarkscale}. Work in the auxiliary coordinates, centring the 21 states at $2e$. In the orthonormal basis $D^{1/2}z_j$, $j=1,2,3$, the covariance of $D^{1/2}(X-2e)$ is diagonal with entries}%
+     {为检验 \eqref{eq:benchmarkscale}，在前例的基础上增加四个状态。在辅助坐标中，以 $2e$ 为中心将 21 个状态中心化。在由 $D^{1/2}z_j$，$j=1,2,3$ 构成的标准正交基下，$D^{1/2}(X-2e)$ 的协方差矩阵为对角阵，其对角元为}
+\[
+                 (\ell_1,\ell_2,\ell_3)=(3511,75,89)/375.
+\]
+\pair{Summing the nine pairs cancels the mixed terms. Set $a_j=(\ell_1-\ell_j)/800$ for $j=2,3$ and give the original centred law mass $p=1/(1+a_2+a_3)=50000/51143$. Add $40z_j$ and $-20z_j$ with masses $p a_j/3$ and $2p a_j/3$ respectively, then apply the same map $F$ as before. Each added pair is centred and contributes $800p a_j$ to the corresponding diagonal in the transformed basis.}%
+     {将九对向量求和即消去交叉项。对 $j=2,3$ 令 $a_j=(\ell_1-\ell_j)/800$，给原中心化分布质量 $p=1/(1+a_2+a_3)=50000/51143$。分别以质量 $p a_j/3$ 和 $2p a_j/3$ 加入 $40z_j$ 与 $-20z_j$，再施加前述相同的映射 $F$。每对新增状态均值为零，在变换后的基下对相应对角元贡献 $800p a_j$。}
+
+\pair{The new auxiliary covariance is $p\ell_1D^{-1}$. Thus the independent variance in each tested direction is $9p\ell_1 b_y$. For each full menu the game admits row weights $\theta$ satisfying}%
+     {新的辅助协方差为 $p\ell_1D^{-1}$。因此在每个检验方向上，独立情形的方差为 $9p\ell_1 b_y$。对每张完整清单，博弈都有行权重 $\theta$ 满足}
+\[
+                \sum_y\theta_y a_y a_y^\top/b_y=D .
+\]
+\pair{For five rows these are the weights given above. For six, put $l=999/1000$, $u=201/200$ and}%
+     {五行时可使用上文给出的权重。六行时，令 $l=999/1000$，$u=201/200$，并记}
+\[
+ h=\frac{1-l^2}{u^2-l^2},\quad
+ j=\frac{25}{36}\left(1-\frac{1}{2l^2}+h(u/l-1)\right),\quad
+ k=\frac{1}{2l^2}-\frac{9j}{25}.
+\]
+\pair{In list order take $\theta_y/b_y=(4j/5-hu/l,k/2,k/2,j/2,j/2,h)$. These entries are positive and sum to one. The corresponding law of $y$ has mean zero and second moment $I_2/2$, giving the displayed matrix identity and $\sum_y\theta_y=1$.}%
+     {依清单顺序取 $\theta_y/b_y=(4j/5-hu/l,k/2,k/2,j/2,j/2,h)$。这些分量为正且总和为一。相应的 $y$ 分布均值为零，二阶矩为 $I_2/2$，从而得到上面的矩阵恒等式和 $\sum_y\theta_y=1$。}
+
+\pair{In fact every entry of Table~\ref{tab:deletions} transfers exactly to the new problem. For each of the 13 certificates write}%
+     {实际上，表~\ref{tab:deletions} 中的每一项都可精确地转移到新问题。对 13 个证书分别记}
+\[
+      Q_I=\sum_{y\in I}\theta_y a_y a_y^\top/b_y .
+\]
+\pair{For the two full lists $Q_I=D$ as just shown. For all 13 lists $Q_I\succ D/5$. This rational check consists of taking the three leading principal minors of $Q_I-D/5$, all strictly positive. Appendix~\ref{app:checks} gives lower bounds for all 39 minors.}%
+     {由上文知两张完整清单均有 $Q_I=D$。全部 13 张清单都有 $Q_I\succ D/5$。这一有理数检验只需验证 $Q_I-D/5$ 的三个顺序主子式严格为正。附录~\ref{app:checks} 给出了全部 39 个主子式的下界。}
+
+\pair{On all-original triples the weighted cost before division by $9p\ell_1$ is at least $i h_*$ as in \eqref{eq:game21}. Each original centred state has $D$-norm at most eight, while the sum of any one or two new entries has $D$-norm at least 20, even with repetition. On a mixed triple the sum therefore has $D$-norm at least $20-16=4$. Its weighted cost exceeds $16/5\ge i h_*$ since $h_*\le1$ by deletion monotonicity. All-new triples have $i=0$. Taking expectations yields $p h_*/5$, attained by mixing an original optimum with the two zero-sum triples.}%
+     {对全为原项的三元组，如 \eqref{eq:game21} 所示，除以 $9p\ell_1$ 前的加权代价至少为 $i h_*$。原中心化状态的 $D$ 范数至多为八，任意一个或两个新增项即使重复，其和的 $D$ 范数也至少为 20。因此混合三元组之和的 $D$ 范数至少为 $20-16=4$。由删除单调性知 $h_*\le1$，故其加权代价大于 $16/5\ge i h_*$。全为新增项的三元组有 $i=0$。取期望得到下界 $p h_*/5$，混合原最优耦合与两个零和三元组即可达到。}
+
+\pair{Consequently each unrounded value in Table~\ref{tab:deletions} is divided by $9\ell_1$ when the limits are expressed as fractions of independent variance. The smallest feasible fraction for either full list is}%
+     {因此，限额用独立方差的比例表示时，表~\ref{tab:deletions} 中每个未舍入的值均除以 $9\ell_1$。两张完整清单的最小可行比例均为}
+\begin{equation}\label{eq:relative25}
+                     \frac{1}{45\ell_1}=\frac{25}{10533}.
+\end{equation}
+\pair{The largest single-deletion value is $24950025/10518963022$. A common limit of $0.23725\%$ of independent variance is therefore infeasible for either full list but feasible after every single deletion. This percentage refers only to the stated synthetic law.}%
+     {删除一项后的最大值为 $24950025/10518963022$。因此，若将限额统一定为独立方差的 $0.23725\%$，两张完整清单均不可行，各自删除任意一项后均可行。该百分比仅适用于上述合成分布。}
+
+\subsection{\pair{A check with three distinct marginal distributions}%
+     {三个不同边缘分布的检验}}\label{sec:37}
+\pair{The values in Table~\ref{tab:deletions} also occur for a tuple with different positive definite marginal covariances. This example tests Lemma~\ref{lem:lift} when the directions span only a proper subspace. Append a zero fourth coordinate to the centred 21 states and to the portfolio weights. Work before applying $F$ to the first three coordinates. For $j=2,\ldots,9$ put}%
+     {表~\ref{tab:deletions} 的数值还能由边缘协方差各不相同且正定的分布组实现。这一例子检验引理~\ref{lem:lift} 中方向只张成真子空间的情形。对中心化的 21 个状态及各组合权重均补上为零的第四坐标。先在对前三个坐标施加 $F$ 之前计算。对 $j=2,\ldots,9$ 令}
+\begin{equation}\label{eq:heteroexample}
+ \begin{aligned}
+ v_j&=(1,j^2,j^4,j^6)^\top,\qquad D_j=100^{j-1},\\
+ (u_{1j},u_{2j},u_{3j})&=(v_j,jv_j,-(1+j)v_j),\qquad
+ p=\left(1+\sum_{j=2}^9 D_j^{-2}\right)^{-1}.
+ \end{aligned}
+\end{equation}
+\pair{At position $i$ keep mass $p$ of the original law and put $p/(2D_j^2)$ on each of $\pm D_j u_{ij}$. Divide by $\sqrt p$. Each marginal has 37 states and covariance $\Sigma_0+\sum_j u_{ij}u_{ij}^\top$, where $\Sigma_0$ is the padded original covariance. The eight zero-sum columns span $\cH$, since their first two blocks stacked and reordered form a Vandermonde matrix. Their outer products therefore give a strict lift for the added covariances. The original part has the semidefinite lift $3\Pi\otimes\Sigma_0/2$.}%
+     {在位置 $i$ 保留原分布的质量 $p$，在 $\pm D_j u_{ij}$ 的每个点上放置质量 $p/(2D_j^2)$，再除以 $\sqrt p$。每个边缘有 37 个状态，协方差为 $\Sigma_0+\sum_j u_{ij}u_{ij}^\top$，其中 $\Sigma_0$ 为补零后的原协方差。八个零和列张成 $\cH$，因为叠放前两块并重排行后形成 Vandermonde 矩阵。它们的外积之和因此给出新增协方差的严格提升。原来的部分有半正定提升 $3\Pi\otimes\Sigma_0/2$。}
+
+\pair{Before dividing by $\sqrt p$, any mixed triple has first-coordinate sum of magnitude at least 80. At its largest new index $j$ a nonempty proper signed subsum of $1,j,-(1+j)$ has absolute value at least one. Each lower entry contributes at most $D_j/10$ in absolute value. Since $Q_I\succ D/5$ on the first three coordinates, the mixed cost exceeds $80^2/5$, more than the required $i h_*$ for $i$ original A entries. New triples with a common level and sign have sum zero. Hence all 13 lower bounds and the attaining couplings scale by $p$ before division and recover the exact tabulated values afterwards. The large atoms serve only to separate the levels.}%
+     {在除以 $\sqrt p$ 之前，任意混合三元组第一坐标之和的绝对值至少为 80。对其最大新增指标 $j$，从 $1,j,-(1+j)$ 中取任意非空真子集并分别赋正负号，和的绝对值至少为一。较低层每一项的第一坐标绝对值至多为 $D_j/10$。由于在前三个坐标上 $Q_I\succ D/5$，混合行的代价超过 $80^2/5$，足以覆盖原 A 项个数 $i$ 所需的 $i h_*$。共用层号和符号的新增三元组之和为零。因此在缩放前，13 个下界及相应的最优耦合代价均乘以 $p$，缩放后恢复表中精确值。大原子的作用仅是分离各层。}
+
+\subsection{\pair{What changes for finite support?}%
+     {有限支撑会改变什么}}\label{sec:countable}
+\pair{For a fixed countably supported law, almost every scalar projection decides $n$-CM. The possible nonzero values of $S$ form a countable set, and each excludes just one orthogonal hyperplane of directions. Outside their union a constant-sum coupling of the projection lifts to a constant sum in full dimension. The same holds for relative Lebesgue measure inside $\Delta_d$, since the simplex spans $\R^d$. Thus the positive-limit examples of Table~\ref{tab:deletions} cannot replace the continuous components of Table~\ref{tab:books} for the all-directions zero test.}%
+     {固定一个可数支撑分布后，几乎每个标量投影都能判定其 $n$ 重完全可混合性。$S$ 的非零可能值组成可数集，每个值只排除一个与之正交的方向超平面。在这些超平面的并之外，投影的常数和耦合可以提升为全维常数和耦合。由于单纯形张成 $\R^d$，对 $\Delta_d$ 内部的相对 Lebesgue 测度亦然。因此，对所有方向作零限额检验时，表~\ref{tab:deletions} 的正限额例子无法取代表~\ref{tab:books} 的连续分量。}
+
+\pair{If the projections are fixed first, a finite law can be chosen with all those proper images $n$-CM and a positive full residual, as shown in Supplement~C. Furthermore, rounding \eqref{eq:law} at $c=d$ with pointwise error at most $\varepsilon$ gives a finite law $\widehat\mu$ with}%
+     {若先固定有限个真子空间投影，则可选择一个有限支撑分布，使指定的像均为 $n$-CM 而全维残差为正，见补充材料 C。此外，将 $c=d$ 时的 \eqref{eq:law} 作逐点误差至多为 $\varepsilon$ 的舍入，则所得有限分布 $\widehat\mu$ 满足}
+\[
+ \sqrt{V_{d-1}(\widehat\mu)}\le n\varepsilon,\qquad
+ \sqrt{V_d(\widehat\mu)}\ge\sqrt{v_d(d)}-n\varepsilon
+\]
+\pair{by \eqref{eq:stability}. Hence finite data can closely approximate the separation even uniformly over lower ranks.}%
+     {这是 \eqref{eq:stability} 的直接结果。因而即使要求在所有低秩方向上一致逼近，有限数据仍能近似呈现这种分离现象。}

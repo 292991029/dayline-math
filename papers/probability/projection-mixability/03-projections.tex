@@ -1,0 +1,230 @@
+\section{\pair{Projection tests by constrained transport}%
+     {通过受约束传输检验投影}}\label{sec:reduce}
+\pair{Let $\alpha,\beta$ be centrally symmetric probability laws on the closed unit ball of a Euclidean space. In \eqref{eq:law} replace $e$ by a vector $v$ of norm at most one, and $Y,Z$ by offsets with laws $\alpha,\beta$. Write $\mu_c(v;\alpha,\beta)$ for the resulting law. For a continuous nondecreasing convex loss $\ell$ on $[0,\infty)$ with $\ell(0)=0$, define}%
+     {设 $\alpha,\beta$ 是欧氏空间闭单位球上关于原点对称的概率分布。在 \eqref{eq:law} 中将 $e$ 换成范数至多为一的向量 $v$，将 $Y,Z$ 换成分布分别为 $\alpha,\beta$ 的偏移量，记所得分布为 $\mu_c(v;\alpha,\beta)$。对 $[0,\infty)$ 上连续、非减且满足 $\ell(0)=0$ 的凸损失函数 $\ell$，定义}
+\begin{equation}\label{eq:transport}
+ \TT_{c,\ell}(\alpha,\beta)
+   =\min_{\pi_1=\alpha,\ \pi_2\le c\beta}\int\ell(\norm{x-z})\,\pi(\rd x,\rd z).
+\end{equation}
+\pair{Here $\pi$ is a probability measure on pairs and domination holds on all Borel sets. The feasible set is nonempty and weakly compact. For squared loss the cost vanishes precisely when $\alpha\le c\beta$, since then the diagonal plan is feasible.}%
+     {其中 $\pi$ 是二元概率测度，控制关系对所有 Borel 集成立。可行集非空且弱紧。平方损失的最小值为零当且仅当 $\alpha\le c\beta$，此时对角传输方案可行。}
+
+\begin{lem}[\pair{Reduction to two marginals}%
+     {化为双边缘问题}]\label{lem:reduction}
+\pair{For $\mu=\mu_c(v;\alpha,\beta)$ we have}%
+     {对 $\mu=\mu_c(v;\alpha,\beta)$ 有}
+\[
+ \min_{\gamma\in\Gamma_n(\mu)}\E_\gamma\ell(\norm S)
+      \le q\,\TT_{c,\ell}(\alpha,\beta).
+\]
+\pair{Equality holds for $\norm v=1$, and for $\norm v\ge 2/3$ if both offsets are rotationally invariant.}%
+     {当 $\norm v=1$ 时等号成立。若两个偏移量的分布均旋转不变，则 $\norm v\ge 2/3$ 时等号就成立。}
+\end{lem}
+
+\begin{proof}
+\pair{Averaging a minimiser of \eqref{eq:transport} with its reflection through the origin gives a symmetric minimiser $\pi$ with second marginal $\lambda$. With probability $q$ choose the row}%
+     {将 \eqref{eq:transport} 的一个最优解与其关于原点的反射取平均，得到对称最优解 $\pi$，记第二边缘为 $\lambda$。以概率 $q$ 取如下样本行}
+\begin{equation}\label{eq:paired}
+ ((6m+3)v+x,\underbrace{-6v,\ldots,-6v}_{m},3v-z),
+           \qquad (x,z)\sim\pi .
+\end{equation}
+\pair{With the remaining probability use}%
+     {以其余概率取}
+\begin{equation}\label{eq:unused}
+ (3v+w,3v-w,\underbrace{0,\ldots,0}_{m}),
+   \qquad w\sim(c\beta-\lambda)/(c-1).
+\end{equation}
+\pair{Permute the chosen row uniformly. If $c=1$ then $\lambda=\beta$ and the second row type is unnecessary. For $c>1$ the expected counting measure of the offsets at $3v$ is}%
+     {对选出的样本行均匀置换。当 $c=1$ 时有 $\lambda=\beta$，无需第二类行；当 $c>1$ 时，基点 $3v$ 处偏移量的期望计数测度为}
+$q\lambda+2(1-q)(c\beta-\lambda)/(c-1)=cq\beta$.
+\pair{The other counts agree with \eqref{eq:law}, so every position has the required law. The two centred sums are $x-z$ and zero, giving the upper bound.}%
+     {其余计数也与 \eqref{eq:law} 一致，因而每个位置都具有所需分布。两类行的中心化和分别为 $x-z$ 与零，从而得到上界。}
+
+\pair{For the reverse inequality we must account for rows having neither of the displayed forms. Label the components of \eqref{eq:law} in order by A, B, C and O. Even when their supports overlap, attaching a label to each entry from its conditional mixture probabilities preserves the counting measures. For a row containing $i,j,h$ labels of types A, B and C, respectively, set}%
+     {为证明反向不等式，须处理不属于以上两类的行。将 \eqref{eq:law} 的四个分量依次记为 A、B、C、O。即使支撑重叠，也可按条件混合概率为各项附上标签，从而保持各自的计数测度。一行中 A、B、C 三类标签分别有 $i,j,h$ 个时，令}
+\[
+ J=6(mi-j)+3(i+h-2),\qquad a=\norm v.
+\]
+\pair{Call a row matched if $(i,j,h)=(1,m,1)$. Its centred sum is $x-z$, where $x$ and $-z$ are the A and C offsets. On any unmatched row with $i\ge1$,}%
+     {称 $(i,j,h)=(1,m,1)$ 的行为匹配行。此时中心化和为 $x-z$，其中 $x$ 和 $-z$ 分别是 A 和 C 的偏移量。在任意 $i\ge1$ 的非匹配行上有}
+\begin{equation}\label{eq:integer}
+ \norm S\ge a|J|-i-h,\qquad |J|\ge3(i+h).
+\end{equation}
+\pair{The locations contribute $Jv$ to the centred sum, and the offsets have total norm at most $i+h$. This gives the first inequality. For $i=1$, the unmatched cases $j=m+1$ and $j=m$ have $h=0$, giving values of $|J|$ equal to $9$ and $3$, respectively. If $j\le m-1$, then $J\ge3(1+h)$. For $i\ge2$, the bound $j\le n-i$ gives $mi-j\ge(n-1)i-n\ge i-1$, so $J\ge9i+3h-12\ge3(i+h)$.}%
+     {各分量基点对中心化和的贡献为 $Jv$，偏移量之和的范数至多为 $i+h$，故有第一式。若 $i=1$，则在非匹配情形 $j=m+1$ 或 $j=m$ 下必有 $h=0$，相应的 $|J|$ 为 $9$ 或 $3$。若 $j\le m-1$，则 $J\ge3(1+h)$。若 $i\ge2$，由 $j\le n-i$ 得 $mi-j\ge(n-1)i-n\ge i-1$，因而 $J\ge9i+3h-12\ge3(i+h)$。}
+
+\pair{Let $\pi^0$ be the expected measure of the pairs $(x,z)$ on matched rows, divided by $q$. For any Borel set $D$, writing $y_l$ for the actual offset in position $l$,}%
+     {令 $\pi^0$ 为匹配行上 $(x,z)$ 的期望计数测度除以 $q$ 所得的测度。以 $y_l$ 表示位置 $l$ 的实际偏移量，则对任意 Borel 集 $D$ 有}
+\[
+ q\pi^0_1(D)\le\E\sum_{l:\mathrm A}{\bf1}_{\{y_l\in D\}}=q\alpha(D),
+\quad
+ q\pi^0_2(D)\le\E\sum_{l:\mathrm C}{\bf1}_{\{-y_l\in D\}}=cq\beta(D).
+\]
+\pair{If $\pi^0$ has mass $u<1$, couple $\alpha-\pi^0_1$ to the fraction $(1-u)/(c-u)$ of $c\beta-\pi^0_2$. This completes a feasible plan at added cost at most $(1-u)\ell(2)$. The expected number of A entries outside matched rows is $q(1-u)$. For $a=1$, \eqref{eq:integer} and convexity bound each such row's loss below by $\ell(2i)\ge i\ell(2)$. Their expected cost covers the completion multiplied by $q$, proving the reverse inequality.}%
+     {若 $\pi^0$ 的质量为 $u<1$，将 $\alpha-\pi^0_1$ 与 $c\beta-\pi^0_2$ 的 $(1-u)/(c-u)$ 倍耦合。这样补成的方案可行，补全代价至多为 $(1-u)\ell(2)$。匹配行以外 A 项的期望数为 $q(1-u)$。在 $a=1$ 时，由 \eqref{eq:integer} 与凸性，每个此类行的损失至少为 $\ell(2i)\ge i\ell(2)$。这些行的期望代价足以支付补全代价的 $q$ 倍，反向不等式得证。}
+
+\pair{For rotationally invariant offsets, \eqref{eq:transport} equals the problem for their radii with cost $\ell(|r-s|)$. The reverse triangle inequality gives one direction, and a shared independent uniform direction for the two radii gives the other. Project $\pi^0$ to radii before completing it. The added pairs now cost at most $\ell(1)$ each, and $a\ge2/3$ in \eqref{eq:integer} gives $\norm S\ge i$ on the required rows.}%
+     {若偏移量旋转不变，\eqref{eq:transport} 等于以 $\ell(|r-s|)$ 为代价的半径传输问题。反三角不等式给出一个方向，给两个半径配上共同的独立均匀方向即可得到另一个方向。先将 $\pi^0$ 投影到半径再补全，每对新增半径的代价至多为 $\ell(1)$。当 $a\ge2/3$ 时，\eqref{eq:integer} 保证相应行上 $\norm S\ge i$，结论随之成立。}
+\end{proof}
+
+\subsection{\pair{Projections, including tilted subspaces}%
+     {投影与倾斜子空间}}\label{sec:tilt}
+\pair{For a $k$-plane $L$, let $\alpha_k,\beta_k$ denote the laws of $P_LY,P_LZ$ in orthonormal coordinates. Let $G_k,F_k$ be the respective distribution functions of their radii. For $k<d$ the squared radii have beta laws with parameters}%
+     {对 $k$ 维子空间 $L$，以 $\alpha_k,\beta_k$ 表示在正交坐标下 $P_LY,P_LZ$ 的分布，分别记其半径分布函数为 $G_k,F_k$。当 $k<d$ 时，两个半径的平方服从 Beta 分布，参数依次为}
+\[
+ \left(\frac k2,\frac{d-k}{2}+1\right),\qquad
+ \left(\frac k2,\frac{d-k}{2}\right),
+\]
+\pair{These follow by slicing the ball and by normalising a standard Gaussian vector, respectively. The directions are conditionally uniform, with a fair sign for $k=1$. Dividing the densities gives}%
+     {前者由单位球切片得到，后者由标准高斯向量归一化得到。给定半径，方向均匀分布，$k=1$ 时即正负号等概率。密度相除可得}
+\begin{equation}\label{eq:ratio}
+ \frac{\rd\alpha_k}{\rd\beta_k}(x)=c_k(1-\norm x^2),\qquad \norm x<1.
+\end{equation}
+\pair{The essential supremum is $c_k$. In full dimension the two laws are mutually singular.}%
+     {其本质上确界为 $c_k$。全维时两个分布互相奇异。}
+
+\begin{prop}[\pair{Detection by a random projection}%
+     {随机投影的检出概率}]\label{prop:tilt}
+\pair{For $k<d$ and $c<c_k$, every $k$-plane with $\norm{P_Le}\ge1/3$ gives a projection that is not $n$-CM. Thus a uniformly random $k$-plane detects failure with probability at least}%
+     {当 $k<d$ 且 $c<c_k$ 时，任一满足 $\norm{P_Le}\ge1/3$ 的 $k$ 维子空间上的投影都不是 $n$-CM。因此均匀随机选取 $k$ 维子空间时，检出不可混合性的概率至少为}
+\[
+ \Prob\{B\ge1/9\},\qquad B\sim{\rm Beta}(k/2,(d-k)/2).
+\]
+\pair{For $c\ge c_k$ all rank-$k$ images are $n$-CM.}%
+     {当 $c\ge c_k$ 时，所有秩 $k$ 的像均为 $n$-CM。}
+\end{prop}
+
+\begin{proof}
+\pair{The projected law is $\mu_c(P_Le;\alpha_k,\beta_k)$. Under domination in \eqref{eq:ratio} the diagonal plan gives the last claim. Conversely, the A offset has norm strictly below one almost surely. Thus for $a\ge1/3$ the first inequality in \eqref{eq:integer} is strict on unmatched rows containing A and its right side is nonnegative. A constant sum forces every A to be matched with $x=z$, which implies $\alpha_k\le c\beta_k$ by the counting inequalities. Rotational invariance gives the stated beta law for $\norm{P_Le}^2$.}%
+     {投影分布是 $\mu_c(P_Le;\alpha_k,\beta_k)$。若 \eqref{eq:ratio} 给出所需的控制关系，对角方案即证最后一项。反过来，A 的偏移量范数几乎处处严格小于一。因此当 $a\ge1/3$ 时，含 A 的非匹配行上 \eqref{eq:integer} 的第一个不等式严格成立，且右端非负。常数和迫使每个 A 都匹配并满足 $x=z$，由计数不等式得到 $\alpha_k\le c\beta_k$。旋转不变性给出 $\norm{P_Le}^2$ 的上述 Beta 分布。}
+\end{proof}
+
+\pair{This proves the threshold in Theorem~\ref{thm:projection}. The same necessity argument in full dimension excludes a constant sum. The bounds $1/3$ and $2/3$ are sufficient angular conditions whose optimality is not needed. For hyperplanes with $c<d$ the probability bound tends to one as $d\to\infty$, since $\E(1-B)=1/d$.}%
+     {这就证明了定理~\ref{thm:projection} 的阈值。全维时相同的必要性论证排除了常数和。$1/3$ 和 $2/3$ 是相应的充分角度条件，本文无需其最优性。对满足 $c<d$ 的超平面情形，由 $\E(1-B)=1/d$ 可知该概率下界在 $d\to\infty$ 时趋于一。}
+
+\subsection{\pair{A moment criterion beyond the uniform ball}%
+     {一般径向分布的矩判据}}\label{sec:moment}
+\pair{Let $\mu_{c,R}$ replace $Y$ by $RU$ in \eqref{eq:law}, where $0\le R\le1$ and $U$ is an independent uniform direction in $\R^d$. Write $T_k$ for the projected radius of $Z$ on a $k$-plane, independent of $R$. For $k<d$, rotational invariance and Lemma~\ref{lem:reduction} on a plane containing $e$ give}%
+     {在 \eqref{eq:law} 中将 $Y$ 换成 $RU$，所得分布记为 $\mu_{c,R}$，其中 $0\le R\le1$，$U$ 为 $\R^d$ 中独立的均匀方向。记 $T_k$ 为 $Z$ 在 $k$ 维子空间上的投影半径，并令它与 $R$ 独立。若 $k<d$，在包含 $e$ 的子空间上运用引理~\ref{lem:reduction}，结合旋转不变性得到}
+\begin{equation}\label{eq:rt}
+  \text{\pair{every rank-$k$ image is $n$-CM}{每个秩 $k$ 的像均为 $n$-CM}}\quad\Longleftrightarrow\quad
+       \Law(RT_k)\le c\Law(T_k).
+\end{equation}
+\pair{The forward implication needs only one plane containing $e$. Conversely, the diagonal plan works on every $k$-plane.}%
+     {正向只需一个包含 $e$ 的子空间，逆向则在每个 $k$ 维子空间上都能使用对角方案。}
+
+\begin{prop}[\pair{Negative moments and codimension}%
+     {负阶矩与余维}]\label{prop:moment}
+\pair{For $1\le k\le d-2$, all rank-$k$ images of $\mu_{c,R}$ are $n$-CM if and only if $\E R^{-k}\le c$, with the value $+\infty$ at $R=0$. For $k=d-1$ the moment condition remains necessary but can be insufficient.}%
+     {当 $1\le k\le d-2$ 时，$\mu_{c,R}$ 的所有秩 $k$ 的像均为 $n$-CM 当且仅当 $\E R^{-k}\le c$，其中 $R=0$ 时取值 $+\infty$。当 $k=d-1$ 时，该矩条件仍然必要，但可能不充分。}
+\end{prop}
+
+\begin{proof}
+\pair{An atom at zero violates \eqref{eq:rt}. Otherwise $F_k(t)\sim Ct^k$ at zero with $C>0$, so Fatou's lemma applied to $F_k(t/R)/F_k(t)$ proves necessity. For sufficiency, the density of a sphere projection with respect to $k$-dimensional volume is proportional to $(1-\norm x^2)^{\beta-1}$ in the ball, with $\beta=(d-k)/2$. When $\beta\ge1$ this density is radially nonincreasing, so scaling by a given $R$ increases it by at most $R^{-k}$. Averaging gives domination. For $\beta=1/2$ take $R=r_0\in(0,1)$ deterministic and $c=r_0^{-k}$. The scaled density diverges as $\norm x\uparrow r_0$ while the original stays bounded there, precluding domination by any finite multiple.}%
+     {零点原子会违反 \eqref{eq:rt}。否则在零附近 $F_k(t)\sim Ct^k$，其中 $C>0$，对 $F_k(t/R)/F_k(t)$ 用 Fatou 引理即得必要性。为证充分性，注意球面投影关于 $k$ 维体积的密度在球内正比于 $(1-\norm x^2)^{\beta-1}$，其中 $\beta=(d-k)/2$。若 $\beta\ge1$，则沿半径非增，给定 $R$ 后缩放至多将密度增至原来的 $R^{-k}$ 倍。取平均即得控制关系。若 $\beta=1/2$，令 $R=r_0\in(0,1)$ 为常数，取 $c=r_0^{-k}$。当 $\norm x\uparrow r_0$ 时，缩放密度发散而原密度有界，任何有限倍数都无法控制。}
+\end{proof}
+
+\pair{The uniform ball gives $\E R^{-k}=d/(d-k)$, with the hyperplane case following separately from \eqref{eq:ratio}. More generally, \eqref{eq:rt} at any positive rank forces $\E(1/R)<\infty$. This is precisely the moment condition used for the curvature in Section~\ref{sec:geometry}.}%
+     {均匀球给出 $\E R^{-k}=d/(d-k)$，超平面情形由 \eqref{eq:ratio} 单独推出。更一般地，在任意正秩下成立的 \eqref{eq:rt} 都推出 $\E(1/R)<\infty$。这正是第~\ref{sec:geometry} 节曲率分析所需的矩条件。}
+
+\subsection{\pair{Exact losses and the residual law}%
+     {精确损失与残差分布}}\label{sec:quantile}
+\pair{Use the left quantile $F^{-1}(u)=\inf\{x:F(x)\ge u\}$ for $0<u<1$, with $F_d^{-1}=1$ and $G_d^{-1}(u)=u^{1/d}$. Define}%
+     {采用左分位数 $F^{-1}(u)=\inf\{x:F(x)\ge u\}$，其中 $0<u<1$，并令 $F_d^{-1}=1$，$G_d^{-1}(u)=u^{1/d}$。定义}
+\begin{equation}\label{eq:delta}
+ \delta_k(u)=\big[F_k^{-1}(u/c)-G_k^{-1}(u)\big]_+,\qquad
+ D_{k,p}=\int_0^1\delta_k(u)^p\sd u,\qquad p\ge1.
+\end{equation}
+
+\begin{prop}[\pair{One coupling for all radial losses}%
+     {同时适用于各径向损失的耦合}]\label{prop:radial}
+\pair{For each $k$-plane $L$ there exists a coupling $\gamma_L\in\Gamma_n(\mu_c)$, independent of $\ell$, such that}%
+     {对每个 $k$ 维子空间 $L$，存在与 $\ell$ 无关的耦合 $\gamma_L\in\Gamma_n(\mu_c)$ 满足}
+\begin{equation}\label{eq:achieved}
+ \E_{\gamma_L}\ell(\norm{P_LS})=q\int_0^1\ell(\delta_k(u))\sd u,\qquad
+ \Cov_{\gamma_L}(P_LS)=\frac{qD_{k,2}}{k}I_L.
+\end{equation}
+\pair{When $\norm{P_Le}\ge2/3$, this coupling minimises every loss in Lemma~\ref{lem:reduction} on $L$, and every squared-loss minimiser has the same projected residual law. In particular the first expression in \eqref{eq:achieved} equals the supremum over $k$-planes of the minimum cost.}%
+     {若 $\norm{P_Le}\ge2/3$，则该耦合在 $L$ 上同时最小化引理~\ref{lem:reduction} 中的每种损失，并且所有平方损失最优解有相同的投影残差分布。特别地，\eqref{eq:achieved} 中的第一项等于各 $k$ 维子空间上最小代价的上确界。}
+\end{prop}
+
+\begin{proof}
+\pair{Suppress the rank index. A feasible second radial distribution function $H$ satisfies $H\le cF$, whence $H^{-1}(u)\ge F^{-1}(u/c)$. For given radial laws, matching equal quantiles minimises $\ell(|r-s|)$ because convexity gives, for $r\le r'$ and $s\le s'$,}%
+     {省略秩下标。可行的第二半径分布函数 $H$ 满足 $H\le cF$，所以 $H^{-1}(u)\ge F^{-1}(u/c)$。给定两个半径分布，同分位数匹配使 $\ell(|r-s|)$ 的期望最小。这是因为对 $r\le r'$ 与 $s\le s'$，凸性给出}
+\[
+ \ell(|r-s|)+\ell(|r'-s'|)\le\ell(|r-s'|)+\ell(|r'-s|).
+\]
+\pair{On a finite grid take a minimiser maximising the expected product of the radii. Exchanging crossed mass rules out any strict crossing. Rounding each radius to a successively finer grid gives the assertion by uniform continuity. Thus \eqref{eq:transport} is bounded below by the integral in \eqref{eq:achieved} before multiplication by $q$.}%
+     {在有限格点上，从最小化代价的方案中选取半径乘积期望最大的一个。交换交叉的质量便能排除严格交叉。在越来越细的格点上对半径取整，由一致连续性得到一般结论。因此 \eqref{eq:transport} 的下界正是 \eqref{eq:achieved} 中尚未乘以 $q$ 的积分。}
+
+\pair{For attainment let $H_*=\min(G,cF)$. It is important to check domination as measures. When $k<d$, the ratio $G'/F'=c_k(1-r^2)$ decreases. If $1<c<c_k$, then $G-cF$ first increases and then decreases to $1-c<0$. Up to the positive crossing $H_*=cF$, and afterwards $H_*=G$ with $G'\le cF'$. Continuity at the crossing gives $\rd H_*\le c\sd F$. For $c=1$ take $H_*=F$, for $c\ge c_k$ take $H_*=G$, and in full dimension take the point mass at one.}%
+     {为取到下界，令 $H_*=\min(G,cF)$。关键是检验测度意义下的控制。若 $k<d$，密度比 $G'/F'=c_k(1-r^2)$ 递减。当 $1<c<c_k$ 时，$G-cF$ 先增后减至 $1-c<0$。在正半轴上的交点以前 $H_*=cF$，之后 $H_*=G$ 且 $G'\le cF'$。由交点处的连续性知 $\rd H_*\le c\sd F$。当 $c=1$ 时取 $H_*=F$，当 $c\ge c_k$ 时取 $H_*=G$，全维情形则取集中于一的点质量。}
+
+\pair{Let $U$ be a uniform direction in $L$ and $T$ an independent uniform variable on $(0,1)$. Use}%
+     {令 $U$ 是 $L$ 内的均匀方向，$T$ 是与之独立的 $(0,1)$ 上均匀变量。取}
+\[
+ x=G^{-1}(T)U,\qquad
+ z=H_*^{-1}(T)U=\max\{G^{-1}(T),F^{-1}(T/c)\}U.
+\]
+\pair{In \eqref{eq:paired}--\eqref{eq:unused} the projected residual is $-\delta_k(T)U$ with probability $q$ and zero otherwise. Lifting and using $\E UU^\top=I_L/k$ proves \eqref{eq:achieved}. Lemma~\ref{lem:reduction} gives optimality for the stated planes.}%
+     {在 \eqref{eq:paired} 和 \eqref{eq:unused} 中，投影残差以概率 $q$ 等于 $-\delta_k(T)U$，其余情形为零。提升该耦合并用 $\E UU^\top=I_L/k$ 即得 \eqref{eq:achieved}。对命题指定的子空间，最优性来自引理~\ref{lem:reduction}。}
+
+\pair{To identify all optimal squared-loss residuals, set $T_*(r)=\max\{r,F^{-1}(G(r)/c)\}$ with continuous endpoint extensions for $k<d$, and $T_*=1$ for $k=d$. This nondecreasing map sends $\rd G$ to $\rd H_*$. Define}%
+     {为确定所有平方损失最优解的残差，若 $k<d$，令 $T_*(r)=\max\{r,F^{-1}(G(r)/c)\}$ 并在端点作连续延拓；若 $k=d$ 则令 $T_*=1$。该非减映射将 $\rd G$ 推至 $\rd H_*$。定义}
+\[
+ \phi(r)=2\int_r^1(T_*(t)-t)\sd t,\qquad
+ \psi(s)=\min_{0\le x\le1}\{(s-x)^2-\phi(x)\}.
+\]
+\pair{Then $0\le\phi(r)\le(1-r)^2$ and $\psi\le0$. The derivative of the expression minimised in $\psi$ is $2(T_*(x)-s)$, so $\phi(r)+\psi(T_*(r))=(T_*(r)-r)^2$. Moreover $\psi=0$ almost everywhere under $c\sd F-\rd H_*$. For $k<d$ the unused radii $s$ satisfy $T_*(t)=t$ for $t\ge s$, giving $\phi(s)=0$ and equality at $s$. In full dimension $\psi(1)=0$.}%
+     {于是 $0\le\phi(r)\le(1-r)^2$ 且 $\psi\le0$。定义 $\psi$ 时被最小化的表达式的导数为 $2(T_*(x)-s)$，故 $\phi(r)+\psi(T_*(r))=(T_*(r)-r)^2$。此外，相对于 $c\sd F-\rd H_*$，有 $\psi=0$ 几乎处处成立。若 $k<d$，未使用的半径 $s$ 对所有 $t\ge s$ 满足 $T_*(t)=t$，故 $\phi(s)=0$ 且在 $s$ 取等。全维时有 $\psi(1)=0$。}
+
+\pair{Assign $\phi$ to A radii, $\psi$ to C radii and zero to the other entries. On a matched row the sum of these assignments is at most the squared loss by the reverse triangle inequality. On unmatched rows containing A it is strictly less than $i$ almost surely, while the squared loss is at least $i^2$ by \eqref{eq:integer}. With no A the sum is nonpositive. Its expectation equals}%
+     {给 A 的半径赋值 $\phi$，给 C 的半径赋值 $\psi$，其余项赋零。在匹配行上，反三角不等式表明赋值之和不超过平方损失。在含 A 的非匹配行上，赋值之和几乎处处严格小于 $i$，而由 \eqref{eq:integer}，平方损失至少为 $i^2$。不含 A 时赋值之和非正。其期望等于}
+\[
+ q\left(\int\phi\sd G+c\int\psi\sd F\right)
+              =q\int(T_*(r)-r)^2\sd G(r)=qD_{k,2}.
+\]
+\pair{Equality forces every A to be matched and every row without A to have zero residual. On matched rows $0<r<1$ almost surely, so equality requires $s=T_*(r)$ by the derivative condition and alignment by equality in the reverse triangle inequality. Since the matched A offsets now exhaust their marginal, the residual law is fixed. This leaves open the dependence among the original entries.}%
+     {要取等，每个 A 都必须匹配，每个不含 A 的行都必须有零残差。在匹配行上 $0<r<1$ 几乎处处成立，故导数条件迫使 $s=T_*(r)$，而反三角不等式的等号要求方向一致。此时匹配行穷尽了 A 的全部边缘测度，故残差分布唯一。原始分量之间的相依结构仍可能有不同选择。}
+\end{proof}
+
+\begin{rem}\label{rem:linear}
+\pair{A single linear loss need not determine the covariance. Take $n=d=3$, $c=1$ and the first two coordinates. The quantiles are $r(u)=\sqrt{1-(1-u)^{2/3}}$ and $s(u)=\sqrt{1-(1-u)^2}$. For directions $U=(\cos\theta,\sin\theta)$ with $\cos(2\theta)>0$, exchange the adjacent intervals $[1/4,3/8)$ and $[3/8,1/2)$ by translation in the argument of $s$ alone. The conditional argument is still uniform. Since $s(1/4)>r(1/2)$, the second radius remains at least the first. The expected length is unchanged. In those sectors the conditional second moment increases by}%
+     {仅以线性损失作目标时，协方差未必唯一。取 $n=d=3$、$c=1$ 及前两个坐标。分位数为 $r(u)=\sqrt{1-(1-u)^{2/3}}$ 与 $s(u)=\sqrt{1-(1-u)^2}$。对于满足 $\cos(2\theta)>0$ 的方向 $U=(\cos\theta,\sin\theta)$，仅对 $s$ 的自变量以平移方式交换相邻区间 $[1/4,3/8)$ 与 $[3/8,1/2)$。给定方向，自变量仍为均匀分布。由 $s(1/4)>r(1/2)$，第二半径仍不小于第一半径，故长度期望不变。在这些扇区上，条件二阶矩的增量为}
+\[
+ 2\int_{1/4}^{3/8}\{r(u+1/8)-r(u)\}\{s(u+1/8)-s(u)\}\sd u>0.
+\]
+\pair{Multiplying the increment by $\cos(2\theta)$ and integrating shows that the two coordinate variances differ. On the plane orthogonal to $e$ in this example the projected law is radial, so a randomly rotated equilateral triangle with a common random radius gives zero loss. Thus the construction in \eqref{eq:achieved} can be suboptimal on a tilted plane.}%
+     {将增量乘以 $\cos(2\theta)$ 后积分可知两个坐标的方差不同。在同一例子中，垂直于 $e$ 的平面上的投影分布呈球对称性，用共同随机半径和随机旋转的正三角形便可使损失为零。因此 \eqref{eq:achieved} 中的构造在某些倾斜平面上未必最优。}
+\end{rem}
+
+\subsection{\pair{Worst lists of a given size}%
+     {固定长度下的最坏清单}}
+\pair{For the law \eqref{eq:law} we have the full curve}%
+     {对于 \eqref{eq:law} 中的分布，完整的秩曲线为}
+\begin{equation}\label{eq:curve}
+             V_k(\mu_c)=\frac{q}{k}D_{k,2},\qquad 1\le k\le d .
+\end{equation}
+\pair{Extend the span of any $k$ weights to a $k$-plane and use \eqref{eq:achieved}. The bound $\norm w\le1$ gives the upper estimate even for a menu of arbitrary size and rank at most $k$ with unit scales. For the first $k$ coordinates the maximum variance is at least the average $\E\norm{P_LS}^2/k$. Their span contains $e$, giving the reverse estimate. In full dimension}%
+     {将任意 $k$ 个权重的张成空间扩张为 $k$ 维子空间并用 \eqref{eq:achieved}。由 $\norm w\le1$ 即得上界，且对任意长度、秩至多为 $k$ 的单位尺度清单都成立。前 $k$ 个坐标方差的最大值至少为平均值 $\E\norm{P_LS}^2/k$。它们的张成空间包含 $e$，故得到反向估计。全维时}
+\[
+             D_{d,2}=\int_0^1(1-u^{1/d})^2\sd u=\frac{2}{(d+1)(d+2)}.
+\]
+\pair{This completes the proof of Theorem~\ref{thm:projection}. For any fixed coupling and any law the maximum over $\Delta_d$ already equals the maximum over the coordinates by convexity. The lower-rank conclusion in \eqref{eq:curve} uses the special law.}%
+     {定理~\ref{thm:projection} 得证。对任意分布和固定耦合，由凸性，$\Delta_d$ 上的最大值总是等于各坐标中的最大值。式 \eqref{eq:curve} 的低秩结论则利用了此处分布的特殊结构。}
+
+\pair{For $d=3$, $F_1(r)=r$ and $G_1(r)=(3r-r^3)/2$. Substituting $u=G_1(r)$ gives}%
+     {当 $d=3$ 时，$F_1(r)=r$ 且 $G_1(r)=(3r-r^3)/2$。代入 $u=G_1(r)$ 得}
+\begin{equation}\label{eq:cubic}
+ V_1(\mu_c)=\frac{3}{4c^2(1+c)}
+ \int_0^{\sqrt{(3-2c)_+}}r^2(3-2c-r^2)^2(1-r^2)\sd r
+ =\frac{4(3-2c)_+^{7/2}}{105c(1+c)}.
+\end{equation}
+\pair{Figure~\ref{fig:rank} illustrates the separation of ranks. Supplement~A derives the exponent at a general rank threshold.}%
+     {图~\ref{fig:rank} 展示了不同秩的分离现象。补充材料 A 推导一般秩阈值附近的临界指数。}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.90\linewidth]{figures/variance.pdf}
+\caption{\pair{Worst values $V_k$ against the mixture parameter $c$ for unit scales in dimension three. The first two vanish at $3/2$ and $3$, while $V_3$ stays positive. The curves use \eqref{eq:curve} and numerical quadrature. OpenAI Codex (GPT-6) wrote the plotting code.}%
+     {三维单位尺度清单的最坏值 $V_k$ 随混合参数 $c$ 的变化。前两条曲线分别在 $3/2$ 和 $3$ 降至零，$V_3$ 始终为正。由 \eqref{eq:curve} 与数值积分计算，绘图代码由 OpenAI Codex（GPT-6）生成。}}\label{fig:rank}
+\end{figure}

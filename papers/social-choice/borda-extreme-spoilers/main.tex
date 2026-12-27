@@ -1,0 +1,783 @@
+% Common bilingual manuscript. Compile spoilers-en.tex (LuaLaTeX, XeLaTeX,
+% pdfLaTeX, or Tectonic) or spoilers-zh.tex (LuaLaTeX, XeLaTeX, or Tectonic).
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23.5mm,top=23.5mm,bottom=23mm,headheight=15pt,headsep=10pt,footskip=22pt]{geometry}
+\usepackage{iftex}
+\ifdefined\Chinese
+  \ifluatex
+    \usepackage{fontspec}
+    \usepackage[english]{babel}
+    \babelprovide[import, main]{chinese}
+    \babelfont{rm}[ItalicFont=Noto Serif CJK SC]{Noto Serif CJK SC}
+    \babelfont{sf}[ItalicFont=Noto Sans CJK SC]{Noto Sans CJK SC}
+    \babelfont{tt}{Latin Modern Mono}
+    \babelfont[english]{rm}{Latin Modern Roman}
+    \babelfont[english]{sf}{Latin Modern Sans}
+    \babelfont[english]{tt}{Latin Modern Mono}
+  \else
+    \usepackage{fontspec}
+    \usepackage{xeCJK}
+    \IfFontExistsTF{SimSun}{%
+      \setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}%
+      \setCJKmonofont{SimSun}%
+    }{%
+      \setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}%
+      \setCJKmonofont{FandolFang-Regular.otf}%
+    }
+    \IfFontExistsTF{SimHei}{\setCJKsansfont{SimHei}}{\setCJKsansfont{FandolHei-Regular.otf}}
+  \fi
+  \usepackage{amsmath,amssymb,booktabs,array,indentfirst,xcolor,fancyhdr}
+  \renewcommand{\abstractname}{摘要}
+  \newcommand{\bi}[2]{#1}
+  \linespread{1.12}
+\else
+  \ifluatex
+    \usepackage{fontspec}
+    \usepackage{lmodern}
+  \else\ifxetex
+    \usepackage{fontspec}
+    \usepackage{lmodern}
+  \else
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+  \fi\fi
+  \usepackage{amsmath,amssymb,booktabs,array,microtype,xcolor,fancyhdr}
+  \newcommand{\bi}[2]{#2}
+  \linespread{1.045}
+\fi
+
+\definecolor{ink}{RGB}{23,52,74}
+\definecolor{link}{RGB}{20,78,108}
+\usepackage{amsthm}
+\usepackage{tikz}
+\newtheoremstyle{statement}{6pt plus 2pt}{5pt plus 2pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.55em}{}
+\theoremstyle{statement}
+\newtheorem{theorem}{\bi{定理}{Theorem}}
+\newtheorem{lemma}{\bi{引理}{Lemma}}
+\newtheorem{corollary}{\bi{推论}{Corollary}}
+\newtheorem{definition}{\bi{定义}{Definition}}
+\newtheorem{remark}{\bi{注}{Remark}}
+\renewcommand{\proofname}{\bi{证明}{Proof}}
+\ifdefined\Chinese\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}\fi
+\newcommand{\tabcap}[3]{\refstepcounter{table}\label{tab:#1}\par\nobreak
+  {\small\textbf{\tablename~\thetable}\quad\bi{#2}{#3}\par}\nobreak\smallskip}
+\newcommand{\tproof}[1]{\bi{定理~\ref{thm:#1} 的证明}{Proof of Theorem~\ref{thm:#1}}}
+\usepackage[unicode,colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link,bookmarksnumbered=true]{hyperref}
+\newcommand{\papername}{\bi{完整选票下 Borda 委员会选举中的极端扰乱者}{Extreme Spoilers in Complete-Ballot Borda Committee Elections}}
+\hypersetup{
+  pdftitle={\papername},
+  pdfauthor={},
+  pdfsubject={\bi{数理社会选择}{Mathematical Social Choice}}
+}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\ifdefined\Chinese\ifluatex\foreignlanguage{chinese}{完整选票下 Borda 委员会选举中的极端扰乱者}\else\papername\fi\else\papername\fi}
+\fancyhead[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\ifdefined\Chinese
+  \setlength{\parindent}{2em}
+\else
+  \setlength{\parindent}{1.5em}
+\fi
+\setlength{\parskip}{2.5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.16}
+
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{ink}\textbf{#1}}\quad}
+\newcommand{\Hh}[2]{H_{#1\mid #2}}
+\newcommand{\dd}{\mathcal D}
+
+\newcommand{\ball}[1]{\texttt{#1}}
+\newcommand{\sect}[2]{\section{\bi{#1}{#2}}}
+\newcommand{\sub}[2]{\subsection{\bi{#1}{#2}}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}\bi{完整选票下 Borda 委员会选举中的极端扰乱者}{Extreme Spoilers in Complete-Ballot\\[3pt]Borda Committee Elections}\par}
+\vspace{6pt}
+{\large\color{ink}\bi{人数上限、分界差与最优成对计数矩阵}{Sharp bounds, cutoff gaps, and optimal pair-count matrices}\par}
+\end{center}
+
+\vspace{2pt}
+\begin{abstract}
+\noindent\bi{在完整严格选票的 Borda 委员会选举中，若一名落选者单独退出便使原委员全部落选，且前后两场的当选分界都严格，则称该落选者为极端扰乱者。固定同一组选票，本文确定了任意席位数和候选人数下极端扰乱者人数的最大值。要使每名落选者都是极端扰乱者，单席至少需四人，二席至少需六人，$k\ge3$ 席至少需 $2k+3$ 人。在单席四人和二席六人这两个临界规模，给定初选与各场重选共同的最小分界差 $r\ge1$，并分别选择初选与重选是否允许分界同侧同分，本文求出四种情形的最少票数。按候选人统一改名归类，单席的最优成对计数矩阵唯一，二席的全部最优矩阵由二元线性丢番图方程的非负整数解和有限个符号轨道刻画。}
+{In a Borda committee election with complete strict rankings, an extreme spoiler is a loser whose withdrawal displaces every incumbent, with strict cutoffs in both tallies. We determine the maximum number of such losers on one profile for every committee size and candidate count. For every loser to be an extreme spoiler, the minimum number of candidates is four for one seat, six for two seats and $2k+3$ for $k\ge3$ seats. At the first two thresholds we determine the minimum electorate for each integer cutoff gap $r\ge1$, with ties on either side of the cutoff permitted or forbidden independently in the original and reduced elections. Up to relabeling, the optimal pair-count matrix is unique for one seat. For two seats the optimal matrices are classified by nonnegative integer solutions to a two-variable linear Diophantine equation and finitely many sign orbits.}
+\par\medskip\noindent\textbf{\bi{关键词：}{Keywords:}}\hspace{0.4em}%
+\bi{Borda 计分法；多席位委员会选举；极端扰乱者；议程收缩；成对计数矩阵；整数极值}{Borda rule; multiwinner elections; extreme spoilers; agenda contraction; pair-count matrices; integer optimization}
+\par\smallskip\noindent\textbf{MSC 2020}\quad 91B12, 91B14\qquad\textbf{JEL}\quad D71
+\end{abstract}
+
+\sect{引言}{Introduction}
+\bi{十七名选民在四名候选人中选一人。按 Borda 计分，$W$ 以 $27$ 分当选，比第二名多一分。若改为两两对决，$W$ 对每个对手都以 $9$ 比 $8$ 获胜。现在从原选票中删去落选者 $A$，得分最高的变成 $B$。恢复原名单，改删 $B$ 或 $C$，胜者分别变成 $C$ 或 $A$。三次重选中，$W$ 恰好都排第二。表~\ref{tab:four} 给出这十七张选票。}
+{Seventeen voters choose among four candidates. Under Borda's rule, $W$ wins with $27$ points, one ahead of the runner-up. In a head-to-head vote $W$ beats each rival by $9$ votes to $8$. Remove the losing candidate $A$ from the ballots and $B$ wins. Restore the original ballots and remove $B$ or $C$ instead. The winner is now $C$ or $A$, respectively. In all three elections $W$ finishes second. Table~\ref{tab:four} gives the seventeen ballots.}
+
+\bi{删去一人并未改变留存者之间的任何两两比较，却从每名留存者的总分中扣除了不同的分数。若要选出多名委员，一次退出最多能牵动多少席位？更强的问题是，在同一组选票上，究竟有多少名落选者各自退出时都能换掉整个委员会？前者只涉及一场重选，后者要求多场重选共用一套成对计数。}
+{A withdrawal leaves every comparison among the remaining candidates intact. It does change how many points each of them loses. With several seats at stake, how many incumbents can a single withdrawal displace? A stronger question asks how many different losers can each displace the entire committee on the same profile. All the resulting tallies must draw on one set of pair counts.}
+
+\bi{Brubach 等~\cite{BJMW} 将这类落选者称为极端扰乱者。在两种截断选票的计分约定下，他们给出了 $2k+1$ 人竞逐 $k$ 席、所有 $k+1$ 名落选者都是极端扰乱者的例子。人数再少，删人后就没有足够的原落选者填满所有席位。完整选票则要求每对候选人在每张票上合计恰得一分。本文证明，这个约束使上述人数下限对所有 $k\ge1$ 都无法达到，且在 $k\ge3$ 时再多一人也不够。}
+{Brubach et al.~\cite{BJMW} call such losers extreme spoilers. Under two scoring conventions for truncated ballots they give examples with $2k+1$ candidates for $k$ seats in which all $k+1$ losers are extreme spoilers. With fewer candidates too few losers would remain to fill the seats. On a complete ballot, however, each pair contributes exactly one point between its two members. We show that this restriction rules out the counting bound for every $k\ge1$. For $k\ge3$ even one additional candidate does not suffice.}
+
+\bi{在单席位社会选择中，Fishburn~\cite{Fish74} 较早考察了落选者退出导致原胜者失利的子集选择悖论；Brams 与 Fishburn~\cite{BF} 及 Nurmi~\cite{Nurmi} 评述了同一胜者在多个候选人子集上的命运，而 Saari~\cite{Saari89,Saari,Saari26} 系统刻画了同一偏好配置在不同子集上所能诱导的计分排序字典。在本文的四人一席临界情形中，固定 Borda 规则后，包含原胜者的全部三个三人子集同时受到同一批选票的约束：每个三人子集都必须选出唯一的新胜者，且同一个最小分界差下限 $r$ 必须同时在初选与三场重选中成立。}
+{In single-winner social choice, Fishburn~\cite{Fish74} studied the defeat of an initial winner after losing alternatives withdraw; Brams and Fishburn~\cite{BF} and Nurmi~\cite{Nurmi} surveyed the fate of a single winner across multiple subsets, while Saari~\cite{Saari89,Saari,Saari26} characterized the dictionary of rankings that one profile can induce across sub-elections. In our four-candidate, single-seat boundary problem under Borda's rule, all three triples containing the initial winner are constrained simultaneously by a single profile: each triple must elect a unique new winner, and a common cutoff-gap threshold $r$ must hold across both the full election and all three reduced elections.}
+
+\bi{分界差可以衡量这一现象对计分变化有多敏感。单席时，Sen 的收缩一致性条件 $\alpha$ 要求原胜者在仍包含他的缩小名单中继续当选~\cite{Sen}。考察 Condorcet 效率时，通常问存在两两多数胜者时该胜者当选的条件概率~\cite{Gehrlein}。这里可以对每个最小配置作出判断。原胜者在三个缩小名单中按 Borda 计分都排第二，却仍是各名单上的严格 Condorcet 胜者，唯一的例外是十四票时的两两对决为一胜两平。}
+{A prescribed margin at the cutoff measures how far the example lies from a tie. For one seat, Sen's contraction condition $\alpha$ requires the winner to remain chosen on every smaller agenda that retains that candidate~\cite{Sen}. Condorcet efficiency measures the conditional probability of electing a pairwise majority winner when one exists~\cite{Gehrlein}. Here the minimum electorates yield a statement about every optimal profile. Apart from the fourteen-voter case with one pairwise win and two ties, the incumbent is the strict Condorcet winner on each smaller agenda and ranks second under Borda on all three.}
+
+\bi{由此引出 Weber~\cite{Weber} 和 Brandt 等~\cite{Brandt} 研究过的一类极值问题。给定每场都要达到的分界差，至少需要多少名选民？复制一组选票会让所有分差成倍增加，却未必最省票。二席六人只要求分界严格时，分差一至少需 $162$ 票，分差二只需 $315$ 票，比直接复制节省九票。下文先消去原委员，得到落选者之间的反对称矩阵约束，再用三环不等式~\cite{GJR} 与模 $7$、模 $3$ 的同余条件求出两个临界规模的下界，最后逐一构造达到下界的矩阵。}
+{This leads to a minimum-electorate problem of the kind studied by Weber~\cite{Weber} and Brandt et al.~\cite{Brandt}. How many voters are needed to secure a given gap in every tally? Duplicating a profile doubles all the gaps, but it can waste votes. With two seats, six candidates and ties allowed away from the cutoff, a unit gap requires $162$ voters and a gap of two requires $315$, nine fewer than duplication would use. We first eliminate the incumbents to obtain a skew-symmetric constraint on the losers. Triangle inequalities~\cite{GJR} and congruences modulo $7$ and $3$ give the lower bounds at the two thresholds. Explicit profiles realize all the optimal matrices.}
+
+\sect{模型与主要结果}{Model and main results}
+\bi{设候选人集 $C$ 满足 $|C|=n=k+m$，其中席位数 $k \ge 1$，落选人数 $m \ge 1$。共有 $d \ge 1$ 位选民，每人提交一张关于 $C$ 的完整严格全序选票（允许重复票型）。全文按从左到右由最优至最劣书写选票，每名候选人在单张选票上按排在其右侧的对手人数计分。记 $N_{xy}$ 为将 $x$ 排在 $y$ 之前的选票数（$x \ne y$ 时 $N_{xy}+N_{yx}=d$），$m_{xy}=2N_{xy}-d$ 为成对净胜差，则候选人 $x$ 的初选总分及删去 $i \ne x$ 后的重选总分分别为}
+{Let $C$ be a candidate set of size $|C|=n=k+m$, with $k,m\ge1$. An electorate of $d\ge1$ voters submits complete strict rankings of $C$, written from most preferred on the left to least preferred on the right, with repeated rankings permitted. On each ballot a candidate receives one point for every rival ranked below it. Writing $N_{xy}$ for the number of ballots preferring $x$ to $y$ (so $N_{xy}+N_{yx}=d$ for $x\ne y$) and $m_{xy}=2N_{xy}-d$ for the pairwise majority margin, the scores of $x$ before and after deleting $i\ne x$ are}
+\[
+ S_x=\sum_{y\ne x}N_{xy},\qquad S_x^{(-i)}=S_x-N_{xi}\quad(x\ne i).
+\]
+
+\begin{definition}[\bi{极端扰乱者}{Extreme spoiler}]\label{def:spoiler}
+\bi{将一场计分中第 $k$ 高分与第 $k+1$ 高分之差称为该场的\textbf{分界差}（cutoff gap）。设初选分界差严格为正，得分最高的 $k$ 人组成原当选委员会 $A$，其余候选人组成落选者集 $L=C\setminus A$（$|L|=m$）。对每名 $i\in L$，每次均从原始选票重新出发，仅删去 $i$ 并保留其余候选人的相对次序：若重选分界差仍严格为正，且新的唯一当选 $k$ 人集合 $B_i \subseteq L\setminus\{i\}$ 与 $A$ 互不相交，则称 $i$ 为\textbf{极端扰乱者}（不同 $i$ 对应的递补当选集 $B_i$ 可以不同；若删去一人后场内仅剩 $k$ 人，则留存者全员当选，不可能全员替换 $A$）。}
+{Define the \emph{cutoff gap} of a tally as its $k$th highest score minus its $(k+1)$st highest score. Assume the initial election has a strictly positive cutoff gap, let $A\subset C$ denote the unique winning $k$-committee, and let $L=C\setminus A$ ($|L|=m$) be the set of initial losers. Each $i\in L$ is tested separately starting from the original profile by removing $i$ from every ballot while preserving the relative order of all remaining candidates. Candidate $i$ is an \emph{extreme spoiler} if the reduced election has a strictly positive cutoff gap and its winning $k$-set $B_i$ is disjoint from $A$, where $B_i$ may vary with $i$ (if only $k$ candidates remain after deletion, all of them win and disjoint replacement is impossible).}
+\end{definition}
+
+\bi{固定 $k$，把分界严格时的当选者集合记为 $F(C)$。若 $i$ 是极端扰乱者，则 $F(C)\subset C\setminus\{i\}$，却有 $F(C)\cap F(C\setminus\{i\})=\varnothing$。这给出了删除一名落选者时收缩一致性（Sen 的 $\alpha$ 条件）失效的极端情形。}
+{Fix $k$ and write $F(C)$ for the winner set at a strict cutoff. For an extreme spoiler $i$, we have $F(C)\subset C\setminus\{i\}$ but $F(C)\cap F(C\setminus\{i\})=\varnothing$. This gives an extreme failure of contraction consistency (Sen's $\alpha$) under a single loser deletion.}
+
+\begin{theorem}[\bi{极端扰乱者人数上限}{Maximum number of extreme spoilers}]\label{thm:max}
+\bi{在选民人数 $d$ 可任取正整数的前提下，$n = k + m$ 名候选人的完整选票 $k$-Borda 选举中极端扰乱者人数的最大值为}
+{Over all positive electorate sizes $d\ge1$, the maximum number of extreme spoilers in a complete-ballot $k$-Borda election on $n=k+m$ candidates is}
+\[
+ E(k,m)=\begin{cases}
+ 0, & m\le k,\\
+ m-1, & m=k+1\ \text{\bi{或}{or}}\ (m=k+2,\ k\ge3),\\
+ m, & \text{\bi{其余情形}{otherwise}}.
+ \end{cases}
+\]
+\bi{即便额外要求初选全体候选人得分两两不同、且删去任一原落选者后全体留存者得分亦两两不同，上述最大值 $E(k,m)$ 依然不变。}
+{The same maximum $E(k,m)$ holds if all scores are required to be pairwise distinct both initially and after deleting any loser.}
+\end{theorem}
+
+\bi{以下聚焦于 $m = k + 2$ 能够实现“全体落选者皆为极端扰乱者”的两个临界规模 $(k,n)=(1,4)$ 与 $(2,6)$，并要求初选和每场删人重选的分界差均至少为正整数 $r\ge1$。以二元标记 $ab\in\{00,01,10,11\}$ 区分四种同分体制：$a=1$ 要求初选全体候选人得分互异，$b=1$ 要求每场重选全体留存者得分互异，取 $0$ 则除分界差至少为 $r$ 外不附加互异限制。记最少选民数为 $d^{(k)}_{ab}(r)$，达到该最少票数时按候选人统一改名归并的成对计数矩阵 $(N_{xy})_{x\ne y}$ 等价类数为 $M^{(k)}_{ab}(r)$（不同的选票多重集可能诱导出同一个成对计数矩阵）。}
+{Now require every loser to be an extreme spoiler and every cutoff gap—both in the initial election and in each loser-deleted election—to be at least an integer $r\ge1$. Encode the four tie regimes by a two-bit label $ab\in\{00,01,10,11\}$, where $a=1$ requires all initial scores to be pairwise distinct, $b=1$ requires all surviving scores in each reduced tally to be pairwise distinct, and a zero bit imposes no restriction beyond the cutoff gap $r$. For $(k,n)=(1,4)$ and $(2,6)$, write $d^{(k)}_{ab}(r)$ for the minimum electorate size and $M^{(k)}_{ab}(r)$ for the number of optimal pair-count matrices $(N_{xy})_{x\ne y}$ up to a common candidate relabeling (distinct ballot multisets may induce the same pair-count matrix).}
+
+\begin{theorem}[\bi{单席四人}{One seat and four candidates}]\label{thm:one}
+\bi{将正整数 $r$ 唯一表为 $r=2q+j$，其中 $q\ge0$，$j\in\{1,2\}$。则对任意 $ab\in\{00,01,10,11\}$，}
+{Write $r=2q+j$ with $q\ge0$ and $j\in\{1,2\}$. Then for every regime $ab\in\{00,01,10,11\}$,}
+\[
+ d^{(1)}_{ab}(r)=21q+\begin{cases}14+3a,&j=1,\\21+6a,&j=2,\end{cases}
+ \qquad M^{(1)}_{ab}(r)=1 .
+\]
+\end{theorem}
+
+\begin{theorem}[\bi{二席六人}{Two seats and six candidates}]\label{thm:two}
+\bi{设 $t\in\{0,1,2\}$ 为 $r-a$ 模 $3$ 的最小非负余数，则}
+{Let $t\in\{0,1,2\}$ be the least nonnegative residue of $r-a$ modulo three. Then}
+\[
+ d^{(2)}_{ab}(r)=154r+75a+60b+c_t,\qquad (c_0,c_1,c_2)=(0,8-6b,7),
+\]
+\[
+ \begin{aligned}
+ K&=264r+120a+102b+k_t,\qquad(k_0,k_1,k_2)=(0,16-6b,11),\\
+ M^{(2)}_{ab}(r)&=F_{ab}(t)\cdot\#\{(x,y)\in\mathbb Z_{\ge0}^2:5x+6y=K\},
+ \end{aligned}
+\]
+\bi{其中 $F_{00}=1$，$F_{01}=8$，$F_{11}=16$，$F_{10}(t)=1+\mathbf1_{\{t=2\}}$；且任意最优配置的初选与四场重选分界差均恰等于 $r$。}
+{where $F_{00}=1$, $F_{01}=8$, $F_{11}=16$, and $F_{10}(t)=1+\mathbf1_{\{t=2\}}$. Moreover, all five cutoff gaps equal $r$ in every optimal profile.}
+\end{theorem}
+
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\tabcap{values}{小分界差下的最少票数与最优矩阵类数，按 $d^{(k)}_{ab}(r)/M^{(k)}_{ab}(r)$ 列出}{Minimum electorate / number of optimal classes, $d^{(k)}_{ab}(r)/M^{(k)}_{ab}(r)$}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ccrrrr@{}}
+\toprule
+$(k,n)$ & $r$ & 00 & 01 & 10 & 11\\\midrule
+$(1,4)$ & 1 & 14 / 1 & 14 / 1 & 17 / 1 & 17 / 1\\
+ & 2 & 21 / 1 & 21 / 1 & 27 / 1 & 27 / 1\\\midrule
+$(2,6)$ & 1 & 162 / 10 & 216 / 104 & 229 / 13 & 289 / 272\\
+ & 2 & 315 / 18 & 375 / 176 & 391 / 22 & 445 / 416\\
+ & 3 & 462 / 27 & 522 / 240 & 544 / 62 & 604 / 560\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+
+\bi{由表~\ref{tab:values} 及上述公式可见，单席四人的分界差每提高 $2$ 分恰需增加 $21$ 票，二席六人的分界差每提高 $3$ 分恰需增加 $462$ 票。计算二席六人的矩阵类数时，取 $x_0\in\{0,\ldots,5\}$ 为 $-K$ 模 $6$ 的最小非负余数并令 $y_0=(K-5x_0)/6$，则 $5x+6y=K$ 的非负整数解个数恰为 $1+\lfloor y_0/5\rfloor$（当 $y_0 < 0$ 时为 $0$，此处恒有 $y_0 \ge 0$）。}
+{As Table~\ref{tab:values} illustrates, raising the cutoff gap by two points costs exactly $21$ additional voters for one seat, whereas raising it by three points costs $462$ voters for two seats. To evaluate the Diophantine factor in Theorem~\ref{thm:two} explicitly, let $x_0\in\{0,\ldots,5\}$ be the least nonnegative residue of $-K$ modulo six and set $y_0=(K-5x_0)/6$; the number of nonnegative solutions to $5x+6y=K$ is then $1+\lfloor y_0/5\rfloor$.}
+
+\sect{极端扰乱者的人数上限}{Bounding the number of extreme spoilers}\label{sec:bound}
+\sub{消去原委员的反对称约化}{Eliminating the incumbents}
+\bi{令平移得分 $s_x=\sum_{y\ne x}m_{xy}=2S_x-d(n-1)$。对原当选委员会 $A$ 求平均，并对每名落选者 $j\in L$ 定义}
+{Put $s_x=\sum_{y\ne x}m_{xy}=2S_x-d(n-1)$. Averaging over the initial committee $A$, define for each loser $j\in L$}
+\[
+ W=k^{-1}\sum_{a\in A}s_a,\qquad g_j=W-s_j>0,\qquad p_j=k^{-1}\sum_{a\in A}m_{aj}.
+\]
+\bi{因 $A$ 内部的成对净胜差正反相消，有 $\sum_{j\in L}p_j=W$。在落选者集 $L$ 上构造反对称矩阵 $R$ 及其行和 $T_j$：}
+{Because pairwise margins internal to $A$ cancel, $\sum_{j\in L}p_j=W$. On $L\times L$, form the skew-symmetric matrix $R$ and its row sums $T_j$:}
+\[
+ R_{ji}=m_{ji}+p_j-p_i,\quad R_{jj}=0,\qquad
+ T_j=\sum_{i\in L}R_{ji}=np_j-g_j,\qquad \sum_{j\in L}T_j=0 .
+\]
+\bi{其中行和恒等式 $T_j = np_j - g_j$ 直接来自 $\sum_{i\in L\setminus\{j\}}m_{ji}=s_j+kp_j$ 与 $\sum_{i\in L}p_i = W = s_j + g_j$。若删去 $i\in L$ 后，某名留存落选者 $j\in L\setminus\{i\}$ 的得分严格超过每位原委员 $a\in A$，对 $s_j - m_{ji} > s_a - m_{ai}$ 关于 $a\in A$ 取平均即得 $s_j-m_{ji}>W-p_i$，代入 $R_{ji}$ 与 $T_j$ 便化为}
+{Here the row-sum identity $T_j = np_j - g_j$ follows from $\sum_{i\in L\setminus\{j\}}m_{ji}=s_j+kp_j$ and $\sum_{i\in L}p_i = W = s_j + g_j$. If survivor $j\in L\setminus\{i\}$ outscores every incumbent $a\in A$ after $i\in L$ withdraws, averaging $s_j - m_{ji} > s_a - m_{ai}$ over $a\in A$ yields $s_j-m_{ji}>W-p_i$, or equivalently}
+\begin{equation}\label{eq:1}
+ nR_{ji}<T_j-(n-1)g_j<T_j .
+\end{equation}
+
+\begin{lemma}[\bi{实现引理}{Realization}]\label{lem:realize}
+\bi{反之，给定任意整数反对称矩阵 $R \in \mathbb{Z}^{L\times L}$ 及其行和 $T_j = \sum_{i\in L}R_{ji}$，存在一套初选与所有单人删除重选均完全无同分的完整选票配置，使得初选由 $A$ 当选，且 $R$ 中每一个含有至少 $k$ 个非对角位置满足 $nR_{ji}<T_j$ 的列 $i\in L$ 都是极端扰乱者。}
+{Conversely, for any integer skew-symmetric matrix $R\in\mathbb{Z}^{L\times L}$ with row sums $T_j=\sum_{i\in L}R_{ji}$, there exists a complete-ballot profile in which $A$ wins initially, all scores are pairwise distinct both initially and after any single deletion, and every column $i\in L$ containing at least $k$ off-diagonal entries with $nR_{ji}<T_j$ is an extreme spoiler.}
+\end{lemma}
+
+\begin{proof}
+\bi{证明时在 $A$ 对应的行与列将 $R$ 补零并置 $T_a=0$（$a\in A$），在全体候选人集 $C$ 上定义反对称整数矩阵 $H_{xy}=nR_{xy}-T_x+T_y$。由 $\sum_{y\in C}T_y=0$ 知 $H$ 的每行元素之和均为零。对每个满足 $H_{xy}>0$ 的有序对 $(x,y)$，任取其余 $n-2$ 名候选人的一个固定排序 $\pi$，向基底配置加入 $nH_{xy}$ 对反向配对选票：}
+{To see this, extend $R$ by zero on $A$, set $T_a=0$ for $a\in A$, and define the skew-symmetric integer matrix $H_{xy}=nR_{xy}-T_x+T_y$ on $C\times C$. Because $\sum_{y\in C}T_y=0$, every row of $H$ sums to zero. For each ordered pair $(x,y)$ with $H_{xy}>0$, fix an arbitrary linear order $\pi$ of $C\setminus\{x,y\}$ and add $nH_{xy}$ complementary ballot pairs}
+\[
+ (x,y,\pi),\qquad (\operatorname{rev}(\pi),x,y).
+\]
+\bi{每对选票仅使 $x$ 对 $y$ 的成对净胜差增加 $2$（反向减少 $2$），其余成对净胜差均不变~\cite{Debord}。各行和为零，故基底配置中全体候选人初选同分。删去任意 $i\in C$ 后，留存者 $x$ 相对 $y$ 的分差为 $n(H_{yi}-H_{xi})$，是 $n$ 的整数倍。当 $i\in L$ 时， $j\in L\setminus\{i\}$ 相对任一原委员 $a\in A$ 的领先量恰为 $n(H_{ai}-H_{ji})=n(T_j-nR_{ji})$。最后再添一张把全体 $A$ 排在最前的严格全序选票：由于单张全序票赋予各留存候选人互异的位次得分，它对任意两人分差的改变量均为绝对值严格小于 $n$ 的非零整数，既打破了一切 $0$ 分差并列（并使初选由 $A$ 包揽前 $k$ 名），又完整保留了基底配置中所有非零的 $n$ 倍严格比较关系。}
+{Each pair adds $+2$ to the margin of $x$ over $y$ ($-2$ to the reverse margin) and leaves all other pairwise margins unchanged~\cite{Debord}. Since every row sum of $H$ vanishes, all candidates tie initially in this base profile. After deleting any $i\in C$, the score of survivor $x$ minus that of survivor $y$ is $n(H_{yi}-H_{xi})$, an integer multiple of $n$. When $i\in L$, the base lead of $j\in L\setminus\{i\}$ over any incumbent $a\in A$ equals $n(H_{ai}-H_{ji})=n(T_j-nR_{ji})$. Appending one final ballot that lists $A$ ahead of $L$ assigns distinct points to all survivors, changing every pairwise score difference by a nonzero integer of magnitude strictly less than $n$. It therefore breaks all ties (electing $A$ initially) while preserving every strict comparison from the base profile.}
+\end{proof}
+
+\sub{互选关系与跨割不等式}{Mutual election and cuts}
+\begin{proof}[\tproof{max}]
+\bi{当 $m\le k$ 时，删去一名落选者后场内留存的原落选者至多 $k-1$ 人，不足以填满 $k$ 个席位，故 $E(k,m)=0$。以下假设某场选举中全体 $m \ge k+1$ 名落选者均为极端扰乱者。若两名落选者 $i \ne j$ 满足 $j\in B_i$ 且 $i\in B_j$，则称 $\{i,j\}$ 为一对\textbf{互选者}。将必要条件~\eqref{eq:1} 对 $(j,i)$ 与 $(i,j)$ 两向相加并利用 $R_{ji}+R_{ij}=0$，即得互选对满足 $T_i+T_j>0$。当 $m=k+1$ 时，每次删人后其余 $k$ 名落选者必须全员递补，故任意两人均互选；对全部 $\binom{m}{2}$ 对求和得 $(m-1)\sum_{i\in L} T_i>0$，与 $\sum_{i\in L} T_i=0$ 矛盾。}
+{When $m\le k$, deleting one loser leaves at most $k-1$ surviving losers, so $E(k,m)=0$. Suppose henceforth that all $m\ge k+1$ losers are extreme spoilers. Call two distinct losers $i,j\in L$ \emph{mutual} if $j\in B_i$ and $i\in B_j$. Adding~\eqref{eq:1} in both directions and using $R_{ji}+R_{ij}=0$ gives $T_i+T_j>0$ for every mutual pair. When $m=k+1$, every deletion must elect all $k$ remaining losers, making every pair in $L$ mutual; summing over all $\binom{m}{2}$ pairs yields $(m-1)\sum_{i\in L}T_i>0$, contradicting $\sum_{i\in L}T_i=0$.}
+
+\bi{更一般地，若非空真子集 $S\subset L$ 中的所有成员在删去任意外点 $i\in L\setminus S$ 时均当选，将 $nR_{ji} < T_j$ 对跨割对 $(j,i)\in S\times(L\setminus S)$ 求和，因 $S$ 内部项由反对称性相消且 $n > m - |S|$，可得}
+{More generally, if every member of a nonempty proper subset $S\subset L$ wins upon the deletion of every outsider $i\in L\setminus S$, summing $nR_{ji}<T_j$ across $S\times(L\setminus S)$ and canceling internal skew-symmetric terms gives, since $n>m-|S|$,}
+\[
+ n\sum_{j\in S}T_j=n\sum_{j\in S,\,i\in L\setminus S}R_{ji}
+ <(m-|S|)\sum_{j\in S}T_j,\qquad \sum_{j\in S}T_j<0 .
+\]
+
+\sub{临界线上的未递补有向图}{The non-replacement graph at the boundary}\label{sec:graph}
+\bi{仍假设全体落选者均为极端扰乱者，现考察临界线 $m=k+2$。此时删去任意 $i\in L$ 后，其余 $m-1 = k+1$ 名原落选者中恰有唯一一人 $f(i)\in L\setminus\{i\}$ 未能当选，由此在顶点集 $L$ 上作有向边 $i\to f(i)$（每点出度均为 $1$，无自环）。不难看出，两点互选当且仅当它们之间没有任何有向边。忽略边方向后的底图必定连通，否则将顶点集拆为两个无跨边相连的非空互补子集并在两侧分别应用上述跨割不等式，将导出两侧行和均为负、总行和亦为负的矛盾。}
+{Continue to assume that all $m$ losers are extreme spoilers, and consider the boundary line $m=k+2$. Deleting any $i\in L$ elects $k=m-2$ of the $m-1$ surviving losers and leaves out a unique loser $f(i)\in L\setminus\{i\}$, defining a functional digraph on $L$ with arcs $i\to f(i)$. Two vertices form a mutual pair if and only if they are nonadjacent. The underlying undirected graph must be connected; otherwise $L$ would partition into two nonempty subsets with no crossing arcs, and applying the cut inequality to each side would make $\sum_{j\in L}T_j<0$.}
+
+\bi{设 $m\ge4$（即 $k\ge2$）。若每点入度全为 $1$，连通性迫使该有向图为单一有向 $m$-环，此时每点恰与 $m-3 \ge 1$ 个顶点不相邻（互选），累加互选不等式得 $(m-3)\sum_{i\in L} T_i>0$，矛盾。因此图中必存在入度为 $0$ 的顶点 $U$：它在删去任何其他落选者后均当选，对单点集 $\{U\}$ 用跨割不等式得 $T_U<0$。若有两个入度为 $0$ 的顶点，两者之间无边必互选，与 $T_U + T_{U'} < 0$ 矛盾，故入度为 $0$ 的顶点 $U$ 唯一。由全体顶点入度之和为 $m$ 可知，其余顶点中恰有一点入度为 $2$，余者入度均为 $1$。}
+{Assume now that $m\ge4$ ($k\ge2$). If every vertex had indegree~$1$, connectivity would force a single directed $m$-cycle in which every vertex has $m-3\ge1$ mutual partners, yielding $(m-3)\sum_{i\in L}T_i>0$, a contradiction. Hence at least one vertex $U$ has indegree~$0$. Because $U$ wins after every other loser is deleted, the cut inequality on $\{U\}$ gives $T_U<0$. Two vertices of indegree~$0$ would be nonadjacent and hence mutual, contradicting $T_U+T_{U'}<0$; thus $U$ is unique. Since the indegrees sum to $m$, one vertex has indegree~$2$ and the remaining $m-2$ vertices have indegree~$1$.}
+
+\bi{记 $P=f(U)$。每个 $v\in L\setminus\{P,U\}$ 都与 $U$ 不相邻从而互选，故 $T_v>-T_U>0$。倘若存在某点 $v\in L\setminus\{P,U\}$ 与 $P$ 也不相邻，将 $v$ 与 $P$ 配对（$T_P + T_v > 0$），再从 $L\setminus\{P,U,v\}$ 中另取一点与 $U$ 配对（$m\ge4$ 保证存在），两对行和均为正而其余顶点行和亦全为正，再次与总行和为零矛盾。因此 $P$ 必须与其余所有 $m-1$ 个顶点相邻；但 $P$ 的出度为 $1$、入度至多为 $2$，至多只能有 $3$ 个邻点，这就直接排除了 $m\ge5$（即 $k\ge3$）。}
+{Put $P=f(U)$. Every $v\in L\setminus\{P,U\}$ is nonadjacent to $U$ and hence mutual with $U$, forcing $T_v>-T_U>0$. If some $v\in L\setminus\{P,U\}$ were also nonadjacent to $P$, we could pair $v$ with $P$ ($T_P+T_v>0$) and pair another vertex from $L\setminus\{P,U,v\}$ with $U$ ($m\ge4$ guarantees one exists); both pairs and any remaining vertices would have strictly positive sums, contradicting $\sum_{j\in L}T_j=0$. Thus $P$ must be adjacent to every other vertex in $L$. Because $P$ has outdegree~$1$ and indegree at most~$2$, it has at most three neighbors, ruling out $m\ge5$ ($k\ge3$).}
+
+\bi{当 $m=4$（$k=2$）时，令 $Q=f(P)$，第四个顶点记为 $R$。由于 $U$ 入度为 $0$ 且 $P$ 必与 $R$ 相邻，只能有 $R\to P$，进而 $Q$ 的唯一出边只能指向 $R$。由此得出图~\ref{fig:graph}。在统一改名的意义下，四名落选者的标号唯一。}
+{When $m=4$ ($k=2$), set $Q=f(P)$ and denote the fourth vertex by $R$. Since $U$ has indegree~$0$ and $P$ must be adjacent to $R$, the second incoming arc at $P$ is $R\to P$, leaving $Q\to R$ as the forced outgoing arc from $Q$. This fixes all four labels up to isomorphism, as shown in Figure~\ref{fig:graph}.}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,thick,draw=ink,scale=0.90,
+ vertex/.style={circle,draw=ink,minimum size=7.6mm,inner sep=0pt,fill=ink!4},
+ elected/.style={font=\small,anchor=west}]
+\node[vertex] (U) at (0,0) {$U$};
+\node[vertex] (P) at (1.75,0) {$P$};
+\node[vertex] (Q) at (3.5,.87) {$Q$};
+\node[vertex] (R) at (3.5,-.87) {$R$};
+\draw[->] (U)--(P);
+\draw[->] (P)--(Q);
+\draw[->] (Q)--(R);
+\draw[->] (R)--(P);
+\draw[thin,ink!30] (4.7,-1.02)--(4.7,1.02);
+\node[elected] at (5.5,0) {$\begin{array}{c|cccc}
+ i & U & P & Q & R\\\hline
+ f(i) & P & Q & R & P\\
+ B_i & QR & RU & PU & QU
+\end{array}$};
+\end{tikzpicture}
+\caption{\bi{二席六人的未递补图。箭头从退出者 $i$ 指向唯一留在选举中却未递补的原落选者 $f(i)$。另两人组成新委员会 $B_i$。}{Non-replacement for two seats and six candidates. An arrow points from the withdrawing loser $i$ to the sole surviving loser $f(i)$ who does not enter. The other two form $B_i$.}}
+\label{fig:graph}
+\end{figure}
+
+\sub{达到上界的显式矩阵}{Attaining the bounds}\label{sec:attain}
+\bi{以下构造满足实现引理条件的整数反对称矩阵 $R$（仅列出非零上三角元素，下三角按反对称补齐，未列处为零）。当 $m\ge k+1$ 时，取 $R_{im}=1$（$1 \le i < m$），则行和为 $T=(1,\ldots,1,1-m)$；对任意列 $i<m$，所有非对角优势 $T_j-nR_{ji}$ 均为正（共 $m-1 \ge k$ 项），故至少产生 $m-1$ 名极端扰乱者。}
+{We now specify integer skew-symmetric matrices $R$ via their nonzero upper-triangular entries. For $m\ge k+1$, setting $R_{im}=1$ for all $1\le i<m$ gives row sums $T=(1,\ldots,1,1-m)$; in each column $i<m$, every off-diagonal quantity $T_j-nR_{ji}$ is strictly positive ($m-1\ge k$ entries), yielding at least $m-1$ extreme spoilers.}
+
+\bi{当 $m\ge k+3$ 时，改取三对角上三角元 $R_{i,i+1}=i$（$1 \le i < m$），行和仍为 $T=(1,\ldots,1,1-m)$。此时第 $m$ 列的前 $m-2 > k$ 项优势均为正；在其余任一列 $i < m$ 中，前 $m-1$ 行里除对角元 $i$ 及可能为负的 $i-1$ 行外优势全为正，至少提供 $m-3\ge k$ 个正优势位置。最后对两个临界例外 $(k,m)=(1,3)$ 与 $(2,4)$，分别取}
+{For $m\ge k+3$, set $R_{i,i+1}=i$ for $1\le i<m$, preserving $T=(1,\ldots,1,1-m)$. In column $m$ the first $m-2>k$ entries qualify, while in every column $i<m$ all of the first $m-1$ rows except $i$ and possibly $i-1$ qualify, leaving at least $m-3\ge k$ positive entries. Finally, for the two boundary cases $(k,m)=(1,3)$ and $(2,4)$, take}
+\[
+ \begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&-12&0&1\\12&0&-6&1\\0&6&0&1\\-1&-1&-1&0\end{pmatrix}.
+\]
+\bi{前者行和全为零，后者行和为 $(-11,7,7,-3)$，每列均恰有 $k$ 个非对角正优势项（引理~\ref{lem:realize}分别给出 $97$ 票与 $2233$ 票的无同分实例）。定理~\ref{thm:max} 证毕。}
+{Their row sums are $(0,0,0)$ and $(-11,7,7,-3)$, respectively, and every column contains exactly $k$ qualifying off-diagonal entries (Lemma~\ref{lem:realize} produces tie-free profiles with $97$ and $2{,}233$ voters). This proves Theorem~\ref{thm:max}.}
+\end{proof}
+
+\sect{\texorpdfstring{单席四人：模 $7$ 同余限制}{单席四人：模 7 同余限制}}{One seat and four candidates modulo seven}\label{sec:four}
+\sub{两类无不动点胜者映射}{Two winner maps}
+\begin{proof}[\tproof{one}]
+\bi{记初选唯一胜者为 $W$，三名原落选者为 $A,B,C$。本节记初选分差 $g_i=S_W-S_i \ge r$，以及删去 $j$ 后 $i$ 对 $W$ 的重选领先分差 $h_{i\mid j}=S_i^{(-j)}-S_W^{(-j)}$。每次删去一名落选者后，新胜者必为其余两名落选者之一，因此无不动点的胜者映射要么是三环轮换，要么使某名落选者胜出两次。}
+{Denote the initial winner by $W$ and the three losers by $A,B,C$. Write $g_i=S_W-S_i\ge r$ for the initial deficits and $h_{i\mid j}=S_i^{(-j)}-S_W^{(-j)}$ for the post-deletion leads over $W$. Because each deletion elects one of the two remaining losers, any fixed-point-free winner map on $\{A,B,C\}$ either forms a three-cycle or elects some loser twice.}
+
+\bi{若某人胜出两次，不妨设删去 $A,B,C$ 时依次由 $C,C,A$ 当选。将 $S_x=\sum_{y\ne x}N_{xy}$ 与 $N_{yx}=d-N_{xy}$ 代入并合并同类项，恒有精确线性恒等式}
+{In the latter case, relabel the losers so that deleting $A,B,C$ elects $C,C,A$, respectively. Expanding $S_x=\sum_{y\ne x}N_{xy}$ and collecting complementary pair counts yields the exact identity}
+\[
+ 6g_A+9g_C+7h_{C\mid A}+5h_{C\mid B}+8h_{A\mid C}
+ = 2(N_{AB}+N_{BC}+N_{CA})-3d\le d,
+\]
+\bi{其中右端不等式源于每张严格全序票在 $A\succ B, B\succ C, C\succ A$ 三个成环比较中至多支持两项。而左端五项均不小于 $r$，总和至少为 $35r$，严格大于定理~\ref{thm:one} 给出的最少票数。}
+{where the upper bound holds because every strict ranking supports at most two of the three cyclic comparisons $A\succ B$, $B\succ C$, $C\succ A$. Since each of the five gaps on the left is at least $r$, this requires $d\ge 35r$, strictly exceeding the bound in Theorem~\ref{thm:one}.}
+
+\bi{因此只需考察三环轮换：对调两名落选者即可将反向三环化归为“删去 $A,B,C$ 依次由 $B,C,A$ 当选”。记 $w=S_W$，定义三项非负整数重选余量}
+{It therefore suffices to analyze cyclic replacement; transposing two losers if necessary, we assume that deleting $A,B,C$ elects $B,C,A$, respectively. Put $w=S_W$ and define the nonnegative integer slacks}
+\[
+ z_A=h_{A\mid C}-r,\qquad z_B=h_{B\mid A}-r,\qquad z_C=h_{C\mid B}-r.
+\]
+\bi{令 $p_i=N_{Wi}$。由 $h_{A\mid C}=d-2p_A-p_B+N_{AB}$ 及其轮换式可解出成对计数与初选得分：}
+{Writing $p_i=N_{Wi}$, the relation $h_{A\mid C}=d-2p_A-p_B+N_{AB}$ and its cyclic rotations give}
+\begin{equation}\label{eq:2}
+ N_{AB}=2p_A+p_B-d+r+z_A,\qquad
+ S_A=2d+p_B-2p_C+z_A-z_C
+\end{equation}
+\bi{以及相应的循环轮换式。注意到 $\sum_i p_i=w$ 且四人初选总分之和为 $6d$，定义非负整数余量 $E, F$（其中 $a=1$ 时三个互异非负整数 $g_i - r$ 之和至少为 $3$，保证 $E \ge 0$）：}
+{together with their cyclic shifts. Since $\sum_i p_i=w$ and all four initial scores sum to $6d$, we obtain two nonnegative integer slacks $E$ and $F$ (for $a=1$, the three distinct nonnegative integers $g_i-r$ sum to at least $3$, ensuring $E\ge0$):}
+\[
+\begin{aligned}
+ E&=4w-6d-3r-3a=\sum_i(g_i-r)-3a\ge0,\\
+ F&=5d-3w-3r=2d-(N_{AB}+N_{BC}+N_{CA})+\sum_i z_i\ge0,\\
+ 3E+4F&=2d-21r-9a.
+\end{aligned}
+\]
+\bi{另一方面，对式~\eqref{eq:2} 中的 $S_A, S_B, S_C$ 按权重 $1,2,4$ 求和，得 $S_A + 2S_B + 4S_C = 14d-7p_B-z_A-2z_B+3z_C$；将其代入 $7(w-r) - (S_A + 2S_B + 4S_C)$ 并取模 $7$，即得关键同余条件}
+{Weighting the three score equations in~\eqref{eq:2} by $1,2,4$ yields $S_A+2S_B+4S_C=14d-7p_B-z_A-2z_B+3z_C$; substituting this into $7(w-r)-(S_A+2S_B+4S_C)$ modulo~$7$ imposes the congruence}
+\begin{equation}\label{eq:3}
+ (g_A-r)+2(g_B-r)+4(g_C-r)\equiv z_A+2z_B+4z_C\pmod 7 .
+\end{equation}
+
+\sub{在整数下界处筛选}{Testing the integer lower bound}
+\bi{记 $D=3E+4F = 2d - 21r - 9a$，其奇偶性与 $r+a$ 相同。非负整数 $E,F$ 所能生成的偶数 $D$ 依次从 $0,4,6,\ldots$ 起取，奇数 $D$ 依次从 $3,7,9,\ldots$ 起取；且每当 $F=0$ 时必有 $z_A=z_B=z_C=0$。}
+{Set $D=3E+4F=2d-21r-9a$, which shares the parity of $r+a$. As $E,F$ range over nonnegative integers, even values of $D$ begin at $0,4,6,\ldots$ and odd values begin at $3,7,9,\ldots$; moreover, $F=0$ forces $z_A=z_B=z_C=0$.}
+
+\bi{当 $r$ 为奇数且 $a=0$ 时，最小奇数 $D=3$ 要求 $(E,F)=(1,0)$，此时式~\eqref{eq:3} 左端为 $1,2,4$ 之一而右端为 $0$，矛盾；当 $r$ 为奇数且 $a=1$ 时，最小偶数 $D=0$ 要求 $(E,F)=(0,0)$，此时三个互异初选余量只能是 $0,1,2$ 的某个排列，式~\eqref{eq:3} 左端模 $7$ 恰取遍 $1,\ldots,6$，同样与右端为 $0$ 矛盾。而当 $r$ 为偶数时，$a=0,1$ 对应的最小候选值 $D=0$ 与 $D=3$ 则均可实现。}
+{For odd $r$ and $a=0$, the first odd candidate $D=3$ forces $(E,F)=(1,0)$, making the left-hand side of~\eqref{eq:3} equal to $1,2,$ or $4$ while the right-hand side vanishes, a contradiction. For odd $r$ and $a=1$, the first even candidate $D=0$ forces $(E,F)=(0,0)$, so $(g_A-r,g_B-r,g_C-r)$ is a permutation of $(0,1,2)$ whose weighted sum ranges over $1,\ldots,6\pmod7$, again contradicting~\eqref{eq:3}. For even $r$, by contrast, the initial candidates $D=0$ ($a=0$) and $D=3$ ($a=1$) survive.}
+
+\sub{每种体制的最优矩阵唯一}{Uniqueness of the optimal matrix}\label{sec:unique}
+\bi{表~\ref{tab:equality}列出四种 $(r \bmod 2, a)$ 组合下首个不被式~\eqref{eq:3} 排除的 $D$ 及对应的全部取等参数。记 $\gamma_i=g_i-r$，表中两个三元组均按 $(A,B,C)$ 顺序书写；对 $(A,B,C)$ 作循环改名保持已固定的三环胜者映射方向。}
+{Table~\ref{tab:equality} records the first surviving value of $D$ and all resulting equality parameters in each case. Put $\gamma_i=g_i-r$, with both triples listed in the order $(A,B,C)$; cyclic relabeling of $(A,B,C)$ preserves the chosen three-cycle winner map.}
+\begin{center}
+\tabcap{equality}{单席取等参数}{Equality parameters for one seat}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+$r$ & $a$ & $D$ & $(E,F)$ & $\gamma$ & $z$ & $2d$\\\midrule
+$2q+1$ &0&7&$(1,1)$&$(0,0,1)$&$(0,0,1)$&$21r+7$\\
+$2q+1$ &1&4&$(0,1)$&$(0,2,1)$&$(1,0,0)$&$21r+13$\\
+$2q+2$ &0&0&$(0,0)$&$(0,0,0)$&$(0,0,0)$&$21r$\\
+$2q+2$ &1&3&$(1,0)$&$(0,1,3)$&$(0,0,0)$&$21r+12$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\bi{在第一行中，利用循环改名将唯一的 $1$ 转至末位 $\gamma=(0,0,1)$，由 $\sum_i z_i\le F=1$ 及式~\eqref{eq:3} 唯一迫出 $z=(0,0,1)$。在第二行中，将 $0$ 转至首位后，$\gamma$ 只可能取 $(0,1,2)$ 或 $(0,2,1)$，式~\eqref{eq:3} 左端模 $7$ 分别为 $3$ 或 $1$；因 $\sum_i z_i \le 1$ 的右端余数只能取自 $\{0,1,2,4\}$，故仅 $\gamma=(0,2,1)$ 可行并强制 $z=(1,0,0)$。第三行直接全零。第四行中，和为 $4$ 的三个互异非负整数必为 $\{0,1,3\}$，将 $0$ 转至首位后唯有 $\gamma=(0,1,3)$ 能被 $7$ 整除。}
+{In row one, rotate the single~$1$ to the third coordinate so $\gamma=(0,0,1)$; since $\sum_i z_i\le F=1$, congruence~\eqref{eq:3} forces $z=(0,0,1)$. In row two, rotate~$0$ to the first coordinate; the two possibilities $(0,1,2)$ and $(0,2,1)$ have residues $3$ and $1\pmod7$, and because $\sum_i z_i\le1$ allows only right-hand residues in $\{0,1,2,4\}$, only $\gamma=(0,2,1)$ survives and forces $z=(1,0,0)$. Row three is immediate. In row four, three distinct nonnegative integers summing to~$4$ must be $\{0,1,3\}$, and after rotating~$0$ first only $\gamma=(0,1,3)$ vanishes modulo~$7$.}
+
+\bi{一旦 $(E, \gamma, z)$ 固定，由 $E$ 即唯一确定 $w = S_W$，再由 $\gamma$ 确定三名落选者的初选得分。随后式~\eqref{eq:2} 的三个得分方程唯一确定 $(p_A,p_B,p_C)$（其齐次方程组沿三环消元会将每个坐标乘以 $8$，故仅有零解），再代回式~\eqref{eq:2} 第一式即唯一确定 $(N_{AB},N_{BC},N_{CA})$。因此每种体制在候选人改名下至多只有一类最优成对计数矩阵。}
+{Once $(E,\gamma,z)$ is fixed, $E$ determines $w=S_W$ and $\gamma$ fixes the three remaining initial scores. The three score equations in~\eqref{eq:2} then determine $(p_A,p_B,p_C)$ uniquely (a homogeneous solution would satisfy $p_B=2p_C=4p_A=8p_B$, hence vanish), and the first equation in~\eqref{eq:2} fixes $(N_{AB},N_{BC},N_{CA})$. Thus each row admits at most one optimal matrix class up to candidate relabeling.}
+
+\sub{四组达界选票}{Four attaining profiles}\label{sec:profiles}
+\bi{表~\ref{tab:four}给出达到 $r \in \{1,2\}$ 四种起点的显式选票配置（系数为票数）；初选与重选得分均按 $W,A,B,C$ 顺序书写并略去被删者，三次重选按依次删去 $A,B,C$ 排列。与第~\ref{sec:unique} 节表中坐标核对时，$14$ 票行按循环序 $(C,A,B)$ 读出 $\gamma$ 与 $z$，$27$ 票行按 $(B,C,A)$ 读出。}
+{Table~\ref{tab:four} exhibits explicit profiles attaining the four base sizes for $r\in\{1,2\}$. Scores are listed in candidate order $W,A,B,C$ with the deleted candidate omitted, and reduced tallies appear in deletion order $A,B,C$. To match the canonical orientation in Section~\ref{sec:unique}, read the $14$-voter triples in cyclic order $(C,A,B)$ and the $27$-voter triples in cyclic order $(B,C,A)$.}
+\begin{center}
+\small
+\tabcap{four}{单席四人的达界选票与得分}{Attaining profiles and scores for one seat}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+$d$ & \bi{选票与初选得分}{Ballots and initial scores} & \bi{三次重选得分}{Reduced scores}\\\midrule
+14 & \ball{BCAW + BCWA + 5 ABCW + 2 WBCA + 5 WCAB} & $(14,16,12), (15,11,16)$\\
+ & $(22,21,20,21)$ & $(15,16,11)$\\
+17 & \ball{4 WABC + 3 WBCA + 2 AWBC + 2 BCWA + 6 CABW} & $(18,19,14), (18,14,19)$\\
+ & $(27,26,24,25)$ & $(18,20,13)$\\
+21 & \ball{7 WABC + 4 WBCA + 3 BCAW + 7 CABW} & $(22,24,17), (22,17,24)$\\
+ & $(33,31,31,31)$ & $(22,24,17)$\\
+27 & \ball{7 WABC + 7 WBCA + 3 BCAW + 9 CABW + ABWC} & $(29,31,21), (29,21,31)$\\
+ & $(43,38,41,40)$ & $(28,30,23)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\bi{对一般 $r = 2q + j$，取表中对应的 $(j,a)$ 行作为起点并叠加 $q$ 份 $21$ 票配置：每叠加一份 $21$ 票，初选中 $W$ 对三名对手的领先量各增加 $2$ 分，三场重选中“新胜者 $> W >$ 另一留存者”的严格次序均保持不变且新胜者对 $W$ 的领先量也增加 $2$ 分。由于四组起点的所有重选本已完全无同分，$b=0$ 与 $b=1$ 同时达到下界。定理~\ref{thm:one} 证毕。}
+{For arbitrary $r=2q+j$, start from the corresponding $(j,a)$ base row and add $q$ copies of the $21$-voter profile: each copy adds~$2$ to every initial lead of $W$, preserves the strict reduced ordering of new winner, $W$, and remaining loser in all three deletions, and increases each new winner's lead over $W$ by~$2$. Because all reduced tallies are already tie-free, both $b=0$ and $b=1$ attain the bound, proving Theorem~\ref{thm:one}.}
+\end{proof}
+
+\begin{remark}[\bi{计数矩阵与选票的叠加}{Pair counts and the addition of profiles}]\label{rem:tickets}
+\bi{在上表的 $14$ 票例中，将 \ball{ABCW + WBCA} 换成 \ball{WABC + BCAW}。按 $WA,WB,WC,AB,AC,BC$ 的次序，两对选票对成对计数的贡献均为 $(1,1,1,1,1,2)$。总计数仍为 $(8,7,7,10,5,9)$，所有计分均不变。但票型从五种增至六种，任何候选人改名都无法使两组选票相同。}
+{In the $14$-voter row above, replace \ball{ABCW + WBCA} by \ball{WABC + BCAW}. In the order $WA,WB,WC,AB,AC,BC$, both pairs contribute $(1,1,1,1,1,2)$. The totals remain $(8,7,7,10,5,9)$, so every tally is unchanged. The number of distinct rankings rises from five to six, ruling out equivalence under relabeling.}
+
+\bi{若两组选票在同一场重选中选出不同的人，叠加后可能连全员更替都无法保持。取表~\ref{tab:four} 中的十四票配置及交换 $A,B$ 后的配置。分别将它们加倍，所得两组二十八票都满足体制 $00$ 的单位分差要求。它们的成对计数矩阵的中点由两组十四票各取一份实现。删去 $C$ 时，$W,A,B$ 的得分依次为 $30,27,27$，原胜者保住席位。因此不同胜者映射下的可行矩阵合起来甚至不必对可实现的中点封闭。}
+{The winner in each reduced election also matters when adding profiles. Take the fourteen ballots in Table~\ref{tab:four} and their image under swapping $A$ and $B$. Doubling either profile gives twenty-eight ballots meeting the unit gap in regime $00$. The midpoint of the two pair-count matrices is realized by combining one copy of each fourteen-voter profile. After deletion of $C$ the scores of $W,A,B$ are $30,27,27$, respectively. The incumbent retains the seat. Thus the feasible matrices across different winner maps need not be closed even under realizable midpoints.}
+\end{remark}
+
+\sub{两两对决与三人重选}{Pairwise contests and three-way elections}
+
+\begin{corollary}[\bi{原胜者的名次与多数胜性质}{The original winner at the minimum}]\label{cor:second}
+\bi{在定理~\ref{thm:one} 的每一个最少票数配置中，原胜者 $W$ 在三次删人重选中均严格排第二名；并且除 $(r,a)=(1,0)$（即 $14$ 票的两个体制 $00,01$，此时 $W$ 在两两多数对决中一胜两平）外，$W$ 在与每名对手的两两多数对决中均严格获胜，从而是严格的 Condorcet 胜者。上述结论对 $b\in\{0,1\}$ 均成立。}
+{In every minimizing profile of Theorem~\ref{thm:one}, the initial winner $W$ finishes strictly second in all three reduced elections. Moreover, except when $(r,a)=(1,0)$ (the $14$-voter regimes $00$ and $01$, where $W$ wins one pairwise contest and ties the other two), $W$ beats every rival by a strict pairwise majority and is therefore a strict Condorcet winner. Both conclusions hold for either value of $b$.}
+\end{corollary}
+
+\begin{proof}
+\bi{沿用第~\ref{sec:profiles} 节四组起点配置的候选人标号，令 $p=(N_{WA},N_{WB},N_{WC})$，成对净胜差向量 $\mu=2p-d(1,1,1)$。删去 $i\in\{A,B,C\}$ 后，记新胜者领先 $W$ 的分差为 $\Delta_i^+$，$W$ 领先余下第三人的分差为 $\Delta_i^-$，按删 $A,B,C$ 的顺序排成三元组，逐票统计如下，见表~\ref{tab:margins}。}
+{Using the candidate labels of Section~\ref{sec:profiles}, put $p=(N_{WA},N_{WB},N_{WC})$ and $\mu=2p-d(1,1,1)$. After deleting $i\in\{A,B,C\}$, let $\Delta_i^+$ denote the new winner's lead over $W$ and $\Delta_i^-$ the lead of $W$ over the remaining survivor. Listing all triples in deletion order $A,B,C$, direct counting gives Table~\ref{tab:margins}.}
+\begin{center}\small
+\tabcap{margins}{两两多数与删人后的分差}{Majority margins and gaps after withdrawal}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}ccrrrrr@{}}
+\toprule
+$j$ & $a$ & $d$ & $p$ & $\mu$ & $\Delta^+$ & $\Delta^-$\\
+\midrule
+1 & 0 & 14 & $(8,7,7)$ & $(2,0,0)$ & $(2,1,1)$ & $(2,4,4)$\\
+1 & 1 & 17 & $(9,9,9)$ & $(1,1,1)$ & $(1,1,2)$ & $(4,4,5)$\\
+2 & 0 & 21 & $(11,11,11)$ & $(1,1,1)$ & $(2,2,2)$ & $(5,5,5)$\\
+2 & 1 & 27 & $(14,14,15)$ & $(1,1,3)$ & $(2,2,2)$ & $(8,8,5)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\bi{写 $r=2q+j$。因四行在每次删除后选出同一名新胜者，向对应起点加入 $q$ 份 $21$ 票配置时，各场的相邻分差与两两净胜差分别线性相加。以下标 $0$ 表示起点值，记 $\mathbf e=(1,1,1)$，则}
+{Write $r=2q+j$. Because all four rows elect the same new winner after each deletion, adding $q$ copies of the $21$-voter profile adds the corresponding score differences and pairwise margins linearly. Writing subscript~$0$ for the base row and $\mathbf e=(1,1,1)$, we have}
+\[
+ \mu=\mu_0+q\mathbf e,\qquad
+ \Delta^+=\Delta^+_0+2q\mathbf e,\qquad
+ \Delta^-=\Delta^-_0+5q\mathbf e .
+\]
+\bi{由此可见 $\Delta^+$ 与 $\Delta^-$ 的每个分量恒严格为正，而 $\mu$ 仅在第一行且 $q=0$ 时出现零分量。由定理~\ref{thm:one} 的矩阵唯一性，任意最优配置的成对计数矩阵经候选人统一改名后必与上述构造一致；初选唯一胜者固定了 $W$，而成对计数矩阵完全决定所有子集得分与多数对决结果，故结论对一切最优配置均成立。}
+{Every coordinate of $\Delta^+$ and $\Delta^-$ is strictly positive, while zeros in $\mu$ occur solely in the first row at $q=0$. By Theorem~\ref{thm:one}, every optimal pair-count matrix agrees with our construction up to candidate relabeling; since the unique initial winner identifies $W$ and the pair-count matrix determines all subset scores and pairwise margins, the claim holds for every minimizer.}
+\end{proof}
+
+\bi{由推论~\ref{cor:second}，$W$ 在四人名单上胜出，在每个含 $W$ 的三人子集上均严格居次。因此三次收缩都违反 Sen 的 $\alpha$ 条件。除 $14$ 票情形外，删除任一对手都保留 $W$ 对其余对手的严格多数优势。以 $17$ 票一行为例，$W$ 对三人的两两表决均以 $9$ 比 $8$ 获胜。分别删去 $A,B,C$ 后，Borda 胜者为 $B,C,A$。这三个子选举同时遗漏各自的 Condorcet 胜者。}
+{By Corollary~\ref{cor:second}, $W$ wins on the four-candidate agenda and is strictly second on every triple containing $W$. All three contractions therefore violate Sen's $\alpha$. Outside the $14$-voter case, each withdrawal preserves the strict majority of $W$ over each remaining rival. In the $17$-voter row, for instance, $W$ wins each pairwise contest by $9$ votes to $8$. Deleting $A,B,C$ elects $B,C,A$, respectively, so all three triples fail to select their own Condorcet winner.}
+
+\bi{特别地，考察 $b=0$ 时的任意最优配置：由于每次删人重选仅剩三名候选人，$W$ 的得分严格居中自动保证了三人得分两两不同，因此附加 $b=1$ 既不提高最少票数，也不损失任何最优配置。}
+{In particular, in any $b=0$ minimizer only three candidates remain after each deletion, so $W$ finishing strictly second automatically rules out all reduced ties; imposing $b=1$ therefore leaves both the minimum electorate and the entire set of minimizing profiles unchanged.}
+
+\sub{与单次退出最小实例的对比}{Comparison with a single withdrawal}
+\bi{Brandt 等~\cite[第~4.6 节]{Brandt} 给出了四人四票的 Borda 子集选择悖论最小实例（沿用其候选人记号，$A$ 为初选唯一胜者）。逐一复算三次落选者删除可知，删去 $B,C,D$ 后的唯一胜者依次为 $A,A,B$——仅有删去 $D$ 这一场改变了胜者；而若要求三名落选者各自退出均能推翻原胜者，即便只要求严格分界也至少需要 $14$ 票（表~\ref{tab:recount}）。}
+{Brandt et al.~\cite[Sec.~4.6]{Brandt} exhibit a minimal four-candidate, four-voter profile for the Borda subset choice paradox, in which candidate $A$ wins initially. Recounting all three loser deletions (Table~\ref{tab:recount}) shows that removing $B,C,D$ elects $A,A,B$, respectively: only $D$ overturns the winner, whereas making all three losers spoilers requires at least $14$ voters even under bare strict cutoffs.}
+
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\tabcap{recount}{文献~\cite{Brandt} 中四票实例的逐场复算}{Recount of the four-voter example in \cite{Brandt}}
+\begin{tabular*}{.83\linewidth}{@{\extracolsep{\fill}}lrrrrc@{}}
+\toprule
+\bi{删去}{Deleted} & $A$ & $B$ & $C$ & $D$ & \bi{胜者}{Winner}\\
+\midrule
+\bi{无}{None} & 8 & 7 & 2 & 7 & $A$\\
+$B$ & 6 & -- & 2 & 4 & $A$\\
+$C$ & 5 & 3 & -- & 4 & $A$\\
+$D$ & 5 & 6 & 1 & -- & $B$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+\bi{与之相邻的几类问题——例如要求单次指定删除后总体名次完全逆转~\cite{Fish81}、通过更换位次计分向量使每名候选人都能获胜~\cite{Hanusa}，或通过增改选票改变胜者~\cite{Xia}——分别改变了删除量词、计分规则或选票本身；定理~\ref{thm:one} 与推论~\ref{cor:second} 则始终限定于同一批选票在固定 Borda 规则下的子集限制。}
+{Related problems in the literature prescribe a full ranking reversal after a single designated deletion~\cite{Fish81}, vary the positional scoring vector so that different candidates win~\cite{Hanusa}, or modify ballots to alter the outcome~\cite{Xia}; Theorem~\ref{thm:one} and Corollary~\ref{cor:second}, by contrast, restrict a single fixed profile under Borda's rule.}
+
+\sect{\texorpdfstring{二席六人：三环分解与模 $3$ 同余限制}{二席六人：三环分解与模 3 同余限制}}{Two seats and six candidates modulo three}\label{sec:six}
+\begin{proof}[\tproof{two}]
+\bi{本节以 $A,B$ 表示两名原当选委员，四名原落选者 $L=\{P,Q,R,U\}$ 按第~\ref{sec:graph} 节唯一锁定的未递补有向图标号。对任意 $i,j\in L$（$i\ne j$），定义}
+{Throughout this section, write $A,B$ for the two incumbents and label the four losers $L=\{P,Q,R,U\}$ via the unique non-replacement digraph of Section~\ref{sec:graph}. For distinct $i,j\in L$, define}
+\[
+ \begin{aligned}
+ t_i&=N_{Ai}+N_{Bi}-d,& T&=\sum_{i\in L}t_i,\\
+ G_i&=S_A+S_B-2S_i,& \Hh ij&=2S_i^{(-j)}-S_A^{(-j)}-S_B^{(-j)}.
+ \end{aligned}
+\]
+\bi{（注意不带下标的 $t \in \{0,1,2\}$ 专指定理~\ref{thm:two} 中 $r-a$ 模 $3$ 的余数。）由 $S_A+S_B=5d+T$ 与 $2S_i=5d-2t_i+\sum_{j\in L\setminus\{i\}}m_{ij}$ 直接整理得}
+{(The unsubscripted letter $t\in\{0,1,2\}$ continues to denote the residue of $r-a$ modulo~$3$ in Theorem~\ref{thm:two}.) Combining $S_A+S_B=5d+T$ with $2S_i=5d-2t_i+\sum_{j\ne i,\,j\in L}m_{ij}$ yields}
+\begin{equation}\label{eq:4}
+ G_i=T+2t_i-\sum_{j\in L\setminus\{i\}}m_{ij},\qquad
+ \Hh ij=t_j-m_{ij}-G_i .
+\end{equation}
+\bi{利用反对称性 $m_{ij}=-m_{ji}$ 对第一式关于 $i\in L$ 求和，再固定 $i$ 对第二式关于 $j\in L\setminus\{i\}$ 求和，得到两条基本守恒式：}
+{Summing the first identity over $i\in L$ by skew symmetry and summing the second over $j\in L\setminus\{i\}$ at fixed $i$ give}
+\begin{equation}\label{eq:5}
+ \sum_{i\in L}G_i=6T,\qquad
+ 2G_i+\sum_{j\in L\setminus\{i\}}\Hh ij=-3t_i .
+\end{equation}
+
+\bi{在三环 $P,Q,R$ 上，每张严格全序票在 $P\succ R, R\succ Q, Q\succ P$ 三个成环比较中恰支持一项或两项，对 $\dd=m_{PR}-m_{PQ}-m_{QR}$ 贡献 $-1$ 或 $+1$，故恒有 $\dd\le d$。由式~\eqref{eq:4} 展开 $G_Q+2G_R$，将 $m_{PQ}+2m_{PR}+m_{QR}$ 改写为 $3m_{PR}-\dd$，再代入 $m_{PR}=G_R+\Hh RP-t_P$ 与 $m_{iU}=t_U-G_i-\Hh iU$（$i=Q,R$）消去 $T$ 与 $t_P$，可得}
+{Every strict ballot satisfies either one or two of the cyclic comparisons $P\succ R$, $R\succ Q$, $Q\succ P$, contributing $\pm1$ to $\dd=m_{PR}-m_{PQ}-m_{QR}$, so $\dd\le d$. Expanding $G_Q+2G_R$ via~\eqref{eq:4} with $m_{PQ}+2m_{PR}+m_{QR}=3m_{PR}-\dd$, and substituting $m_{PR}=G_R+\Hh RP-t_P$ together with $m_{iU}=t_U-G_i-\Hh iU$ for $i\in\{Q,R\}$, we obtain}
+\[
+ \dd=3G_R+3\Hh RP+5t_Q+7t_R+\Hh QU+2\Hh RU.
+\]
+\bi{由于 $Q,R$ 分别与 $U$ 互选，将式~\eqref{eq:4} 第二式正反相加对 $i=Q,R$ 给出 $t_i=G_i+G_U+\Hh iU+\Hh Ui-t_U$；代入上式并用式~\eqref{eq:5} 第二式消去 $-12t_U = 4(-3t_U)$，即导出全正系数分解：}
+{Because $\{Q,U\}$ and $\{R,U\}$ are mutual pairs, adding the two directions of~\eqref{eq:4} gives $t_i=G_i+G_U+\Hh iU+\Hh Ui-t_U$ for $i\in\{Q,R\}$. Substituting these expressions and eliminating $-12t_U=4(-3t_U)$ via~\eqref{eq:5} yield the positive decomposition}
+\begin{equation}\label{eq:6}
+\begin{aligned}
+\dd={}&5G_Q+10G_R+20G_U\\
+ &+3\Hh RP+4\Hh UP+9\Hh UQ+11\Hh UR+6\Hh QU+9\Hh RU .
+\end{aligned}
+\end{equation}
+\bi{置 $g=2r+a$，$h=2r+b$。每个初选落选分差满足 $G_i\ge g$，每位重选新当选者的分差满足 $\Hh ij\ge h$（对两名原委员的领先均至少为 $r$，当该场要求总分互异时两项领先之和还须至少再多 $1$）。同一场计分中的两项 $G$ 或两项 $H$ 之差恒为偶数，且在该场要求总分互异时绝对值至少为 $2$。按“大系数配小值”将式~\eqref{eq:6} 拆分为五场计分各自独立求下限，见表~\ref{tab:minimum}。}
+{Put $g=2r+a$ and $h=2r+b$. Every loser satisfies $G_i\ge g$, and every post-deletion winner satisfies $\Hh ij\ge h$ (both leads over the two incumbents are at least $r$, and distinctness of $A$ and $B$ adds at least~$1$ to their sum). Within any single tally, the displayed gaps differ by even integers, which must be nonzero whenever that tally is tie-free. Pairing larger coefficients with smaller gaps minimizes each tally's contribution to~\eqref{eq:6} as in Table~\ref{tab:minimum}.}
+\begin{center}\small
+\tabcap{minimum}{各场计分的最低贡献及取等条件}{Minimum contributions and equality conditions by tally}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcl@{}}
+\toprule
+\bi{场次}{Tally} & \bi{分差}{Gaps} & \bi{最低贡献}{Minimum} & \bi{取等时的分差}{Equality}\\
+\midrule
+\bi{初选}{Initial} & $(G_U,G_R,G_Q)$ & $70r+75a$ & $(g,g+2a,g+4a)$\\
+\bi{删}{Delete} $P$ & $(\Hh UP,\Hh RP)$ & $14r+13b$ & $(h,h+2b)$\\
+\bi{删}{Delete} $Q$ & $\Hh UQ$ & $18r+9b$ & $h$\\
+\bi{删}{Delete} $R$ & $\Hh UR$ & $22r+11b$ & $h$\\
+\bi{删}{Delete} $U$ & $(\Hh RU,\Hh QU)$ & $30r+27b$ & $(h,h+2b)$\\
+\bottomrule
+\end{tabular*}\end{center}
+\bi{五场最低贡献之和为基线 $B_0=154r+75a+60b$。因 $c_t\le8$，只需考察总超额 $\dd-B_0\le8$ 的情形：初选部分可写为 $5(G_Q+G_R+G_U)+5(G_R+G_U)+10G_U$，三项各自的下限在 $(g,g+2a,g+4a)$ 处同时达到，故一旦 $G_U>g$ 便至少使初选贡献增加 $10$；同理，删 $Q$ 或删 $R$ 行若有超额，将分别至少增加 $9$ 或 $11$。因此在 $\dd-B_0\le8$ 时必有 $G_U=g$ 且 $\Hh UQ=\Hh UR=h$。}
+{Summing the five rows gives the baseline $B_0=154r+75a+60b$. Since $c_t\le8$, we need only examine profiles with total excess $\dd-B_0\le8$. Writing the initial contribution as $5(G_Q+G_R+G_U)+5(G_R+G_U)+10G_U$ shows that all three grouped sums attain their minima simultaneously at $(g,g+2a,g+4a)$, so $G_U>g$ alone adds at least~$10$; likewise, any positive slack in the $Q$- or $R$-deletion row adds at least~$9$ or~$11$. Under $\dd-B_0\le8$ we must therefore have $G_U=g$ and $\Hh UQ=\Hh UR=h$.}
+
+\bi{令 $u=\Hh UP-h$，$v=\Hh RP-h$，两者均为非负整数、奇偶性相同，且 $b=1$ 时 $u \ne v$。代入式~\eqref{eq:5} 第二式 $-3t_U=2G_U+\Hh UP+\Hh UQ+\Hh UR=10r+2a+3b+u$，模 $3$ 立得 $u\equiv-t\pmod3$。在此同余约束下，删 $P$ 一行的超额 $4u+3v-6b$ 的最小值见表~\ref{tab:residue}。}
+{Set $u=\Hh UP-h$ and $v=\Hh RP-h$; both are nonnegative integers of the same parity, and $u\ne v$ when $b=1$. Substituting $G_U=g$ and $\Hh UQ=\Hh UR=h$ into $-3t_U=2G_U+\Hh UP+\Hh UQ+\Hh UR=10r+2a+3b+u$ forces $u\equiv-t\pmod3$, under which the $P$-deletion excess $4u+3v-6b$ has the unique minimizers in Table~\ref{tab:residue}.}
+\begin{center}\small
+\tabcap{residue}{删去 $P$ 后的最小超额}{Minimum excess after deleting $P$}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$t$ & $0$ & $1$ & $2$\\
+\midrule
+$(u,v)$ & $(0,2b)$ & $(2,0)$ & $(1,1+2b)$\\
+\bi{最小超额}{Minimum excess} & $0$ & $8-6b$ & $7$\\
+\bottomrule
+\end{tabular}\end{center}
+\bi{若 $u$ 比表中值再增大 $3$，单看 $4u-6b$ 一项就已严格超过 $c_t$。由于五场超额均非负且删 $P$ 一场已至少贡献 $c_t$，必有 $d \ge \dd \ge B_0+c_t$；取等时迫使 $\dd=d$，删 $P$ 一行恰取上表 $(u,v)$，且其余四场超额全部为零。}
+{Increasing $u$ by~$3$ makes $4u-6b$ alone exceed $c_t$. Because all five tally excesses are nonnegative and the $P$-deletion excess is at least $c_t$, we conclude that $d\ge\dd\ge B_0+c_t$; equality forces $\dd=d$, the tabulated pair $(u,v)$ when $P$ is deleted, and zero excess in each of the other four tallies.}
+
+\sub{等号条件下恢复成对计数矩阵}{Recovering the matrix at equality}
+\bi{以 $r=1$ 为例，按体制 $00$、$01$、$10$、$11$ 的顺序，取等时的 $(\Hh UP,\Hh RP)$ 依次为 $(4,2)$、\allowbreak $(5,3)$、\allowbreak $(2,2)$、\allowbreak $(3,5)$，可见删去 $P$ 后两名新当选委员的得分高低随同分体制而变。}
+{At $r=1$, for instance, the optimal pairs $(\Hh UP,\Hh RP)$ across regimes $00$, $01$, $10$, and $11$ are $(4,2)$, $(5,3)$, $(2,2)$, and $(3,5)$, respectively, so which of $R,U$ finishes first after deleting $P$ depends on the regime.}
+
+\bi{以下假定票数达到下界 $d = B_0 + c_t$。不妨按初选得分排序 $S_A\ge S_B$，并记重选时的原委员分差为 $e_i=S_A^{(-i)}-S_B^{(-i)}$（$i\in L$）。由 $G_U=g$ 及分界差至少为 $r$ 知 $S_A-S_B=a$。每当某名新当选委员满足 $H=h=2r+b$ 时，其对两名原委员的领先量只能分别为 $r$ 与 $r+b$。在删去 $P$ 且 $t=2$ 时，新委员 $U$ 满足 $\Hh UP=h+1=2r+b+1$，其对两名原委员的两项领先在 $b=0$ 时必为 $r, r+1$，在 $b=1$ 时因禁止原委员同分（不能同为 $r+1$）必为 $r, r+2$。综上，}
+{Assume henceforth that $d=B_0+c_t$ is attained. Order the incumbents so that $S_A\ge S_B$, and set $e_i=S_A^{(-i)}-S_B^{(-i)}$ for $i\in L$. Since $G_U=g$ and each incumbent beats $U$ by at least $r$, we have $S_A-S_B=a$. Any post-deletion winner with $H=h=2r+b$ must lead the two incumbents by $r$ and $r+b$. When $P$ is deleted in the case $t=2$, the new winner $U$ has $\Hh UP=h+1=2r+b+1$, forcing leads $r,r+1$ if $b=0$ and $r,r+2$ if $b=1$ (equal leads $r+1,r+1$ being forbidden when $b=1$). Consequently,}
+\[
+ |e_P|=b+\mathbf{1}_{\{t=2\}},\qquad |e_Q|=|e_R|=|e_U|=b.
+\]
+\bi{同时，五场计分中每一场都存在一对跨越入选分界线的候选人恰相差 $r$ 分；既然所有跨界分差均不小于 $r$，每个最优配置的五个分界差便全部恰等于 $r$。}
+{In every one of the five tallies, some winning candidate exceeds some losing candidate by exactly~$r$; because the cutoff gap is at least~$r$, all five cutoff gaps equal~$r$ at optimum.}
+
+\bi{\lead{两个自由非负整数参数}定义}
+{\lead{Two nonnegative parameters}Define}
+\[
+ x=S_Q-S_P-a,\qquad y=S_P^{(-Q)}-S_U^{(-Q)}-b.
+\]
+\bi{初选中，当 $a=1$ 时 $U,R,Q$ 依次落后较低原委员 $B$ 恰 $r, r+1, r+2$ 分，$P$ 的得分只能更低；当 $a=0$ 时 $U,R,Q$ 并列落后 $r$ 分，$P$ 的得分至多与之持平。删去 $Q$ 后，$U$ 恰比得分较高的原委员多 $r$ 分，故同为新当选委员的 $P$ 得分不能低于 $U$，且在 $b=1$ 时必须严格高于 $U$。因此必有 $x,y\ge0$，换算为 $G_P$ 与 $\Hh PQ$ 即}
+{Initially, if $a=1$ then $U,R,Q$ trail the lower incumbent $B$ by $r,r+1,r+2$, forcing $P$ lower still, whereas if $a=0$ those three losers tie at $S_B-r$ and $P$ cannot score higher. After $Q$ is deleted, $U$ beats the higher incumbent by~$r$, so co-winner $P$ must score at least as high as $U$, and strictly higher when $b=1$. Hence $x,y\ge0$, and}
+\[
+ G_P=2r+7a+2x,\qquad \Hh PQ=2r+3b+2y .
+\]
+
+\bi{\lead{线性消元}由互选等式与式~\eqref{eq:5} 依次解出}
+{\lead{Elimination}Mutuality with $U$ and~\eqref{eq:5} determine}
+\[
+ \begin{aligned}
+ t_U&=-(10r+2a+3b+u)/3,\\
+ t_Q&=8r+6a+4b-t_U,\qquad t_R=8r+4a+2b-t_U,\\
+ T&=(G_P+G_Q+G_R+G_U)/6,\qquad t_P=T-t_Q-t_R-t_U .
+ \end{aligned}
+\]
+\bi{再由式~\eqref{eq:4} 解出 $m_{PR}=G_R+\Hh RP-t_P$，$m_{PQ}=t_Q-G_P-\Hh PQ$，$m_{RU}=t_U-G_R-\Hh RU$ 以及 $m_{QR}=G_R-T-2t_R-m_{PR}+m_{RU}$，一并代入取等条件 $\dd=d$ 并整理得}
+{From~\eqref{eq:4} we recover $m_{PR}=G_R+\Hh RP-t_P$, $m_{PQ}=t_Q-G_P-\Hh PQ$, $m_{RU}=t_U-G_R-\Hh RU$, and $m_{QR}=G_R-T-2t_R-m_{PR}+m_{RU}$. Substituting these into $\dd=d$ yields}
+\[
+\begin{aligned}
+d&=G_P+\Hh PQ+2G_R+2\Hh RP+\Hh RU-T+t_Q+4t_R+t_U,\\
+3d&=198r+105a+66b+4u+6v+5x+6y .
+\end{aligned}
+\]
+\bi{将最少票数 $d = B_0 + c_t$ 及对应余数分支的 $(u,v)$ 代入上式，恰化简为线性丢番图方程 $5x+6y=K$。}
+{Substituting $d=B_0+c_t$ and the corresponding minimizer $(u,v)$ reduces this relation directly to $5x+6y=K$.}
+
+\bi{\lead{成对计数矩阵的唯一恢复}落选者之间最后两项净胜差由 $m_{PU}=G_U+\Hh UP-t_P$ 与 $m_{QU}=t_U-G_Q-\Hh QU$ 给出；涉及原委员 $A,B$ 的全部成对计数则由以下三式唯一确定：}
+{\lead{Uniqueness}The remaining two margins on $L$ are $m_{PU}=G_U+\Hh UP-t_P$ and $m_{QU}=t_U-G_Q-\Hh QU$, while all pair counts involving $A$ and $B$ follow from}
+\[
+ N_{Ai}+N_{Bi}=d+t_i,\qquad N_{Ai}-N_{Bi}=a-e_i,\qquad
+ m_{AB}=\sum_{i\in L}e_i-3a.
+\]
+\bi{其中第一式即 $t_i$ 的定义，第二式由初选与删去 $i$ 后的原委员分差相减得到，将第二式对 $i\in L$ 求和并代入 $S_A-S_B=m_{AB}+\sum_{i\in L}(N_{Ai}-N_{Bi}) = a$ 即得第三式。由此可见，非负整数对 $(x,y)$ 与符号向量 $(e_P,e_Q,e_R,e_U)$ 唯一确定整个成对计数矩阵，反之亦由该矩阵唯一读回。余下只需证明每一组合法参数都能由实际选票实现。}
+{The first identity defines $t_i$, the second subtracts $S_A^{(-i)}-S_B^{(-i)}$ from $S_A-S_B$, and summing the second over $i\in L$ inside $S_A-S_B=m_{AB}+\sum_{i\in L}(N_{Ai}-N_{Bi})=a$ gives the third. Thus $(x,y)$ and the sign vector $(e_P,e_Q,e_R,e_U)$ uniquely determine the entire matrix $(N_{xy})_{x\ne y}$ and can be read back from it; it remains to realize every admissible choice by explicit ballots.}
+
+\sub{八套基础选票}{Eight base profiles}
+\begingroup\renewcommand{\arraystretch}{1.10}
+\bi{表~\ref{tab:ballots}每一列给出一个基础选票配置：前四列 $V_{ab}$ 对应 $r=1$ 的四种体制，$J_i$ 与 $K_i$（$i=2,3$）则分别对应体制 $00$ 与 $01$ 在分界差 $r=i$ 下的达界构造（带下标的 $K_i$ 与定理~\ref{thm:two} 中的常数 $K$ 区分）。}
+{Each column in Table~\ref{tab:ballots} defines a base profile: the four columns $V_{ab}$ realize $r=1$, while $J_i$ and $K_i$ ($i\in\{2,3\}$) realize gap $r=i$ in regimes $00$ and $01$, respectively (the subscript distinguishes $K_i$ from the integer $K$ in Theorem~\ref{thm:two}).}
+\begin{center}\small
+\tabcap{ballots}{二席六人的八组基础选票}{Eight base profiles for two seats}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\bi{从优到劣}{Ranking} &$V_{00}$&$V_{01}$&$V_{10}$&$V_{11}$&$J_2$&$K_2$&$J_3$&$K_3$\\
+\midrule
+\texttt{ABRQPU} & 63 & 84 & 87 & 110 & 120 & 142 & 176 & 198\\
+\texttt{ABUQPR} & 2 & 3 & 3 & 4 & 4 & 5 & 6 & 7\\
+\texttt{PURQAB} & 16 & 22 & 21 & 28 & 34 & 41 & 49 & 56\\
+\texttt{PBARQU} & 14 & 17 & 21 & 25 & 25 & 28 & 39 & 42\\
+\texttt{UPBARQ} & 8 & 11 & 11 & 14 & 15 & 18 & 22 & 25\\
+\texttt{UQPRBA} & 52 & 70 & 74 & 94 & 101 & 121 & 148 & 168\\
+\texttt{URQBAP} & 7 & 7 & 10 & 11 & 11 & 11 & 17 & 17\\
+\texttt{RABUQP} & 0 & 1 & 1 & 2 & 0 & 1 & 0 & 1\\
+\texttt{BRQPUA} & 0 & 1 & 0 & 0 & 0 & 1 & 0 & 1\\
+\texttt{APURQB} & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0\\
+\texttt{ABPRQU} & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 1\\
+\texttt{BARQUP} & 0 & 0 & 0 & 0 & 4 & 5 & 5 & 6\\
+\texttt{BPARQU} & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0\\
+\midrule
+\bi{合计}{Total} & 162 & 216 & 229 & 289 & 315 & 375 & 462 & 522\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\bi{逐票计分可知，八列在初选及删去 $P,Q,R,U$ 后均依次选出 $AB,RU,PU,QU,QR$。表~\ref{tab:scores}列出每场计分中两名当选者的较低得分，该场四名（或三名）落选者的最高得分均恰等于表列数值减去对应的分界差 $r$：}
+{Direct scoring confirms that every column elects $AB,RU,PU,QU,QR$ initially and upon deleting $P,Q,R,U$, respectively. Table~\ref{tab:scores} records the lower of the two winning scores in each tally; in every case, the highest losing score equals the displayed entry minus the column's gap~$r$:}
+\begin{center}\small
+\tabcap{scores}{各场排名第二的得分}{Second-highest scores in each election}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\bi{场次}{Tally} &$V_{00}$&$V_{01}$&$V_{10}$&$V_{11}$&$J_2$&$K_2$&$J_3$&$K_3$\\
+\midrule
+\bi{初选}{Initial} &406&541&574&724&789&939&1157&1307\\
+\bi{删}{Delete} $P$ &335&447&474&598&652&776&956&1080\\
+\bi{删}{Delete} $Q$ &320&426&452&570&622&740&912&1030\\
+\bi{删}{Delete} $R$ &320&427&453&572&622&741&912&1031\\
+\bi{删}{Delete} $U$ &328&437&463&584&637&758&934&1055\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\bi{对任意正整数 $r$，将其表为 $r=r_0+3q$（$r_0\in\{1,2,3\}$，$q\ge0$），先按表~\ref{tab:starts}选取对应 $(r_0, ab)$ 的起点配置（加号表示合并选票多重集），再叠加 $q$ 份 $J_3$；括号内列出叠加 $J_3$ 之前的参数起点 $(x_0,y_0)$：}
+{For arbitrary $r\ge1$, write $r=r_0+3q$ with $r_0\in\{1,2,3\}$ and $q\ge0$, pool the base profile(s) specified in Table~\ref{tab:starts}, and add $q$ copies of $J_3$. Parentheses show $(x_0,y_0)$ before adding those copies:}
+\begin{center}\small
+\tabcap{starts}{各体制的起点配置与参数}{Starting profiles and parameters by regime}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$r_0$ & 00 & 01 & 10 & 11\\
+\midrule
+1 & $V_{00}\ (2,45)$ & $V_{01}\ (2,61)$ & $V_{10}\ (0,64)$ & $V_{11}\ (0,81)$\\
+2 & $J_2\ (1,89)$ & $K_2\ (1,106)$ & $V_{10}+V_{00}\ (2,109)$ & $V_{10}+V_{01}\ (2,125)$\\
+3 & $J_3\ (0,132)$ & $K_3\ (0,149)$ & $V_{10}+J_2\ (1,153)$ & $V_{10}+K_2\ (1,170)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\bi{由于各基础列在五场计分中的当选集合完全一致，合并选票时任意当选者对任意落选者的领先分差直接相加。初选中，$V_{10}$ 的得分按 $A,B,U,R,Q,P$ 严格递减，与之相加的各列均遵守同一弱序，而 $J_3$ 在初选分界线两侧各自同分。删去 $P$ 或 $U$ 时，$V_{10}$ 与 $J_3$ 均使两名新委员同分、两名原委员同分且第五名候选人严格垫底；删去 $Q$ 或 $R$ 时，八列分别一致遵守 $P>U>A\ge B>R$ 与 $Q>U>A\ge B>P$。因此选票合并完整保留了所需的严格互异次序，且总票数恰等于定理~\ref{thm:two} 的下界。}
+{Because all eight columns share the same winning sets across all five tallies, cross-cutoff leads add directly under ballot pooling. Initially, $V_{10}$ orders the candidates strictly as $A>B>U>R>Q>P$, every partner added to $V_{10}$ weakly respects this order, and $J_3$ ties each side of the cutoff separately. After deleting $P$ or $U$, both $V_{10}$ and $J_3$ tie the two new winners, tie the two incumbents, and place the fifth survivor strictly last; after deleting $Q$ or $R$, all eight columns respect $P>U>A\ge B>R$ and $Q>U>A\ge B>P$, respectively. Pooling therefore preserves all required tie-free orders while attaining the exact voter bound of Theorem~\ref{thm:two}.}
+\par\endgroup
+
+\sub{实现全部最优矩阵并去重}{Realizing and counting all matrices}
+\bi{上述十二个起点均满足 $e_i\ge0$。每叠加一份 $J_3$，$x_0$ 与所有原委员分差 $e_i$ 均保持不变，而 $y_0$ 恰增加 $1044-912=132$（以下记 $y_0$ 为包含该 $132q$ 增量后的值）。因上表中恒有 $0\le x_0<6$，故 $x_0$ 确为 $5x+6y=K$ 中 $x$ 模 $6$ 的最小非负解，方程的全部非负整数解可参数化为}
+{All twelve starting combinations satisfy $e_i\ge0$. Adding each copy of $J_3$ preserves $x_0$ as well as every incumbent difference $e_i$, while increasing $y_0$ by $1044-912=132$ (include this $132q$ increment in $y_0$ henceforth). Because $0\le x_0<6$ in every entry above, $x_0$ is indeed the least nonnegative residue of $-K$ modulo six, and all nonnegative integer solutions of $5x+6y=K$ are given by}
+\[
+ x=x_0+6s,\qquad y=y_0-5s,\qquad
+ 0\le s\le\lfloor y_0/5\rfloor,\quad s\in\mathbb Z.
+\]
+\bi{\lead{遍历每个整数解}将起点配置中的 $s$ 张 \ball{PURQAB} 换成 \ball{URQABP}，即把 $P$ 从首位移到末位。初选时 $P$ 少得 $5s$ 分，其余五人各多得 $s$ 分，故 $x=S_Q-S_P-a$ 增加 $6s$。删去 $P$ 后两种票完全相同。删去 $R$ 或 $U$ 后，$P$ 原已严格垫底，移位后仍然如此。删去 $Q$ 后，$P$ 少得 $4s$ 分，其余四人各多得 $s$ 分，故 $y=S_P^{(-Q)}-S_U^{(-Q)}-b$ 减少 $5s$。由 $y\ge0$ 知 $P$ 仍不低于 $U$，且在 $b=1$ 时严格高于 $U$。}
+{\lead{Moving $P$}Replace $s$ copies of \ball{PURQAB} by \ball{URQABP}, moving $P$ from first place to last. Initially $P$ loses $5s$ points and each other candidate gains $s$, so $x=S_Q-S_P-a$ increases by $6s$. Deleting $P$ erases the change. After deleting $R$ or $U$, candidate $P$ was strictly last and remains so. After deleting $Q$, candidate $P$ loses $4s$ points and each other survivor gains $s$. Thus $y=S_P^{(-Q)}-S_U^{(-Q)}-b$ decreases by $5s$. Since $y\ge0$, $P$ remains at least tied with $U$ and strictly ahead if $b=1$.}
+
+\bi{在未叠加额外 $J_3$ 的十二个起点中，按前表三行四列的次序，可替换的 \texttt{PURQAB} 票数依次为 $(16,22,21,28)$、$(34,41,37,43)$ 与 $(49,56,55,62)$，均不少于对应的 $\lfloor y_0/5\rfloor$；每多加一份 $J_3$ 又补充 $49$ 张 \texttt{PURQAB}，而步数上限至多增加 $\lceil132/5\rceil=27$，故可替换票数始终不少于所需步数。}
+{Across the twelve base starts in table order, the available counts of \ball{PURQAB} are $(16,22,21,28)$, $(34,41,37,43)$, and $(49,56,55,62)$, each at least the corresponding $\lfloor y_0/5\rfloor$; every added copy of $J_3$ supplies $49$ further movable ballots while $\lfloor y_0/5\rfloor$ grows by at most $\lceil132/5\rceil=27$.}
+
+\bi{\lead{独立翻转原委员分差符号}表~\ref{tab:swap}两行各含五张选票，逐对核查可知两行的 $15$ 项成对计数完全相同，而换入行的第 $2$ 至第 $5$ 张选票恰依次包含连续三人片段 $B\,i\,A$（$i=U,R,P,Q$）：}
+{\lead{Independent signs}The two five-ballot multisets in Table~\ref{tab:swap} have identical pairwise counts across all $15$ candidate pairs, while new ballots $2$--$5$ contain the contiguous block $B\,i\,A$ for $i=U,R,P,Q$, respectively:}
+\begin{center}\small
+\tabcap{swap}{保持成对计数的五票替换}{Five-ballot exchange preserving all pair counts}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\bi{换出}{Out} &\texttt{ABUQPR}&\texttt{PBARQU}&\texttt{PBARQU}&\texttt{URQBAP}&\texttt{URQBAP}\\
+\bi{换入}{In} &\texttt{AURQPB}&\texttt{BUAPRQ}&\texttt{PBRAQU}&\texttt{QBPARU}&\texttt{URBQAP}\\
+\bottomrule
+\end{tabular*}\end{center}
+\bi{对任意需要把 $e_i > 0$ 反号为 $-e_i$ 的 $i\in L$，将换入行对应选票中的连续片段 $B\,i\,A$ 改为 $A\,i\,B$，同时将另外两张 \texttt{ABRQPU} 改为 \texttt{BARQPU}：此时仅有 $N_{Ai},N_{Bi},N_{AB}$ 分别改变 $+1,-1,-1$（反向计数相应改变），初选得分与删去任何 $j\ne i$ 的重选得分均丝毫不变，唯独删去 $i$ 时 $A$ 减 $1$ 分、$B$ 加 $1$ 分；重复该操作 $|e_i|$ 次即把 $e_i$ 翻转为 $-e_i$（中间过渡状态无需满足分界条件）。因 $|e_P|\le2$ 而其余 $|e_i|\le1$，至多执行两次五票等价替换并动用 $10$ 张 \texttt{ABRQPU} 即可覆盖全部符号组合，十二个起点的对应票源均与 \texttt{PURQAB} 互不冲突且数量充足。}
+{To negate $e_i>0$ for any $i\in L$, flip the contiguous block $B\,i\,A\to A\,i\,B$ on the corresponding new ballot together with two copies of \ball{ABRQPU}$\to$\ball{BARQPU}. Only $N_{Ai},N_{Bi},N_{AB}$ (and their reverses) change, by $+1,-1,-1$: all initial scores and all reduced scores after deleting $j\ne i$ remain unchanged, whereas deleting $i$ lowers $A$ by~$1$ and raises $B$ by~$1$. Repeating this step $|e_i|$ times reverses the sign of $e_i$ (intermediate steps need not satisfy the cutoff condition). Since $|e_P|\le2$ and $|e_Q|,|e_R|,|e_U|\le1$, at most two five-ballot trades and ten copies of \ball{ABRQPU} suffice, all of which are available disjointly from \ball{PURQAB} in every start.}
+
+\bi{\lead{改名同构去重}第~\ref{sec:graph} 节的未递补有向图已唯一标定四名原落选者 $(P,Q,R,U)$。当 $a=1$ 时，$S_A > S_B$ 亦固定了两名原委员的标号；当 $a=0$ 时，全局对调 $A,B$ 会将四个符号 $(e_P,e_Q,e_R,e_U)$ 同步取反。因 $b=1$ 时四项全非零，无符号向量在对调下不变，故 $a=1,0$ 分别给出 $16$ 类与 $8$ 类；当 $b=0$ 时，唯有 $t=2$ 使 $|e_P|=1$ 非零，这在 $a=1$（体制 $10$）下拆分为 $e_P = \pm 1$ 两类，而在 $a=0$（体制 $00$）下仍由对调 $A,B$ 合并为一类。由此即得定理~\ref{thm:two} 的轨道因子 $F_{ab}(t)$，定理~\ref{thm:two} 证毕。}
+{\lead{Orbits}The non-replacement digraph fixes $(P,Q,R,U)$ uniquely. When $a=1$, $S_A>S_B$ also fixes $(A,B)$, whereas when $a=0$ swapping $A$ and $B$ negates $(e_P,e_Q,e_R,e_U)$ simultaneously. For $b=1$ all four coordinates are nonzero, yielding $16$ distinct classes at $a=1$ and $8$ antipodal pairs at $a=0$. For $b=0$, only $t=2$ produces a nonzero coordinate ($|e_P|=1$), which doubles the class count in regime~$10$ ($a=1$) while collapsing to a single orbit in regime~$00$ ($a=0$). This establishes the factor $F_{ab}(t)$ and completes the proof of Theorem~\ref{thm:two}.}
+\end{proof}
+
+\begin{remark}[\bi{区分标号的例子}{Distinct labelings}]\label{rem:labels}
+\bi{取分界差 $r=3$ 与体制 $10$（$a=1,b=0$），此时 $t=(3-1)\bmod 3 = 2$。删去 $P$ 后两名原委员恰相差 $1$ 分（$|e_P|=1$），删去其余任一落选者后两名原委员均同分；但由于初选 $S_A - S_B = 1$ 已将 $A,B$ 严格区分，$e_P=1$ 与 $e_P=-1$ 无法通过改名合并，方程 $5x+6y=923$ 的 $31$ 个非负整数解各对应两类矩阵，共计 $62$ 类。}
+{At $r=3$ in regime~$10$ ($a=1,b=0$), we have $t=2$: the two incumbents differ by~$1$ after $P$ withdraws ($|e_P|=1$) and tie after each of the other three deletions. Because $S_A>S_B$ fixes their labels initially, $e_P=+1$ and $e_P=-1$ are inequivalent, so the $31$ nonnegative solutions of $5x+6y=923$ yield $62$ distinct matrix classes.}
+\end{remark}
+
+\sect{与已有研究的关系}{Relation to earlier results}
+\bi{\lead{截断票的边界}在 Brubach 等~\cite[附录 E]{BJMW} 的两种补分约定下，若同一张票有两人都未列名，则乐观规则等价于双方各从对方得一分，悲观规则等价于双方都不得分。该对合计为二或零，故第~\ref{sec:bound} 节每对合计一分的恒等式不能直接照搬。若改成各得半分，成对互补仍在，须另核删人后的计分等式。}
+{\lead{Truncated rankings}For a pair of unranked names on the same ballot in the two conventions studied by Brubach et al.~\cite[Appendix~E]{BJMW}, each effectively receives one point from the other under the optimistic rule and zero under the pessimistic rule. The total contribution of this pair is two or zero, so the one-point identity in Section~\ref{sec:bound} no longer applies directly. A half point each would preserve complementarity and would require checking the deletion identity separately.}
+
+\bi{在候选人子集变动的相关文献中，Gehrlein 与 Fishburn~\cite{GF} 以及 Kamwa 与 Merlin~\cite{KM15,KM19} 在随机偏好模型下研究了候选人集缩小时总体排序的一致率与各类次序出现的边际概率；Brandt 等~\cite{BGS} 结合多面体体积与经验数据评估了议程收缩悖论的发生频率，Fox 与 Bruyns~\cite{FB} 则利用真实排序复选数据考察了多种 Borda 变体中的扰乱效应。与单次删除的边际概率分析不同，本文要求同一套成对计数矩阵同时满足每名落选者各自退出时的全员更替条件——单次删除的边际发生率并不能决定这些受公共成对计数耦合的事件能否同时发生。}
+{Within the literature on variable candidate agendas, Gehrlein and Fishburn~\cite{GF} and Kamwa and Merlin~\cite{KM15,KM19} analyze ranking agreement and the likelihood of subset orderings as alternatives are removed; Brandt et al.~\cite{BGS} assess the empirical and theoretical frequency of agenda contraction, and Fox and Bruyns~\cite{FB} examine spoiler effects across Borda variants on ranked-choice voting datasets. Whereas probabilistic studies evaluate marginal deletion events, our extremal problem requires a single pair-count matrix to satisfy disjoint-replacement inequalities across all single-loser deletions simultaneously—a joint realizability constraint that marginal probabilities alone cannot capture.}
+
+\bi{\lead{实现所需票数}在第~\ref{sec:attain} 节的星形和路径两类构造中，可把选民数控制在}
+{\lead{Size of the construction}For the star and path constructions of Section~\ref{sec:attain} the number of voters can be bounded by}
+\[
+ 1+2(n-1)\bigl[n(2m-3)+m\bigr]=O(n^3).
+\]
+\bi{以成对净胜差的一半为单位来实现 $H_{xy}=nR_{xy}+T_y-T_x$。若干不相交有向边共用一对选票即可实现。将每条边的两个端点按给定方向放在同一块，孤立点各成一块。第二张票倒转块序而保持块内次序。星形可分成 $m-1$ 个单边匹配。路径上奇、偶位置的边分别逐层匹配，每层只取重数至少等于该层序号的边，层数之和为 $(m-1)+(m-2)$。因此 $nR$ 至多用 $n(2m-3)$ 对。}
+{Realize $H_{xy}=nR_{xy}+T_y-T_x$ in units of half the pairwise margin. A directed matching takes one pair of ballots. Use a block for each directed edge in its given order and singletons for unmatched names. Reverse the order of the blocks on the second ballot, preserving each block. The star needs $m-1$ singleton matchings. In the path, split the edges by parity of their positions and take one matching per layer of multiplicity in each part. The two maximal multiplicities sum to $(m-1)+(m-2)$. Thus $nR$ takes at most $n(2m-3)$ pairs.}
+
+\bi{再对每个整数 $1-m\le u<1$ 放入一对选票。两张均把 $T_x\le u$ 的人排在其余人前面，组内顺序在第二张反转。这 $m$ 对合计贡献 $T_y-T_x$。将整个配置复制 $n-1$ 次，补上实现引理的最后一票。删人后单票最多改变 $n-2$ 分，不会消去非零分差，仍可保证全体得分互异。余下两个固定规模可直接用原构造，$m\le k$ 时一票即够。}
+{For each integer $1-m\le u<1$, place all names with $T_x\le u$ before the rest in both ballots of a pair, reversing each group's internal order on the second ballot. These $m$ pairs contribute $T_y-T_x$. Repeat the resulting profile $n-1$ times and append the last ballot of the realization lemma. A single ballot changes any reduced score difference by at most $n-2$, so every nonzero comparison survives and all ties are broken. The two fixed exceptions use the original constructions, and one ballot suffices for $m\le k$.}
+
+\bi{另一方面，给定一个具体的成对净胜差矩阵，经典问题关注它能否由完整选票实现~\cite{Debord}，以及实现该固定矩阵至少需要多少名选民~\cite{Bach}。本文的定理~\ref{thm:one} 与定理~\ref{thm:two} 则须先在所有满足五场（或四场）分界差下限的可行成对计数矩阵之间求全局最小选民规模，再在最小选民规模下将所有取等矩阵逐一构造实现：在单席四人下最优矩阵在改名后唯一，而在二席六人下最优矩阵的等价类数随分界差 $r$ 线性无界增长。}
+{From a constructive standpoint, given a prescribed pairwise margin matrix one may ask whether it is realizable by complete rankings~\cite{Debord} or how many voters are needed to induce that specific matrix~\cite{Bach}. Theorems~\ref{thm:one} and~\ref{thm:two} minimize the electorate size over all admissible pair-count matrices and realize every minimizing matrix at that size. Four candidates and one seat admit a unique optimal matrix class for every $r\ge1$, whereas six candidates and two seats admit linearly many inequivalent optimal matrices as $r$ grows.}
+
+\bi{\lead{三席九人}另附《三席九人的 Borda 极端扰乱者》。在体制 $00$ 下，若只要求七场入选分界差均至少为 $r$，允许组内同分，最少票数为 $44$（$r=1$）及 $2\lceil187r/9\rceil$（$r\ge2$）。该下界使用可逐项检查的整数证书。本篇定理~\ref{thm:max}--\ref{thm:two} 的证明独立于这项计算。}
+{\lead{Three seats and nine candidates}The separate supplement \emph{Extreme spoilers in Borda elections with three seats and nine candidates} gives minima of $44$ for $r=1$ and $2\lceil187r/9\rceil$ for $r\ge2$ in regime $00$, where all seven cutoffs have gap at least $r$ and ties within groups are allowed. Its lower bound uses checkable integer certificates. Theorems~\ref{thm:max}--\ref{thm:two} of the present paper are independent of that computation.}
+
+\sect{结论}{Conclusion}
+\bi{完整选票把每次退出所删去的分数联系起来。仅从剩余人数看，$2k+1$ 人就够填满两届互不相交的委员会，然而所有落选者要各自引起全员更替，单席和二席还得多一人，三席及以上还得多两人。这一差额在要求每场得分全部互异时仍然存在。}
+{Complete rankings link the points removed by different withdrawals. Counting candidates alone suggests that $2k+1$ could suffice to fill two disjoint committees after any loser's withdrawal. Jointly realizing all those changes takes one more candidate for one or two seats and two more for three or more seats. The same thresholds hold when every tally must be tie-free.}
+
+\bi{候选人数达到下限后，票数最少并不意味着偏好配置唯一。单席四人的最优成对计数在改名后唯一，产生它的选票却可以不同。二席六人连最优矩阵的类数也随分界差无界增长。下一步可问，在更多席位的临界人数下，固定所有重选名单后，哪些整数条件仍足以把成对计数还原为选票？三席九人的补充证明给出了允许组内同分时的最少票数，其他同分限制与全部最优矩阵的分类仍有待研究。}
+{A minimum electorate need not determine a unique preference profile. For one seat and four candidates the pair counts are unique up to relabeling, yet different ballots can realize them. For two seats and six candidates even the number of optimal matrix classes grows without bound with the gap. At larger thresholds, once the reduced committees are fixed, which integer conditions suffice to realize the pair counts by rankings? The three-seat supplement settles the minimum electorate with ties allowed on each side of the cutoff. The other tie regimes and the classification of all optimal matrices remain open here.}
+
+\section*{\bi{数据与代码}{Data and code availability}}
+\bi{本文仅使用显式构造的选票和注明出处的文献算例。随文文件含表中选票的复算程序。三席九人补充材料另附整数证书、完整选票与两套核验程序。主文的证明不依赖这些计算。}
+{All profiles are constructed here or drawn from the cited examples. The accompanying files include the recount programs. The separate three-seat supplement provides the integer certificates, complete ballots and two verification programs. The proofs in this article are independent of those computations.}
+
+\section*{\bi{人工智能工具的使用}{Use of artificial intelligence}}
+\bi{研究过程中使用了 OpenAI 的 ChatGPT 和 Codex 辅助探索构造、推导与检查证明、撰写双语稿及编写验证程序。图~\ref{fig:graph} 由给定映射的四条有向边和对应的当选集合直接绘制。程序检验覆盖列出的有限实例，不能替代对一般证明的判断。}
+{OpenAI tools (ChatGPT and Codex) assisted in exploring constructions, developing and checking proofs, preparing the bilingual text and writing verification programs. Figure~\ref{fig:graph} plots the four specified arcs and the resulting committees. The computational checks cover the stated finite instances and cannot establish the general proofs.}
+
+\ifdefined\Chinese
+  \ifluatex
+    \begingroup\small
+    \begin{otherlanguage}{english}
+    \renewcommand{\refname}{\foreignlanguage{chinese}{参考文献}}
+  \else
+    \renewcommand{\refname}{参考文献}
+    \begingroup\small
+  \fi
+\else
+  \begingroup\small
+\fi
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3.5pt}\setlength{\parskip}{0pt}
+\bibitem{Bach} G. Bachmeier, F. Brandt, C. Geist, P. Harrenstein, K. Kardel, D. Peters and H. G. Seedig (2019).
+\href{https://doi.org/10.1016/j.jcss.2019.04.005}{$k$-Majority digraphs and the hardness of voting with a constant number of voters}. \emph{Journal of Computer and System Sciences} 105, 130--157.
+\bibitem{BF} S. J. Brams and P. C. Fishburn (2002).
+\href{https://doi.org/10.1016/S1574-0110(02)80008-X}{Voting procedures}. In \emph{Handbook of Social Choice and Welfare}, vol.~1, ch.~4, Elsevier, 173--236.
+\bibitem{BGS} F. Brandt, C. Geist and M. Strobel (2021).
+\href{https://doi.org/10.1007/978-3-030-48598-6_5}{Analyzing the practical relevance of the Condorcet loser paradox and the agenda contraction paradox}. In \emph{Evaluating Voting Systems with Probability Models}, Springer, 97--115.
+\bibitem{Brandt} F. Brandt, M. Matthäus and C. Saile (2022).
+\href{https://doi.org/10.1177/09516298221122104}{Minimal voting paradoxes}. \emph{Journal of Theoretical Politics} 34, 527--551 (\href{https://pub.dss.in.tum.de/brandt-research/minpara.pdf\#page=14}{\ifdefined\Chinese\ifluatex\foreignlanguage{chinese}{作者稿第 14 页}\else 作者稿第 14 页\fi\else author manuscript, p.~14\fi}).
+\bibitem{BJMW} B. Brubach, M. I. Jones, D. McCune and J. Wilson (2026).
+\href{https://arxiv.org/abs/2403.03228v3}{The spoiler effect in multiwinner ranked-choice elections: Implications for proportional representation}. arXiv:2403.03228v3, Definition~1 and Appendix~E.3.
+\bibitem{Debord} B. Debord (1987).
+\href{https://www.numdam.org/article/MSH_1987__97__5_0.pdf}{Caractérisation des matrices des préférences nettes et méthodes d'agrégation associées}. \emph{Mathématiques et Sciences Humaines} 97, 5--17.
+\bibitem{Fish74} P. C. Fishburn (1974).
+\href{https://doi.org/10.2307/1959503}{Paradoxes of voting}. \emph{American Political Science Review} 68, 537--546.
+\bibitem{Fish81} P. C. Fishburn (1981).
+\href{https://doi.org/10.1016/0166-218X(81)90025-1}{Inverted orders for monotone scoring rules}. \emph{Discrete Applied Mathematics} 3, 27--36.
+\bibitem{FB} N. B. Fox and B. Bruyns (2026).
+\href{https://doi.org/10.1007/s00355-025-01638-2}{An evaluation of Borda count variations using ranked choice voting data}. \emph{Social Choice and Welfare} 67, 143--166.
+\bibitem{Gehrlein} W. V. Gehrlein (1999).
+\href{https://doi.org/10.1006/ssre.1998.0632}{Condorcet efficiency of Borda rule under the dual culture condition}. \emph{Social Science Research} 28, 36--44.
+\bibitem{GF} W. V. Gehrlein and P. C. Fishburn (1980).
+\href{https://doi.org/10.1007/BF01442897}{Robustness of positional scoring over subsets of alternatives}. \emph{Applied Mathematics \& Optimization} 6, 241--255.
+\bibitem{GJR} M. Grötschel, M. Jünger and G. Reinelt (1985).
+\href{https://doi.org/10.1007/BF01582010}{Facets of the linear ordering polytope}. \emph{Mathematical Programming} 33, 43--60.
+\bibitem{Hanusa} C. R. H. Hanusa (2009).
+\href{https://doi.org/10.1007/s00355-008-0359-z}{Ensuring every candidate wins under positional voting}. \emph{Social Choice and Welfare} 33, 311--333.
+\bibitem{KM15} E. Kamwa and V. Merlin (2015).
+\href{https://doi.org/10.1016/j.jmateco.2015.08.008}{Scoring rules over subsets of alternatives: Consistency and paradoxes}. \emph{Journal of Mathematical Economics} 61, 130--138.
+\bibitem{KM19} E. Kamwa and V. Merlin (2019).
+\href{https://doi.org/10.1007/s10614-018-9816-7}{The likelihood of the consistency of collective rankings under preferences aggregation with four alternatives using scoring rules: A general formula and the optimal decision rule}. \emph{Computational Economics} 53, 1377--1395.
+\bibitem{Nurmi} H. Nurmi (2007).
+\href{https://www.ace-economics.fi/kuvat/dp015.pdf\#page=3}{Assessing Borda's rule and its modifications}. Aboa Centre for Economics, Discussion Paper~15, p.~3.
+\bibitem{Saari89} D. G. Saari (1989).
+\href{https://doi.org/10.1016/0022-0531(89)90037-9}{A dictionary for voting paradoxes}. \emph{Journal of Economic Theory} 48, 443--475 (\href{https://www.kellogg.northwestern.edu/~/media/files/research/math/papers/745.pdf\#page=19}{\ifdefined\Chinese\ifluatex\foreignlanguage{chinese}{工作稿第 745 号第 18 页}\else 工作稿第 745 号第 18 页\fi\else Discussion Paper~745, p.~18\fi}).
+\bibitem{Saari} D. G. Saari (1990).
+\href{https://doi.org/10.1007/BF01376279}{The Borda dictionary}. \emph{Social Choice and Welfare} 7, 279--317.
+\bibitem{Saari26} D. G. Saari (2026).
+\href{https://doi.org/10.1093/9780197857243.003.0007}{Four and more candidates}. In \emph{Fair Voting Methods}, ch.~7, Oxford University Press, 156--177.
+\bibitem{Sen} A. K. Sen (1971).
+\href{https://doi.org/10.2307/2296384}{Choice functions and revealed preference}. \emph{The Review of Economic Studies} 38, 307--317.
+\bibitem{Weber} J. S. Weber (2002).
+\href{https://doi.org/10.1007/s001990100214}{How many voters are needed for paradoxes?} \emph{Economic Theory} 20, 341--355.
+\bibitem{Xia} L. Xia (2012).
+\href{https://doi.org/10.1145/2229012.2229086}{Computing the margin of victory for various voting rules}. In \emph{Proceedings of the 13th ACM Conference on Electronic Commerce}, 982--999.
+\end{thebibliography}
+\ifdefined\Chinese\ifluatex\end{otherlanguage}\fi\fi
+\endgroup
+\end{document}

@@ -1,0 +1,12 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Original manuscript text, original figures and mathematical exposition in the
+paper and technical-note directories are licensed by CyanoYu (GitHub:
+292991029) to the extent of rights held under CC BY 4.0.
+
+Full legal terms: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+Attribute the relevant manuscript and author or attribution party, link to the
+license, and indicate modifications. The license does not extend to
+third-party material or underlying data, and does not affect public-domain facts.

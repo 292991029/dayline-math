@@ -1,0 +1,493 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=15pt,headsep=10pt,footskip=22pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr}
+\linespread{1.00}
+\definecolor{ink}{RGB}{26,60,78}
+\definecolor{link}{RGB}{18,82,112}
+\usepackage[unicode,colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Joint fill and price outcomes in discrete call auctions with aggregate snapshots and two-sided lot sizes}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Joint fill and price outcomes in discrete call auctions}
+\fancyhead[R]{\small\color{ink}Two-sided lot sizes}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\parskip}{0pt plus 0.5pt}
+\setlength{\belowcaptionskip}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Joint fill and price outcomes in discrete call auctions\\with aggregate snapshots and two-sided lot sizes\par}
+\end{center}
+\begin{abstract}
+The largest fill and the highest clearing price consistent with an auction snapshot can come from different order books. Multiplying them can overstate the maximum cost of a bid. We characterize all joint outcomes after a limit order joins a frozen book, given the indicative price, matched volume, signed imbalance, side totals and intervals for the two mean prices. Under a fixed pricing rule, consistency with the initial price and the moments reduces to two independent integer placement problems within each branch. With single-share units on at least one side, a price grid $[-J,H]$ and a bid limit $k$, we obtain a compressed attainable set and sharp gross value bounds in $O((J+H+1)((k+1)^2+H+1))$ arithmetic operations. For arbitrary lot sizes we count gaps missed by two semigroup tests, eliminate duplicates using three-dimensional integer boxes and resolve tied prices at full fills. On a fixed book, a larger order can cost more without receiving more shares.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Call auctions, partial identification, attainable sets, lot sizes, integer programming, floor sums
+
+\noindent\textbf{MSC 2020}\quad 90C27, 90C10\qquad\textbf{JEL}\quad D44
+
+\section{Introduction and problem formulation}
+\subsection{Why fills and prices must be determined jointly}
+Buying one fewer share can cost CNY 9.98 more. Consider a synthetic snapshot with legal prices from CNY 9.00 to 11.00 in ticks of 0.01. The previous close and the indicative price are both 10.00. The matched volume is 2,000 shares, leaving 99 unmatched asks at the indicative price. The bids total 2,000 shares at a mean of 10.0010 and the asks total 2,099 at a mean of 10.0000. Both means are accurate to within CNY 0.00005. Bids are in lots of 100 shares and asks in single shares. A new bid for 2,000 shares at 10.02 joins the back of its price queue. Table~\ref{tab:opening} gives every possible joint outcome.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All joint outcomes for one snapshot. Prices and gross values are in CNY.}
+\label{tab:opening}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Old bids (shares $\times$ price) & Fill & Price & Gross value\\
+\midrule
+$1{,}900\times10.00,\quad 100\times10.02$ & 1,999 & 10.02 & 20,029.98\\
+$1{,}800\times10.00,\quad 200\times10.01$ & 2,000 & 10.01 & 20,020.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All bids are at or above the indicative price. The sum of the tick offsets of the 20 lots lies in $[1.9,2.1]$, hence equals 2. Its two partitions give the rows of the table. All asks are at or below the indicative price. Rounding permits a total downward displacement of 0 to 10 share-ticks, leaving at least 2,089 shares at that price. In the first row 100 shares have priority at the limit, leaving 1,999 for the new bid. In the second row too many better bids at 10.00 and too many better asks at 10.02 force a full fill at 10.01. The product of the marginal maxima, 20,040, is unattainable. The sharp upper bound on gross expenditure is 20,029.98.
+
+More generally, let the matched volume, total bid volume and new bid size all equal $q=nh$ with $n,h\ge2$ and lot size $h$. Put all $q+h-1$ asks at the indicative price, set the sum of bid offsets in lots to 2 and bid two ticks above that price. The outcomes are $(q-1,2)$ and $(q,1)$. With the indicative price $p_0$ in ticks, the first gross value minus the second is $q-p_0-2$. Thus the smaller fill costs more whenever $q>p_0+2$.
+
+The example poses a partial identification problem. Which joint outcomes can a snapshot rule out? How much more can the two means tell us about the range of fills? For each outcome one book must account for the initial observations, the new clearing price and the position of the new order in the queue.
+
+Muni Toke~\cite{muni} uses order statistics to study clearing intervals under random submissions. Šmíd and Kuběna~\cite{smid} study distributions of price and volume. Garg and Sarswat~\cite{garg} represent priority by ranges of ranks in a known book. Salek et al.~\cite{salek} derive thresholds at which an additional market order changes the price. Sharp bounds under moment restrictions have a general theory~\cite{bp}. Here we assign no probabilities to the unobserved orders. We screen for consistency with the indicative price, then eliminate ticks opposite to the direction of insertion. A partial fill fixes the price at the limit. Zero and full fills require separate pricing arguments. When prices tie at a full fill, the two endpoint quantities must share a single integer parameter to preserve joint feasibility.
+
+\subsection{Rules, observations and direction}
+Measure tick indices from the indicative price. The eligible band is an integer interval $[-J,H]$ with $J,H\ge0$ and a displayed previous close $d$ at an integer tick in the band. The band stays fixed through both auctions. The absolute indicative price is $p_0$ ticks, where $p_0>J$. Each tick is worth $\delta>0$. At index $i$, bid and ask quantities $B_i,A_i$ are nonnegative multiples of the positive integers $u,v$, respectively. Fills may split lots into whole shares. Orders have price priority and then time priority. The totals within the band $T_b,T_a$ and independent integer moment intervals $U=[U^-,U^+]$, $V=[V^-,V^+]$ impose
+\begin{equation}\label{eq:mom}
+ \sum_i B_i=T_b,\quad \sum_i A_i=T_a,\qquad
+ \sum_i i B_i/u\in U,\quad \sum_i i A_i/v\in V.
+\end{equation}
+The snapshot gives two integers, the matched volume $Q>0$ and the unmatched ask volume minus unmatched bid volume $R$ at the indicative price. Write $y_+=\max(y,0)$ and $\mathbf1$ for an indicator, and define
+\begin{equation}\label{eq:cross}
+ D_j=\sum_{i\ge j}B_i,\quad S_j=\sum_{i\le j}A_i,\quad
+ g_j=S_j-D_j,\quad x_j=S_j-D_{j+1}=g_j+B_j .
+\end{equation}
+All strictly better orders fill and at least one side at the indicative price fills completely. Each side's eligible volume at this price equals the match plus its own unfilled volume there. Thus $D_0=Q+(-R)_+$ and $S_0=Q+R_+$. Here $R=g_0$ can differ from $T_a-T_b$. For instance, add bids for 300 shares at 9.99 and asks for 50 shares at 10.03 to the first book in Table~\ref{tab:opening}. The original price, match and 99 unmatched asks persist, while the difference of totals becomes $-151$ shares. The numbers of bid lots at nonnegative and negative indices and ask lots at nonpositive and positive indices, respectively, are
+\[
+ N=D_0/u,\qquad z=(T_b-D_0)/u,\qquad M=S_0/v,\qquad n_{a,+}=(T_a-S_0)/v.
+\]
+All four counts must be nonnegative integers. If $J=0$ then $z=0$, and if $H=0$ then $n_{a,+}=0$. These conditions are necessary. The pricing rule still determines whether zero wins.
+
+The clearing price maximizes volume, fills all strictly better orders and fills at least one side at the price. Remaining candidates minimize $|g_j|$ and then $|j-d|$, with a fixed preference for the higher or lower price in a final tie. The dense model admits all eligible ticks. The quoted model admits only ticks with orders. Both auctions use the same candidate convention and tie direction. Under rule uncertainty we take the union over separately evaluated fixed rules.
+
+We draw on Shenzhen Stock Exchange Rules 3.4.2, 3.4.3, 5.2.1, 10.4 and 10.6 and notes 2 and 3 to Table 4-13-1 of the Binary specification~\cite{szse,binary}. The cumulative comparisons in the rules include orders at the tick in question. The interface uses level one on both sides for the indicative match, and level two on the corresponding side for unmatched volume. Entries \texttt{x3} and \texttt{x4} describe side totals and volume-weighted means within the eligible range. Absolute imbalance, treatment of empty ticks and final ties are explicit modelling choices. Field definitions alone cannot establish simultaneous dissemination by a terminal.
+
+Freeze the book and add one bid behind all old bids at its limit, with $0\le k\le H$, $q>0$ and $u\mid q$. Let $\mathcal A$ contain the outcomes $(F,P)$ over all books generating the snapshot. Here $F$ is the number of shares filled on the new order and $P$ is the clearing index. Even if $F=0$, the original match is still feasible, so the auction still has a price. Gross value is $\delta F(p_0+P)$. For an ask at $-k$, require $0\le k\le J$ and $v\mid q$, and reflect the inputs by
+\[
+ (J,H,d,R,u,v,T_b,T_a,U,V)
+ \longmapsto (H,J,-d,-R,v,u,T_a,T_b,-V,-U).
+\]
+Reverse the endpoints of negated intervals and the final tie direction. Reflection acts on relative indices only. Negate the output index before computing proceeds at the original reference $p_0$. Reflection preserves quantities, priority and matched volume. Sections~\ref{sec:basic} and~\ref{sec:edge} take $(u,v)=(h,1)$ or $(1,h)$. Section~\ref{sec:both} removes this restriction. Each tick may aggregate several orders, with no separate limits on order or holder counts.
+
+\section{Joint outcomes with fixed totals and moment intervals}\label{sec:basic}
+\begin{theorem}[Basic model]\label{thm:main}
+Fix the candidate convention and final tie direction. If $\min(u,v)=1$, then $\mathcal A$ admits an exact representation by two price sets for zero and full fills and a family of intervals with residue constraints for partial fills. An inconsistent snapshot gives the empty set. The arithmetic cost and storage for this representation and sharp bounds on gross value are, respectively,
+\begin{equation}\label{eq:cost}
+ O\!\left((J+H+1)\big((k+1)^2+H+1\big)\right),\qquad O(J+H+1).
+\end{equation}
+\end{theorem}
+The operation count is independent of total volumes and order size. Bit complexity and the cost of explicitly listing outcomes are separate. We first screen books for consistency, then find attainable fills, and finally price the two boundary fills.
+
+\subsection{Consistency with the indicative price and projection}
+At the boundaries put $S_{-J-1}=D_{H+1}=0$, so $x_{-J-1}=-T_b$ and $x_H=T_a$. At index $p$ the volume of strictly better bids cannot exceed $S_p$, and that of strictly better asks cannot exceed $D_p$. Equivalently,
+\begin{equation}\label{eq:candidate}
+ x_{p-1}\le0\le x_p.
+\end{equation}
+Conversely, under~\eqref{eq:candidate}, matching $\min(D_p,S_p)$ shares in priority order satisfies both priority conditions. At lower prices supply is at most $S_{p-1}\le\min(D_p,S_p)$, and at higher prices demand is at most $D_{p+1}\le\min(D_p,S_p)$. This volume is maximal. Since $x_j-x_{j-1}=A_j+B_j$, the eligible integer ticks run from the first nonnegative to the first strictly positive value of $x$. Both endpoints are quoted and all interior ticks are empty. The quoted model keeps just the endpoints.
+
+The indicative index 0 requires $x_{-1}=R-A_0\le0$ and $x_0=R+B_0\ge0$. Consider the right side first. If $x_0>0$, there is no higher competitor. Reserve at least $b=\max(0,\lfloor -R/u\rfloor+1)$ bid lots at zero. For this strict branch set the starting index $t=1$ and the distant reserve $w=0$.
+
+If $x_0=0$, we need $R\le0$ and $u\mid R$. Exactly $b=-R/u$ bid lots are at zero, leaving $Q>0$ bid shares at positive indices. The first positive quote $t$ and zero have absolute imbalances $A_t$ and $-R$, and intermediate empty ticks have imbalance zero. If $t$ beats zero when imbalances tie, set $\lambda(t)=1$, and use 0 otherwise. In the quoted model all positive-index orders must lie in $[t,H]$, and at $t$ we must reserve at least
+\begin{equation}\label{eq:reserve}
+ w=\left\lceil\frac{-R+\lambda(t)}{v}\right\rceil
+\end{equation}
+ask lots. Enumerate $t=1,\ldots,H$. The first occurrence of $w=0$ implies $R=0$, and no more distant tick beats zero. Merge all remaining equality branches, allowing an empty starting tick. In the dense model test only $t=1$. If $w>0$, an empty first tick would beat zero. If $w=0$, then $R=0$ and $d\le0$, so no higher price can win. There is no equality branch if $H=0$.
+
+Reflect the left side and apply the same test. Denote the ask reserve at zero, the distance to the left and the bid reserve at $-s$ by $c,s,y$, respectively. On a strict left branch put $s=1$, $y=0$, $e=0$, and on an equality branch put $e=s$. The quoted model excludes simultaneous equality when $R=0$, as zero is then unquoted. No reserve may exceed its segment count.
+
+Negative-index bids have every position sum in $[-J(z-y)-sy,-sz]$. After reserving the asks at zero, nonpositive asks have every sum in $[-J(M-c),-e(M-c)]$. Sums of integer intervals are integer intervals. Empty segments have zero count and zero sum. Removing the reserved ask moment at $t$, namely $tw$, gives Table~\ref{tab:projection}. Each row requires $[n\alpha,nH]\cap[L,W]\ne\varnothing$ and, if $n>0$, $\alpha\le H$. These conditions suffice. The rows are independent, and each placement can be completed by the eliminated orders.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Projected rows. Set $\alpha_b=0$ on a strict right branch and $\alpha_b=t$ otherwise.}
+\label{tab:projection}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Side & Lots $n$ & Range $[\alpha,H]$ & Position sum $[L,W]$\\
+\midrule
+Bids & $N-b$ & $[\alpha_b,H]$ & $[U^-+sz,\ U^++J(z-y)+sy]$\\
+Asks & $n_{a,+}-w$ & $[t,H]$ & $[V^-+e(M-c)-tw,\ V^++J(M-c)-tw]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Write $\beta=R+ub\ge0$ and $\rho=vw$. A strict right branch has $\beta>0$, an equality branch $\beta=0$. The numbers of variable lots at or below $j$ in the two rows are $C_b(j),C_a(j)$. For $j\ge0$,
+\begin{equation}\label{eq:projection}
+ x_j=\beta+uC_b(j)+vC_a(j)+\rho\mathbf1_{\{t\le j\}}.
+\end{equation}
+
+\subsection{Simultaneous attainment and the fill set}
+For a row $(n,\alpha,H,L,W)$ with $i$ lots at or below $p$, the extreme sums are $i\alpha+(n-i)(p+1)$ and $ip+(n-i)H$. Intersecting with $[L,W]$ gives every integer $i$ in $[l(p),m(p)]$, where for $\alpha\le p<H$,
+\begin{equation}\label{eq:count}
+ l(p)=\max\left(0,\left\lceil\frac{n(p+1)-W}{p+1-\alpha}\right\rceil\right),\qquad
+ m(p)=\min\left(n,\left\lfloor\frac{nH-L}{H-p}\right\rfloor\right).
+\end{equation}
+For $p<\alpha$ the interval is $\{0\}$, and for $p\ge H$ it is $\{n\}$.
+
+\begin{lemma}[Opposite extrema at two thresholds]\label{lem:joint}
+For $\alpha\le p\le p'\le H$, one feasible placement attains both $l(p-1)$ lots strictly below $p$ and $m(p')$ lots at or below $p'$.
+\end{lemma}
+\begin{proof}
+Fix counts $i\le j$. The segments $[\alpha,p-1]$, $[p,p']$, $[p'+1,H]$ hold $i,j-i,n-j$ lots, respectively, with zero count in an empty segment. Starting from a placement minimizing $i$, increasing $j$ to its maximum only lowers the least possible sum, so the lower endpoint stays at most $W$. Starting from one maximizing $j$, decreasing $i$ to its minimum only raises the greatest sum, so the upper endpoint stays at least $L$. Every intermediate sum is attainable.
+\end{proof}
+The $D_k$ shares in old bids at or above the limit precede the new order. A price below $k$ forces all better bids to fill, so $S_k\ge D_k+q$. A price above $k$ forces every ask at or below the limit to fill, so $S_k\le D_k$. At the limit, deduct the old bids ahead in the queue. All three cases give $F=\min(q,(g_k)_+)$. Thus at $k=0$ we have $F=\min(q,R_+)$, and for $k>0$,
+\begin{equation}\label{eq:fill}
+ g_k=\beta+uC_b(k-1)+vC_a(k)+\rho\mathbf1_{\{t\le k\}}\ge0.
+\end{equation}
+Take both counts at their lower and upper bounds to obtain $g_-,g_+$. Write $w_1$ for the difference of count endpoints on a single-share side and $h=\max(u,v)$. Fixing the other count gives intervals of width $w_1$ with left endpoints separated by $h$. Their union is precisely
+\begin{equation}\label{eq:residue}
+ g_-\le g\le g_+,\qquad (g-g_-)\bmod h\le w_1 .
+\end{equation}
+A partial fill $0<F<q$ forces the price to be $k$. Intersecting~\eqref{eq:residue} with $[1,q-1]$ settles these joint outcomes. Adjust the endpoints inward by their residues. Only the price sets for zero and full fills remain.
+
+\subsection{Pricing the augmented book and eliminating ties at full fills}
+After insertion $x'_j=x_j-q\mathbf1_{\{j<k\}}$ and $g'_j=g_j-q\mathbf1_{\{j\le k\}}$. Since $x'_{-1}<0$, the price index is nonnegative. Let $\ell,r$ be the first indices where $x'_j$ is nonnegative and strictly positive, respectively. If $\ell<r$, the endpoint imbalances in absolute value are $B'_\ell$ and $A_r$ by~\eqref{eq:cross}. With quoted prices or adjacent endpoints compare these values, then distance and tie direction. In the dense model with interior ticks, remove endpoints of nonzero imbalance and choose the integer nearest $d$ in the remaining interval.
+
+\paragraph{Zero fills and a limit at zero.}
+If $k=0$ and $\beta>0$, then $x'_0>0$ and zero is the only price index, with the fill already known. All other zero fills require $\beta=0$. Then old bids at zero total $ub$. The first positive quote $r$ satisfies $r\ge k$, since otherwise~\eqref{eq:fill} is positive. For $r=k>0$ a zero fill occurs exactly when this tick has an old bid and no ask. The price is $k$. For $r>k$ the endpoints are $k,r$, with absolute imbalances $q+ub\mathbf1_{\{k=0\}}$ and $A_r$.
+
+If $\rho>0$, then $r=t$. Otherwise enumerate $r\ge t$. Raise both row minima to $r$, check feasibility again, and use~\eqref{eq:count} to bound the tick counts, adding reserves. Require a positive ask if a bid is impossible there. The dense model with interior ticks distinguishes only whether the right imbalance vanishes. In the other cases, increasing that imbalance can only favor the left endpoint. Testing the feasible extremes therefore suffices.
+
+\paragraph{Full fill at a singleton candidate.}
+For $p<k$ the necessary and sufficient condition is $x_{p-1}<q<x_p$. Apply Lemma~\ref{lem:joint} to both rows to minimize the first term and maximize the second simultaneously. At $p=0$ the first inequality is automatic. Counts below a row's starting tick are zero. For $p=k>0$ the condition is $x_{k-1}<q\le g_k$, since the latter inequality implies $x'_k=x_k\ge q>0$. The bid count $i=C_b(k-1)$ must be shared, whereas the ask row admits both opposite extrema. It therefore suffices to find an integer $i$ in the bid count interval satisfying
+\begin{equation}\label{eq:singleton}
+ \beta+ui+v l_a(k-1)+\rho\mathbf1_{\{t<k\}}<q
+ \le\beta+ui+v m_a(k)+\rho\mathbf1_{\{t\le k\}} .
+\end{equation}
+
+\paragraph{Full fill with distinct candidate endpoints.}
+Enumerate $0\le\ell<r\le k$. A full fill requires $g_k\ge q$, so $x'_k>0$. We need $x_\ell=q$ and no orders in $(\ell,r)$. On a right equality branch, $\ell<t$ would give $x_\ell=0$, so discard it. All reserved positive-index asks are at or below $\ell$. Let $i_b,i_a$ count the variable lots in the two left segments. They satisfy
+\begin{equation}\label{eq:linear}
+ u i_b+v i_a=K,\qquad K=q-\beta-\rho.
+\end{equation}
+Conversely, with both endpoints quoted, the empty interior and~\eqref{eq:linear} imply $x'_{\ell-1}<0=x'_\ell=x'_{r-1}<x'_r$. If $r=k$, then $g_k=x_{k-1}+A_k\ge q$. If $r<k$, priority ensures a full fill. Discard $K<0$. For $v=1$ put $(i_b,i_a)=(z_*,K-uz_*)$. For $v>1$ use $(K-vz_*,z_*)$. This leaves one integer parameter $z_*$.
+
+Enumerate the four truth assignments to $B_\ell>0$ and $A_r>0$. If $\ell>0$ and there is no bid at the left endpoint, reserve an ask lot at $\ell$ unless already covered. If $\ell=0$ and there is no bid there, $x_0=q>0$ and $x_{-1}\le0$ imply an ask. If $r<k$ and there is no ask at the right endpoint, reserve a bid lot at $r$. At $r=k$ the new bid supplies the quote. Subtract each reservation from its count and moment. Each row now has $i$ lots in $[\alpha,\ell]$ and $j$ in $[r,H]$. Both are integer affine functions of $z_*$ and must be nonnegative. If $\alpha>\ell$, impose $i=0$. Reuse $[L,W]$ for the adjusted moment interval. First check
+\[
+ C=\alpha i+rj\le W,\qquad D=\ell i+Hj\ge L.
+\]
+Let $m$ variable bid lots be exactly at $\ell$ and $n$ variable ask lots exactly at $r$. The bid sum for fixed $m$ ranges over $[C+(\ell-\alpha)m,D-i+m]$, and the ask sum for fixed $n$ over $[C+j-n,D-(H-r)n]$, using the parameters of the respective row. Intersection with its target gives
+\begin{equation}\label{eq:edges}
+ \begin{aligned}
+ \max(0,L-D+i)&\le m\le\min\left(i,\left\lfloor\frac{W-C}{\ell-\alpha}\right\rfloor\right)
+ &&(\alpha<\ell),\\
+ \max(0,C+j-W)&\le n\le\min\left(j,\left\lfloor\frac{D-L}{H-r}\right\rfloor\right)
+ &&(r<H).
+ \end{aligned}
+\end{equation}
+If $\alpha\ge\ell$ set $m=i$, and if $r=H$ set $n=j$. Put $b_*=ub\mathbf1_{\{\ell=0\}}$ and impose the selected positivity conditions on $um+b_*$ and $vn$. For fixed $z_*$ the two rows are independent, and each integer permitted by~\eqref{eq:edges} is attainable.
+
+Each lower term is integer affine, say $L_*(z_*)$, and each upper term has form $\lfloor A(z_*)/c_*\rfloor$ with $c_*>0$. Their compatibility is $c_*L_*(z_*)\le A(z_*)$. In the dense model with interior ticks, the positivity flags already determine the price. Otherwise let $\lambda$ indicate whether the left endpoint loses an imbalance tie. It can win precisely when $um+b_*+\lambda\le vn$ is feasible. Equivalently, for each bid lower term every ask upper term must be at least
+\begin{equation}\label{eq:ceil}
+ \left\lceil\frac{uL_*(z_*)+b_*+\lambda}{v}\right\rceil .
+\end{equation}
+The numerator slope is divisible by $v$. This is immediate for $v=1$. For $v>1$ the bid segment counts have slopes $\pm v$, and lower terms are integer linear combinations of those counts plus constants. The ceiling therefore acts only on the constant. To test a right win, exchange sides, use $-b_*$ as the fixed offset and reverse the tie preference. Each test reduces to intersecting constantly many integer intervals in the same $z_*$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every consistent book passes the original price test and falls into one of the three fill classes. Conversely, each accepted outcome has a common integer count witness. Place the orders using the full intervals of segment sums, then restore the projected lots. The resulting book witnesses both auctions. Compare zero, the two attainable partial-fill extremes times the limit, and the two extreme full-fill prices times $q$, omitting empty classes.
+
+For $R\ne0$ only one side can have equality. For $R=0$ at most one side faces the previous close, so the other equality test needs no tick-by-tick reserves. There are $O(J+H+1)$ branches. Each tests $O((k+1)^2)$ full-fill endpoint pairs and at most $H$ first quotes for zero fills, with constant work per test. Store partial intervals by branch and the two price sets as Boolean arrays to obtain~\eqref{eq:cost}.
+\end{proof}
+
+\section{Candidate conventions, rounding and boundary cases}\label{sec:edge}
+\subsection{When the last tie-break matters}
+Rule 3.4.3 compares distance to the previous close in an opening auction but does not specify a direction for exact equidistance~\cite{szse}. Consider a family of quoted branches with $R=0$. The indicative price is $d_0>0$ ticks from the close. The only candidates are the indicative price and the first quote in the direction of the close, both with zero imbalance. Let $D$ be the largest attainable separation in this family. For separation $t$, the indicative price is weakly preferred by distance if $d_0\le |t-d_0|$, or $t\ge 2d_0$. Table~\ref{tab:tie} gives the thresholds for retaining it, with high and low measured in physical prices.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Two quoted endpoints of zero imbalance. Columns locate the indicative price.}
+\label{tab:tie}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Final tie rule & Below the close & Above the close\\
+\midrule
+Either endpoint & $D\ge2d_0$ & $D\ge2d_0$\\
+Higher endpoint & $D>2d_0$ & $D\ge2d_0$\\
+Lower endpoint & $D\ge2d_0$ & $D>2d_0$\\
+Midpoint & $D>2d_0$ & $D>2d_0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A midpoint can introduce an unquoted price, so reversing a strict inequality does not generally implement this rule. If the close is 10.00 and the only orders are 100 shares bid at 11.00 and 100 offered at 9.00, dense prices and the midpoint give 10.00, while quoted prices give only the endpoints. Two one-way implications follow. If $R\ne0$, then~\eqref{eq:candidate} forces a quote at zero. Removing empty ticks preserves a win there, so dense consistency implies quoted consistency. If $R=d=0$, both imbalance and distance vanish at zero, so the dense model accepts every balanced book satisfying the snapshot quantities.
+
+A band edge can remove an entire equality branch. If $H=0$, then $x_0=T_a>0$ and the only admissible bid limit is $k=0$. After insertion $x'_{-1}<0<x'_0$, hence $P=0$ and $F=\min(q,R_+)$. If $J=0$, then $x_{-1}=-T_b<0$ and no comparison to the left is needed. In particular, when $J=H=0$, every order is at the indicative price and both moment intervals must contain zero.
+
+\begin{proposition}[At most one final tie]\label{prop:tie}
+Fix an integer close and a candidate convention. Insert one positive bid at or above the original price, or one positive ask at or below it. The original and augmented auctions cannot both require a final tie-break.
+\end{proposition}
+\begin{proof}
+Adjacent ticks cannot be equidistant from an integer close. With interior ticks in the dense model, the remaining interval after deleting endpoints of nonzero imbalance has a unique nearest integer. Only quoted prices need consideration. Suppose the original endpoints $\ell<r$ tie. Then $d=(\ell+r)/2$ and $x_j=0$ for $\ell\le j<r$. For a new bid, $k\ge\ell$. If $k=\ell$, the left imbalance strictly increases in absolute value while the right is unchanged. If $\ell<k<r$, the endpoints become $k,r$ and their midpoint changes. If $k\ge r$, then for $j<r$ we have $x'_j<0$ and all candidates are above the close. Reflection handles an ask.
+\end{proof}
+
+\subsection{Mean-price precision and reflection of asks}
+With bids in lots, let $n=T_b/h$, let the reported bid mean be $x$ ticks above the indicative price and denote the absolute error bound by $\varepsilon$. In ticks this bound is $\eta=\varepsilon/\delta$. With closed endpoints the bid moment lies in
+\[
+ U=\big[\lceil n(x-\eta)\rceil,\ \lfloor n(x+\eta)\rfloor\big].
+\]
+Total size alone cannot determine when the mean loses its force. Set $H\ge1$, $d=R=0$, $T_b=T_a=Q=hn$, with all asks at zero. If $x=0$ and $\eta=1/2$, bid offsets sum to at most $\lfloor n/2\rfloor$, leaving at least $\lceil n/2\rceil$ lots at zero. A one-lot bid at tick 1 fills completely for every $n\ge1$. Without the mean, all old bids could be at 1 and the fill could be zero.
+
+Instead take $x=H$, fix a limit $1\le k\le H$ and bid for $m$ lots. Moving an old lot from $H$ to $k-1$ or lower costs at least $H-k+1$ ticks of moment. Placing those lots exactly at $k-1$ and the rest at $H$ attains equality, so the maximum fill is
+\[
+ h\min\left(m,n,\left\lfloor\frac{n\eta}{H-k+1}\right\rfloor\right).
+\]
+This equals the unrestricted upper bound exactly when $n\eta\ge\min(m,n)(H-k+1)$. For $H=100$, $k=m=1$, a tick of 0.01 and error bounds of 0.005 and 0.00005, the thresholds are 200 and 20,000 lots. An open lower endpoint makes the inequality strict.
+
+In the Shenzhen main-board example bids are submitted in hundreds, and an odd-lot remainder must be submitted for sale in one order~\cite{szse,residual}. Different holders can each dispose of a legitimate remainder once, motivating single shares for aggregate asks. Reflection must preserve the old bid lots. Let $J=H=h=100$, $d=0$, $Q=50$, $R=-50$, $T_b=300$, $T_a=50$, with exact moments $-6,-5000$. All asks are at $-100$ and one bid lot must be at zero. The remaining lots can be only at $(-5,-1)$, $(-4,-2)$ or $(-3,-3)$. An additional holder offering all 73 remaining shares at $-2$ obtains $(73,-1)$, $(73,-2)$ and $(50,-2)$, respectively. No fill from 51 to 72 is possible.
+
+\section{Arbitrary integer lot sizes on both sides}\label{sec:both}
+Let $u,v$ be arbitrary positive integers. Screening and projection use the two units separately and remain valid. For $k>0$ let $i$ count old bid lots in $[0,k-1]$ and $j$ old ask lots in $[1,k]$, including reserves. Each branch gives an integer rectangle of independent counts $(i,j)$. The uncapped quantity and fill are
+\begin{equation}\label{eq:grid}
+ G=R+ui+vj\ge0,\qquad F=\min(q,G).
+\end{equation}
+All branches share the same offset $R$. At a zero limit index the fill remains $\min(q,R_+)$.
+
+\subsection{Gaps due to finite counts in one branch}
+Let $g=\gcd(u,v)$. In this section $a=u/g$ and $b=v/g$ are the reduced steps, with $b$ no longer denoting a reserve. Let the count intervals contain $m,n$ integers. Subtract the branch minimum from $G$ and divide by $g$ to obtain
+\[
+ W=\{ai+bj:0\le i<m,\ 0\le j<n\},\quad
+ L=a(m-1)+b(n-1),\quad
+ \mathcal S=\{ai+bj:i,j\ge0\},
+\]
+where $i,j$ are integers. Granville and Walker~\cite{gw} relate repeated sumsets to exceptional sets at both ends. For $m=n=N+1$, $W$ is the sumset obtained by adding $\{0,a,b,a+b\}$ to itself for a total of $N$ summands. Here the side lengths vary independently, and the following counts hold for all positive integers $m,n$.
+
+\begin{theorem}[Cardinality and false positives in the two-end test]\label{thm:gaps}
+Before capping, the number of distinct values and the number representable from both ends but excluded by the finite counts are
+\begin{align}
+ |W|&=mn-(m-b)_+(n-a)_+,\label{eq:card}\\
+ \big|(\mathcal S\cap(L-\mathcal S))\setminus W\big|
+ &=\max\{0,-(m-b)(n-a)\}.\label{eq:holes}
+\end{align}
+The lattice has $L+1-|W|$ gaps. The test is exact if and only if $(m-b)(n-a)\ge0$.
+\end{theorem}
+\begin{proof}
+Two representations of one value differ by a multiple of $(b,-a)$. Keep only the representation with smallest $i$. A deleted point admits one step to $(i-b,j+a)$, precisely when $i\ge b$ and $j<n-a$. Counting these points gives~\eqref{eq:card}.
+
+For~\eqref{eq:holes}, write each integer uniquely as
+\begin{equation}\label{eq:decomp}
+ s=ax+by+ab h',\qquad 0\le x<b,\quad 0\le y<a,\quad h'\in\mathbb Z .
+\end{equation}
+Reduction modulo $b,a$ fixes $x,y$, with residue zero for modulus one. Coprimality makes the remainder divisible by $ab$. Write
+\[
+ P_x=\left\lfloor\frac{m-1-x}{b}\right\rfloor,\qquad
+ T_y=\left\lfloor\frac{n-1-y}{a}\right\rfloor .
+\]
+Write $i=x+bp,\ j=y+at$. Unbounded representability is equivalent to $h'\ge0$. Dividing $m-1-x,n-1-y$ with remainder gives $L-s$ the third coordinate $P_x+T_y-h'$. The two tests require $0\le h'\le P_x+T_y$. A finite representation additionally needs
+\[
+ 0\le p\le P_x,\qquad 0\le t\le T_y,\qquad p+t=h'.
+\]
+If both upper bounds are nonnegative, interval addition covers every accepted $h'$. Otherwise $P_x<0$ means $P_x=-1$, occurring for $(b-m)_+$ choices of $x$. For each $y$ this overcounts by $(T_y)_+$ values. Summing over $y$ gives $(n-a)_+$, the number of integers $0\le j<n$ whose quotient by $a$ is at least 1. The other side is symmetric. Two negative upper bounds accept nothing, so these errors are disjoint. The total is
+\[
+ (b-m)_+(n-a)_+ +(a-n)_+(m-b)_+=\max\{0,-(m-b)(n-a)\}.
+ \qedhere
+\]
+\end{proof}
+
+For example take $(J,H)=(1,2)$, $d=0$, $(u,v)=(3,4)$, $(Q,R)=(30,2)$, $(T_b,T_a)=(30,36)$ and exact moments $(10,1)$. Bid for 24 shares at 1. The ten bid lots at 0, 1 and 2 have counts $(i,10-2i,i)$ for $0\le i\le5$. The sole positive ask lot is at 1 or 2. Accordingly, the eight nonpositive ask lots are all at zero or one is at $-1$ and the rest at zero. All twelve books have unique original price zero. With $j$ ask lots at 1, $F=2+3i+4j$ for $j=0,1$, always a partial fill. The distances of 10 and 13 from the two extremes 2 and 21 are 8 and 11 in either order. Both distances are generated by 3 and 4, yet each target requires at least two movable ask lots. Equation~\eqref{eq:holes} gives exactly $(6-4)(3-2)=2$ false positives.
+
+\subsection{Distinct prefix counts across branches and full-fill ties}
+Branch rectangles can overlap yet leave a corner uncovered. Take $J=H=3$, $d=-1$, $(u,v)=(3,2)$, $(Q,R)=(6,2)$, $(T_b,T_a)=(9,10)$ and exact moments $(-1,-6)$. Bid for 12 shares at 2 in the quoted model. Equation~\eqref{eq:reserve} and Table~\ref{tab:projection} give rectangles $\{2\}\times\{0,1\}$ and $\{1,2\}\times\{0\}$, producing $\{8,10\}$ and $\{5,8\}$. Summing cardinalities counts 8 twice, whereas the bounding rectangle adds 7.
+
+\begin{proposition}[Prefix counts of distinct quantities]\label{prop:count}
+Given $B\ge1$ nonempty count rectangles with common offset and steps, let $M_0\le9B$ be the number of boxes in the construction below before deduplication. The prefix count $N(t)=|\{G:G\le t\}|$ admits an index with $O(M_0)$ extra storage. With average-case hashing, preprocessing and one query have respective arithmetic costs
+\begin{align*}
+ &O\!\left(B\log(u+v+1)+M_0^2\log(M_0+2)\right),\\
+ &O\!\left(M_0\big(\log(M_0+2)+\log(u+v+1)\big)\right).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Use the original counts in each rectangle $[i_0,i_1]\times[j_0,j_1]$. Put $i=x+bp$, $j=y+at'$, $h'=p+t'$ and $\ell_0=ub=va$. Then
+\[
+ G=R+ux+vy+\ell_0 h',\qquad
+ \left\lceil\frac{i_0-x}{b}\right\rceil\le p\le
+ \left\lfloor\frac{i_1-x}{b}\right\rfloor .
+\]
+Over $0\le x<b$ the quotient bounds change only at $i_0\bmod b$ and $(i_1+1)\bmod b$, yielding at most three segments. The same holds for $y$. For each pair of segments the quotient sums cover a whole interval of $h'$. Thus each rectangle gives at most nine integer boxes. By~\eqref{eq:decomp} distinct triples give distinct quantities.
+
+Use half-open integer boxes and split at all endpoints in $h'$. Within each slab, sweep horizontally with a segment tree over vertical intervals to compute the union area, multiply by slab height and accumulate. Area counts lattice points exactly for half-open integer rectangles. There are $O(M_0)$ slabs, each rebuilt in $O(M_0\log(M_0+2))$ operations. Only the prefix totals and the current cross-section are needed. Adding a greatest-common-divisor computation per rectangle gives the preprocessing bound.
+
+For a query put $z_0=\lfloor(t-R)/\ell_0\rfloor$. Since $0\le ux+vy<2\ell_0$, include all $h'\le z_0-2$ and exclude $h'>z_0$. Only two cross-sections, $h'=z_0-1,z_0$, need clipping by $ux+vy\le c$, where $c=t-R-\ell_0 h'$. For every sweep interval $[x_0,x_1)$ with constant active set let
+\[
+ y_0=1+\left\lfloor\frac{c-u(x_1-1)}{v}\right\rfloor,\qquad
+ y_1=1+\left\lfloor\frac{c-ux_0}{v}\right\rfloor.
+\]
+Every active $y<y_0$ qualifies throughout the interval, counted in one prefix-length query. No $y\ge y_1$ qualifies. In $[y_0,y_1)$ each active $y$ contributes $1+\lfloor(c-ux_0-vy)/u\rfloor$ points. Split at vertical endpoints, reverse each covered run and apply the Euclidean floor sum~\cite{floor}. Specifically, let $T(n,m,A,B)=\sum_{i=0}^{n-1}\lfloor(Ai+B)/m\rfloor$. Extract the quotients of $A,B$ by $m$, leaving $0\le A,B<m$. If $An+B=m n'+B'$ with $0\le B'<m$, reversing the order of counting lattice points gives
+\[
+ T(n,m,A,B)=T(n',A,m,B')\quad(n'>0).
+\]
+If $n'=0$ the sum vanishes. The swaps and reductions take $O(\log(u+v+1))$ operations. As $x$ increases, the next $y_1$ is at most the previous $y_0$. Hence the intervals requiring detailed inspection are disjoint and encounter only $O(M_0)$ vertical endpoints in total. Coverage and prefix queries take logarithmic time, proving the bound.
+\end{proof}
+
+For $k>0$ with at least one feasible branch, the number of distinct capped fills is $N(q-1)+\mathbf1_{\{\max G\ge q\}}$. For each attainable boundary fill add its number of prices minus one to obtain the pair count. Selection by rank uses a further binary search over the quantity range. Selecting the smallest and largest partial fills permits the gross-value comparison of Theorem~\ref{thm:main}.
+
+\begin{proposition}[Integer elimination for two-sided lots]\label{prop:bilat}
+For arbitrary positive integers $u,v$ the compressed joint attainable set can be constructed in
+\[
+ O\!\left((J+H+1)\big((k+1)^2\log(u+v+1)+H+1\big)\right)
+\]
+arithmetic operations, excluding the optional prefix index and rank selection.
+\end{proposition}
+\begin{proof}
+Keep the rectangles in~\eqref{eq:grid} for partial fills. The tests for zero and singleton full fills are unchanged. Equation~\eqref{eq:linear} has no solution if $K<0$ or $g\nmid K$. Otherwise put
+\[
+ i_*=(K/g)a^{-1}\bmod b,\qquad j_*=(K-ui_*)/v,
+\]
+where for $b=1$ we take $i_*=0$ and otherwise use the least nonnegative residue. If $j_*<0$ there is no nonnegative solution. Otherwise all nonnegative solutions are
+\[
+ i_b=i_*+bz_*,\qquad i_a=j_*-az_*,\qquad 0\le z_*\le\lfloor j_*/a\rfloor .
+\]
+Every bid lower-bound slope is a multiple of $b$. After multiplication by $u$ it is divisible by $v$ since $ub=va$. The ask side is symmetric. Thus~\eqref{eq:ceil} stays integer affine. Each endpoint pair adds at most one greatest-common-divisor and modular inverse computation. The branch count in~\eqref{eq:cost} gives the result.
+\end{proof}
+
+\section{Changing order size on the same book}\label{sec:same}
+Fix a book and a common limit index $k\ge0$. Start twice from that book, inserting just one of two alternative bids of sizes $0<q_1<q_2$, with $u\mid q_1$ and $u\mid q_2$. In tick units write the absolute limit as $K_0=p_0+k$, the two prices as $p_i=p_0+P_i$ and gross expenditures as $C_i=F_i p_i$.
+
+\begin{proposition}[Incremental fills and expenditure]\label{prop:same}
+The attainable fills of the larger bid determine the exact paired fills and fill increments by
+\begin{equation}\label{eq:same}
+ (F_1,F_2)=(\min(q_1,F_2),F_2),\qquad F_2-F_1=(F_2-q_1)_+ .
+\end{equation}
+If $F_2>0$, then $p_0\le p_1\le p_2\le K_0$ and
+\begin{equation}\label{eq:spend}
+ p_0(F_2-F_1)\le C_2-C_1\le K_0(F_2-F_1)+q_1(K_0-p_0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+On each book $F_i=\min(q_i,(S_k-D_k)_+)$. Eliminating the common term gives~\eqref{eq:same}. Each witness for a large fill also witnesses the corresponding small fill. If the small bid fills partially, so does the large bid, both at the limit. If only the large bid fills partially, its price is the limit. For any full-fill price $p$, writing old cumulative quantities with absolute price subscripts gives
+\[
+ S_{<p}-D_{\ge p}\le q\le S_{\le p}-D_{>p}.
+\]
+The left inequality follows from filling the better asks. The right follows from filling the new bid and all better bids. The original price satisfies these inequalities for $q=0$. The upper endpoint at a lower price is at most the lower endpoint at a higher price. Thus a strictly larger $q$ cannot choose a lower full-fill price. Together with the partial cases this orders the prices. Substitute in $C_2-C_1=p_2(F_2-F_1)+F_1(p_2-p_1)$ to obtain~\eqref{eq:spend}.
+\end{proof}
+
+If $F_2<q_1$, the expenditure increment is zero. At $F_2=q_1$ the original fill can be repriced. For a close and indicative price of 10.00, let the old book contain 100 shares bid at 10.01 and 200 offered at 10.00. Bids for 100 and 200 shares at 10.01 each receive 100 shares. The price rises from 10.00 to 10.01, increasing expenditure by CNY 1.
+
+Next set the close and indicative price to 10.00, the tick to 0.01 and the highest price to at least 10.04. Take $Q=400$, $R=99$, $T_b=400$, $T_a=499$ and exact side means of 10.01 and 10.00. All asks are at the indicative price. The four old bid lots have nonnegative offsets summing to 4. Table~\ref{tab:increments} gives all five partitions. The expenditure increments form the set $\{0,992.99,1000\}$ in CNY. Independent subtraction gives $3000-990.99=2009.01$, using different books for the two extremes. The general bounds in~\eqref{eq:spend} need not be sharp for a particular snapshot.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Alternative bids at 10.01 on each book. Middle columns show fill and price.}
+\label{tab:increments}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Old bid offsets & Bid for 200 & Bid for 300 & Extra cost (CNY)\\
+\midrule
+$1,1,1,1$ & $99\times10.01$ & $99\times10.01$ & 0\\
+$0,1,1,2$ & $199\times10.01$ & $199\times10.01$ & 0\\
+$0,0,2,2$ & $200\times10.00$ & $299\times10.01$ & 992.99\\
+$0,0,1,3$ & $200\times10.00$ & $299\times10.01$ & 992.99\\
+$0,0,0,4$ & $200\times10.00$ & $300\times10.00$ & 1,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Computational checks on synthetic books}\label{sec:check}
+The proofs do not rely on enumeration. The first check enumerates integer lots on finite grids, groups books by counts and exact or binned moments, matches shares in priority order and scans prices. Both auctions use the same rule. A second method sorts bids $b_i$ in decreasing order and asks $a_i$ in increasing order. Set $M_*=\max\{i:b_i\ge a_i\}$ for a book with positive matched volume. The first $M_*$ pairs must trade and the next share on either side cannot be strictly better than the clearing price. The candidate interval is therefore
+\[
+ \max(a_{M_*},b_{M_*+1})\le p\le\min(b_{M_*},a_{M_*+1}),
+\]
+When a side has no next share the corresponding bound drops out. The overlap of the new order's rank interval with the first $M_*$ shares gives its fill. All comparisons in Table~\ref{tab:checks} agreed. The extended basic panel includes a subset of 1,788 books and 132,288 comparisons. In the extended panel 14,438 comparisons had a gap in the fill range. The rank check used 503 synthetic snapshots. It encountered 1,537 original and 949 augmented final ties, with no double tie. In 2,633 same-book comparisons the fill stayed fixed and expenditure rose. Reuse of books across groups precludes interpreting counts as market frequencies.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Synthetic checks. Books are counted before price screening. The last row counts queue pairs.}
+\label{tab:checks}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Check & Books & Comparisons & Quantity checked\\
+\midrule
+Extended basic panel & 41,408 & 457,280 & Joint set and value bounds\\
+Independent ranks & 284,878 & 17,478 & Joint set, bounds and ties\\
+Two-sided lots & 3,289 & 183,344 & Joint set, counts and bounds\\
+Same-book changes & 1,015 & 62,316 & Paired fills and cost bounds\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Additional checks covered~\eqref{eq:card} and~\eqref{eq:holes} at 28,224 step and count combinations, prefix counts for 3,500 random rectangle unions, and an integer example of scale $10^{18}$. The ask moment in Table~\ref{tab:opening} permits the integer partitions of 0 through 10, or 139 aggregate ask books. Crossing these with the two bid books and repricing all 278 books gave exactly the two reported outcomes under both candidate conventions.
+
+\section*{Conclusions and scope}
+An aggregate snapshot can identify all feasible joint outcomes without identifying the book. In Table~\ref{tab:opening}, keep the indicative match, imbalance and side totals but omit the means. Put all old asks at the indicative price. Placing all old bids at the limit or at the indicative price gives 99 or 2,000 shares, respectively. The inequality $g_k\ge R$ and the order size make both bounds sharp. Adding the means leaves only 1,999 and 2,000 shares, narrowing the range by 1,900 shares. With integer lots, intermediate quantities can be unattainable. Width and the number of distinct outcomes thus measure different aspects of uncertainty.
+
+This comparison measures the extra information in the means for a given snapshot. All books and the seven records used to test input handling are synthetic. A historical application would require checking the band, book state, units and rounding, and distinguishing indicative records during the 09:15 to 09:25 opening auction from the final match~\cite{szse}. Equal timestamps alone cannot establish a common book state. Missing fields cannot be treated as zeros. An empty attainable set signals an inconsistency between the observations and the model. It supplies no evidence of a zero fill.
+
+The model requires a positive initial match. Freezing the book excludes cancellations, competing submissions and queue changes. Gross values omit fees, taxes and slippage. The attainable set gives no execution guarantee or estimate of strategy returns. For two alternative orders on the same book, equation~\eqref{eq:same} gives the exact set of fill increments. Recovering the expenditure increments with the same precision, without enumerating books, remains open here.
+
+\section*{Data, code and use of artificial intelligence}
+The accompanying code includes the offline algorithms, synthetic generators and independent checks. OpenAI Codex assisted with the mathematical derivations, implementation, verification, bilingual text and typesetting.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{muni}
+I.~Muni Toke.
+\href{https://doi.org/10.1142/S238262661550001X}{Exact and asymptotic solutions of the call auction problem}.
+\emph{Market Microstructure and Liquidity} 1(1), 1550001 (2015).
+\href{https://arxiv.org/abs/1407.4512v2}{arXiv:1407.4512v2}, Lemma~1.
+
+\bibitem{smid}
+M.~Šmíd and A.~A.~Kuběna.
+\href{https://doi.org/10.1080/14697688.2026.2636565}{Distribution of price and volume in a call auction}.
+\emph{Quantitative Finance} 26(4), 525--540 (2026).
+
+\bibitem{garg}
+M.~Garg and S.~Sarswat.
+\href{https://doi.org/10.4230/LIPIcs.AFT.2025.25}{The Exchange Problem}.
+\emph{Advances in Financial Technologies}, LIPIcs 354, 25:1--25:19 (2025).
+Definition~14 and Lemma~15.
+
+\bibitem{salek}
+M.~Salek, D.~Challet and I.~Muni Toke.
+\href{https://arxiv.org/abs/2301.05677v2}{Price impact in equity auctions: zero, then linear}.
+arXiv:2301.05677v2 (2023), Proposition~2.
+
+\bibitem{bp}
+D.~Bertsimas and I.~Popescu.
+\href{https://doi.org/10.1137/S1052623401399903}{Optimal inequalities in probability theory: A convex optimization approach}.
+\emph{SIAM Journal on Optimization} 15(3), 780--804 (2005).
+
+\bibitem{szse}
+Shenzhen Stock Exchange. \href{https://docs.static.szse.cn/www/lawrules/rule/trade/current/W020260424690713155663.pdf}{Trading Rules, 2026 revision} (in Chinese), Rules 2.3.2, 3.3.8, 3.3.11, 3.4.2, 3.4.3, 5.2.1, 10.4 and 10.6.
+
+\bibitem{binary}
+Shenzhen Stock Exchange. \href{https://www.szse.cn/marketServices/technicalservice/interface/P020250328368568358456.pdf}{Binary Market Data Interface Specification} (in Chinese), Ver1.17 (2025), Table 4-13-1, notes 2 and 3.
+
+\bibitem{residual}
+Shenzhen Stock Exchange. \href{https://www.szse.cn/lawrules/rule/trade/current/t20150914_565054.html}{Notice on strict compliance with requirements for sell order quantities in auction trading} (in Chinese), 25 July 2014, Section 1(2).
+
+\bibitem{gw}
+A.~Granville and A.~Walker.
+\href{https://doi.org/10.1090/proc/15608}{A tight structure theorem for sumsets}.
+\emph{Proceedings of the American Mathematical Society} 149(10), 4073--4082 (2021), Theorem~1.
+
+\bibitem{floor}
+yosupo. \href{https://atcoder.jp/contests/practice2/editorial/579?lang=en}{C -- Floor Sum}.
+\emph{AtCoder Library Practice Contest}, editorial.
+\end{thebibliography}
+\end{document}

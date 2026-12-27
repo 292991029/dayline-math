@@ -1,0 +1,43 @@
+% Compile supplement-en.tex or supplement-zh.tex.
+\input{preamble.tex}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\printtitle{\pair{Supplement to Complete mixability under\\ projection and simultaneous variance bounds}{《投影完全可混合性与同时方差限额》\\补充材料}}
+\section*{\pair{Notation and results used from the article}{记号及所用的正文结论}}
+\pair{For $n\ge3$ and $d\ge2$ put $m=n-2$, $e=e_1$, $q=2/(1+c)$, $1\le c<\infty$. Let $\alpha,\beta$ be symmetric laws on the closed unit ball and take $Y\sim\alpha$, $Z\sim\beta$. For $\norm v\le1$ the family is}%
+     {设 $n\ge3$，$d\ge2$，$m=n-2$，$e=e_1$，$q=2/(1+c)$，$1\le c<\infty$。取闭单位球上的中心对称分布 $\alpha,\beta$，令 $Y\sim\alpha$，$Z\sim\beta$。当 $\norm v\le1$ 时，所用分布族为}
+\begin{equation}\label{eq:law}
+ \mu_c(v;\alpha,\beta)=\frac1n\{q\Law((6m+3)v+Y)+mq\,\delta_{-6v}
+            +cq\Law(3v+Z)+m(1-q)\delta_0\}.
+\end{equation}
+\pair{The default $\mu_c$ has $v=e$, $Y$ uniform on the ball and $Z$ uniform on its sphere. Write $S$ for the centred sum of $n$ vectors with the stated common law. A constant sum means $S=0$ almost surely, also called $n$-complete mixability ($n$-CM). For $k$ nonnegative portfolios whose weights each sum to one, $V_k$ is the supremum over the lists of the least attainable maximum variance.}%
+     {默认的 $\mu_c$ 取 $v=e$，$Y$ 为均匀球分布，$Z$ 为均匀球面分布。以 $S$ 表示 $n$ 个具有给定共同分布的向量的中心化和。若有耦合使 $S=0$ 几乎处处成立，则称该分布具有 $n$ 重完全可混合性（$n$-CM）。对 $k$ 个权重非负且各自权重和为一的组合，先求最大方差的最小可达值，再对清单取上确界，所得为 $V_k$。}
+
+\pair{By the reduction lemma in the article, for $\norm v=1$ the minimum of $\E\norm S^2$ equals}%
+     {由正文的化简引理，当 $\norm v=1$ 时，$\E\norm S^2$ 的最小值等于}
+\begin{equation}\label{eq:transport}
+     q\min_{\pi_1=\alpha,\ \pi_2\le c\beta}\int \norm{x-z}^2\,\pi(\rd x,\rd z).
+\end{equation}
+\pair{For $\norm v\le1$ this is an upper bound. Given a reflection-symmetric feasible plan, uniformly permute the row $((6m+3)v+x,-6v,\ldots,-6v,3v-z)$ with probability $q$ and the row $(3v+w,3v-w,0,\ldots,0)$ otherwise, with $(x,z)\sim\pi$ and $w\sim(c\beta-\pi_2)/(c-1)$ when $c>1$. A projection acts on $v$ and both offset laws.}%
+     {当 $\norm v\le1$ 时，该式给出上界。给定任意关于原点对称的可行方案，以概率 $q$ 取行 $((6m+3)v+x,-6v,\ldots,-6v,3v-z)$，否则取行 $(3v+w,3v-w,0,\ldots,0)$，并作均匀置换。其中 $(x,z)\sim\pi$，当 $c>1$ 时 $w\sim(c\beta-\pi_2)/(c-1)$。投影同时作用于 $v$ 和两个偏移分布。}
+
+\appendix
+\input{S-A-onset.tex}
+\input{S-B-radial.tex}
+\input{S-C-groups.tex}
+\section*{\pair{A note on the use of AI}{人工智能使用说明}}
+\pair{OpenAI Codex (GPT-6, 26 December 2026) was used in the development, writing, translation and checking of these results and related scripts, as described in the article. The numerical bounds in Table~\ref{tab:radial} can be checked with \texttt{certified\_constants.py}.}%
+     {本材料的推导、写作、翻译、核验和相关脚本使用了 OpenAI Codex（GPT-6，2026 年 12 月 26 日），具体见正文的使用说明。表~\ref{tab:radial} 的数值界可由 \texttt{certified\_constants.py} 核验。}
+\begin{thebibliography}{9}
+\bibitem{Dink}
+{\sc Dinkelbach, W.} (1967).
+\href{https://doi.org/10.1287/mnsc.13.7.492}{On nonlinear fractional programming}.
+{\em Management Sci.} {\bf 13,} 492--498.
+
+\bibitem{Khan}
+{\sc Khan, M.~A.~M.} (2026).
+Minimum variance near complete mixability: a sharp cubic law for a mixture of two uniforms.
+Working paper, \doi{10.2139/ssrn.7808678}.
+\end{thebibliography}
+\end{document}

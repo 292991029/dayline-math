@@ -1,0 +1,158 @@
+% Both language editions share all formulae and the evidence table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,xcolor}
+\ifdefined\Chinese
+\usepackage{xeCJK,indentfirst}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}}
+\newcommand{\pair}[2]{#2}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\setlength{\parindent}{2em}
+\linespread{1.17}
+\else
+\newcommand{\pair}[2]{#1}
+\linespread{1.06}
+\fi
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt plus 1pt}
+\theoremstyle{definition}
+\newtheorem{proposition}{\pair{Proposition}{命题}}
+\definecolor{ink}{RGB}{28,58,76}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,unicode]{hyperref}
+\newcommand{\notetitle}{\pair{Fleet entries and contract attribution across reporting periods}{跨期机队引进量与采购合同归属}}
+\hypersetup{pdftitle={\notetitle}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}\notetitle\par}
+\medskip
+{\large\pair{What the C919 fleet reports identify}{从 C919 机队月报能识别什么}\par}
+
+
+\end{center}
+\begin{abstract}
+\pair{How many aircraft entering a fleet in a given year came from a particular purchase agreement? China Eastern's monthly reports record four C919 entries in 2025. Removing the December report alone allows a total of three until the following January report is included. This protection depends on counting reports separately and disappears under a common source failure. Even with all reports present, every contract attribution from zero to four is feasible if other sources are unrestricted and delivery may precede entry. We give sharp integer bounds when the delivery sequence and two limits on flows across the year boundary are available.}
+{一年中引进的飞机，有多少架来自某份采购协议？中国东航月报记载，2025 年共引进四架 C919。若缺少十二月月报，三架也能解释当时的其余记录。加入次年一月月报后，缺少十二月一份已不足以使三架可行。这一差别依赖于按份计数，共同信源失效时可能消失。即使月报齐全，只要允许其他来源且交付可早于入列，归属于目标协议的架数仍可取零至四的每个整数。本文给出已知分期交付量及两个跨年上界时的精确归属区间。}
+\end{abstract}
+\noindent\textbf{\pair{Keywords}{关键词}}\quad\pair{partial identification, inventory balance, temporal matching, source dependence}{部分识别，存量守恒，时序匹配，信源依赖}
+\section{\pair{The reporting unit}{报告口径与计数单位}}
+\pair{In September 2023 China Eastern and COMAC signed an additional order for 100 C919 aircraft. The announced schedule allowed adjustments and envisaged ten deliveries in 2025~\cite{order}. China Eastern's operating reports record four C919 fleet entries that year. Subtracting four from ten would compare a plan for one agreement with entries from all sources. To interpret the difference one would need both the actual deliveries under that agreement and their dates of entry into the fleet.}
+{2023 年 9 月，中国东航与中国商飞签署增订 100 架 C919 的协议，公布的计划列明 2025 年交付十架，具体进度可以调整~\cite{order}。东航运营月报记载当年引进四架 C919。将十减四，比较的是一份协议的计划交付量与所有来源的机队引进量。要解释这项差额，还须知道该协议下的实际交付量及相应飞机何时入列。}
+
+\pair{A financing label cannot resolve the link. The manufacturer identifies B-919G, received on 27 May 2024, as the first aircraft under the additional order. The lessor describes the finance lease at that handover~\cite{first,lease}. An aircraft can therefore be both a finance lease and a delivery under the agreement. We first ask which gross count the fleet records force, then how much of that count can be assigned to the agreement.}
+{融资方式不能单独解决归属问题。制造方明确记载，2024 年 5 月 27 日接收的 B-919G 是增订首架。出租人披露了当次交付的融资租赁安排~\cite{first,lease}。可见同一架飞机既可采用融资租赁，也可属于增订协议。以下先求机队记录能确定的毛引进量，再求其中有多少能够归入协议。}
+
+\pair{Let $M_0$ be the December 2024 closing stock, $M_1,\ldots,M_{12}$ the 2025 reports and $M_{13}$ the January 2026 report. For month $t$, let $n_t,a_t,r_t$ denote closing stock, gross entries and exits for the type, all nonnegative integers. Assume a fixed reporting perimeter, no other stock changes and exits only from opening stock. For $1\le t\le13$ the balance equation and the 2025 total are}
+{用 $M_0$ 表示 2024 年 12 月末存量，$M_1,\ldots,M_{12}$ 表示 2025 年各月报告，$M_{13}$ 表示 2026 年 1 月报告。记该机型第 $t$ 月的期末存量、毛引进量和退出量为 $n_t,a_t,r_t$，均为非负整数。假设统计范围固定，存量只随引进和退出变化，退出仅来自期初存量。对 $1\le t\le13$，存量恒等式与 2025 年引进总量为}
+\begin{equation}\label{eq:stock}
+ n_t=n_{t-1}+a_t-r_t,\qquad r_t\le n_{t-1},\qquad Q=\sum_{t=1}^{12}a_t .
+\end{equation}
+\pair{Table~\ref{tab:entries} shows $Q=1+2+1=4$. The difference $14-10=4$ alone measures net growth. August lists the arriving types but does not separately state exits. Its zero C919 exits follow from unchanged stock and no entries. As $M_0$ is used only for its closing stock, we set $a_0=0$. The following January has $a_{13}=r_{13}=0$, so $M_{13}$ fixes the preceding December stock without adding to $Q$.}
+{表~\ref{tab:entries} 给出 $Q=1+2+1=4$。单看 $14-10=4$ 只能得到净增量。八月公告列明了引进机型，未单列退出量。该月 C919 零退出由存量未变且无引进推得。为使 $M_0$ 只约束期初存量，约定 $a_0=0$。次年一月该机型的 $a_{13}=r_{13}=0$，故 $M_{13}$ 锁定上年十二月末存量，不增加 $Q$。}
+\begin{table}[htbp]
+\centering\small
+\caption{\pair{C919 entries during each period and stock at its end~\cite{opening,june,nov,dec,jan,others}.}{C919 分期毛引进量与区间末存量~\cite{opening,june,nov,dec,jan,others}。}}\label{tab:entries}
+\begin{tabular}{lrrl}
+\toprule
+\pair{Reports}{报告} & \pair{Entries}{引进} & \pair{Stock}{存量} & \pair{Scope}{口径}\\
+\midrule
+$M_0$ & --- & 10 & \pair{Opening reference}{期初参照}\\
+$M_1$--$M_5$ & 0 & 10 & \pair{January to May}{一月至五月}\\
+$M_6$--$M_{10}$ & 1 & 11 & \pair{Entry in June}{六月引进}\\
+$M_{11}$ & 2 & 13 & \pair{November}{十一月}\\
+$M_{12}$ & 1 & 14 & \pair{December}{十二月}\\
+$M_{13}$ & 0 & 14 & \pair{Following January}{次年一月}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\pair{Sensitivity to missing reports}{缺报对年度引进量的影响}}
+\pair{Each retained monthly report fixes the type's entries and closing stock, and its exits when stated. Removing a report releases all these constraints. The opening stock is free if $M_0$ is removed. A missing month in 2025 still contributes its unknown entries to $Q$. There are no further bounds from other aircraft types. We assume the complete ledger is consistent.}
+{每份保留的月报锁定该机型的引进量与期末存量，并在明示退出量时锁定退出量。撤去一份月报即解除这些约束。撤去 $M_0$ 后期初存量可自由取值。2025 年缺报月的未知引进量仍计入 $Q$，不再用其他机型的信息施加限制。以下假设完整台账相容。}
+
+\begin{proposition}\label{prop:min}
+\pair{Suppose the complete ledger admits a path with no exits, with the zero-entry boundary conventions above. If $i,j$ are the first and last retained indices, the minimum $Q$ is $n_j-(n_i-a_i)$. With no retained records the minimum is zero.}
+{沿用上述两端引进量为零的约定。若完整台账允许全程零退出，首末保留记录的下标为 $i,j$，则 $Q$ 的最小值为 $n_j-(n_i-a_i)$。全撤时最小值为零。}
+\end{proposition}
+\begin{proof}
+\pair{The first retained record requires $a_i$ entries. Reaching the last stock requires at least $n_j-n_i$ further entries. The boundary observations add none. Conversely, before $i$ keep stock at $n_i-a_i$, copy the complete zero-exit path from $i$ through $j$, and keep stock fixed thereafter. This construction also covers $i=j$. With all records removed a constant stock suffices.}
+{首份保留记录要求引进 $a_i$ 架。从该期末达到末次存量至少还需引进 $n_j-n_i$ 架。两端跨年参照记录均不增加引进量。反之，在第 $i$ 期之前保持存量 $n_i-a_i$，从 $i$ 至 $j$ 复制完整的零退出路径，此后存量不变，即达到下界。此构造也覆盖 $i=j$。全撤时保持存量不变即可。}
+\end{proof}
+
+\pair{On a zero-exit path both endpoints of $[n_t-a_t,n_t]$ are nondecreasing. For an integer $K>0$, Proposition~\ref{prop:min} permits $Q<K$ exactly when the retained intervals fit inside an interval of width $K-1$ or less. All intervening records can be restored. As the right endpoint advances, the earliest admissible left endpoint never moves back. Thus one linear scan finds the largest feasible block, allowing the empty block.}
+{零退出路径上，各区间 $[n_t-a_t,n_t]$ 的左右端点均非降。对整数 $K>0$，由命题~\ref{prop:min} 可知，允许 $Q<K$ 的充要条件是所有保留区间都落在某个宽度至多为 $K-1$ 的区间内。首尾之间的记录都可恢复。右端点向后移动时，最早可取的左端点不会退回，故单次线性扫描就能找到最大保留块，空块也允许。}
+
+\pair{Take $K=4$. With reports through December, removing $M_{12}$ permits $Q=3$. Including the next January raises the minimum number of removals to two. The records from $M_0$ through $M_{11}$ fit in $[10,13]$. Retaining either $M_{12}$ or $M_{13}$ forces the upper endpoint to 14, and raising the lower endpoint to 11 would require removing $M_0$ through $M_6$. Thus the unique smallest removal set is $\{M_{12},M_{13}\}$.}
+{取 $K=4$。只有截至十二月的报告时，撤去 $M_{12}$ 即允许 $Q=3$。加入次年一月报告后，最少撤除数增至两份。$M_0$ 至 $M_{11}$ 都落在 $[10,13]$ 内。若保留 $M_{12}$ 和 $M_{13}$ 中的任何一份，右端点就达到 14，而将左端点提高到 11 须撤去 $M_0$ 至 $M_6$。故唯一的最小撤除集合为 $\{M_{12},M_{13}\}$。}
+
+\pair{The upper side behaves differently. Removing any one 2025 report permits an extra entry and an extra exit from opening stock in that month. All closing stocks remain unchanged and $Q=5$ becomes feasible. This calculation gives no probability of such a path.}
+{向上改变引进量则容易得多。撤去 2025 年任一月份的报告后，可令该月额外引进一架、退出期初已有的一架，保持各月期末存量不变而使 $Q=5$ 可行。这个构造不提供该路径的发生概率。}
+
+\section{\pair{Exits, shared sources and dates}{退出、共享信源与日期偏差}}
+\pair{If the stock moves from zero to one, back to zero and then to one through separate entries and exits, the span is one but gross entries are two. To handle exits, put $u_0=n_0$. For $j>0$, the opening stock must equal $u_j=n_j-a_j+r_j$ when exits are stated, and must be at least $u_j=n_j-a_j$ otherwise. Let $D_k(j)$ be the minimum gross entries with exactly $k$ retained records, the last at $j$. With $x_+=\max(x,0)$ and an empty minimum equal to $+\infty$,}
+{若存量从零升至一，再由一次退出降为零，随后重新引进一架，首尾跨度仅为一，毛引进量却为二。为处理退出，令 $u_0=n_0$。对 $j>0$，若报告列明退出量，期初存量须等于 $u_j=n_j-a_j+r_j$，否则须至少为 $u_j=n_j-a_j$。设 $D_k(j)$ 为恰保留 $k$ 份且末份为 $j$ 时的最小毛引进量。记 $x_+=\max(x,0)$，空集上的最小值取 $+\infty$，则}
+\begin{equation}\label{eq:dp}
+ D_1(j)=a_j,\qquad D_{k+1}(j)=a_j+\min_{p<j}\{D_k(p)+(u_j-n_p)_+\}.
+\end{equation}
+\pair{The first retained record can start with stock $u_j$. Between records $p$ and $j$, at least $(u_j-n_p)_+$ new units are needed. One missing month suffices to reach $u_j$ by adding the deficit or retiring the surplus. For adjacent retained months, consistency ensures that $n_p$ itself is allowed. This proves~\eqref{eq:dp}. For each $k$, scanning $j$ in order allows two Fenwick trees on stock ranks to store the prefix minimum over $n_p\le u_j$ of $D_k(p)-n_p$ and the suffix minimum over $n_p\ge u_j$ of $D_k(p)$. Querying before inserting $j$ enforces $p<j$. For $m$ reports this takes $O(m^2\log m)$ time and $O(m)$ working space.}
+{首份保留记录可从存量 $u_j$ 开始。从第 $p$ 期末到第 $j$ 期初至少须引进 $(u_j-n_p)_+$ 架。只要中间有一个缺报月，即可补足缺口或退出多余存量，达到 $u_j$。若两期相邻，完整台账相容保证 $n_p$ 本身就是允许值。由此得到式~\eqref{eq:dp}。对每个 $k$ 依次扫描 $j$，以存量的排序为下标，用两棵树状数组分别维护 $n_p\le u_j$ 时 $D_k(p)-n_p$ 的前缀最小值和 $n_p\ge u_j$ 时 $D_k(p)$ 的后缀最小值。先查询再插入 $j$，即可保证 $p<j$。对 $m$ 份报告，时间为 $O(m^2\log m)$，工作空间为 $O(m)$。}
+
+\pair{Counting documents differs from counting independent sources. Suppose an assertion is supported exactly when at least one sufficient set of sources remains intact. A removal set $F$ disables the assertion precisely when it intersects every sufficient set. In particular, one source common to every support set of every report could disable the entire ledger. The two-report threshold therefore gives no corresponding lower bound of two on source failures. This scenario illustrates dependence. The reports alone do not reveal the underlying production process.}
+{按份计数与按独立信源计数可能给出不同答案。假设只要至少一组充分信源完整保留，断言就有依据，且所有证明途径均已列出。则撤源集合 $F$ 使断言失去支持，当且仅当它与每组充分信源都相交。若所有报告的每组支持都依赖某个共同上游，该源一旦失效，整套台账的约束即可同时消失。因而最少撤两份报告并不意味着至少两个信源失效。这一依赖关系是条件假设，月报本身未揭示其编制链条。}
+
+\pair{Dates introduce another dependence. For a fixed assignment, suppose each active date anchor allows an independently chosen integer offset in a nonempty interval $[l_i,u_i']$. Put $A=\max_i l_i$ and $B=\min_i u_i'$. The least spread is $(A-B)_+$. A common point gives zero if $A\le B$. Otherwise the extreme intervals force a spread at least $A-B$ and every interval meets $[B,A]$. Missing anchors impose no local bound, with zero spread if none remain. For pruning, include both retaining and disabling each anchor before comparing states. A state records the removals sufficient for its choices and keeps its chosen intervals fixed. Among states with identical counts, resources and admissible continuations, one with a subset of removals, no larger $A$ and no smaller $B$ dominates. Taking a union with the same further removals and updating the extrema with the same new intervals preserve these inequalities.}
+{日期之间也可能存在依赖。固定归属方案后，假设每个仍有效的日期锚点都允许在非空区间 $[l_i,u_i']$ 内独立选择整数偏移。记 $A=\max_i l_i$、$B=\min_i u_i'$。最小极差为 $(A-B)_+$。若 $A\le B$，取公共点即可。否则极端区间迫使极差至少为 $A-B$，而每个区间都与 $[B,A]$ 相交。失效的锚点不再施加局部限制，全失效时极差取零。比较部分解之前，先分别列入保留和撤去各锚点的选择。每个状态记录足以支持其选择的撤源集合，并固定所选区间。若两个状态累计数量、资源和可接续方案都相同，且其一的撤源集合包含于另一集合，$A$ 不增、$B$ 不减，则只需保留前者。并入相同撤源集合并用相同后续区间更新极值，均保持这些关系。}
+
+\section{\pair{Attribution across years}{跨年归属的识别区间}}
+\pair{Now fix the entries. In $m$ periods let $d_s$ be the \emph{complete} number of deliveries under the target agreement in period $s$, and $a_s$ the number of fleet entries from all sources. Let $D,N$ be their totals, so $N=Q$ for the year studied. A delivery can fill one entry in the same or a later period, with the order of events within each period free. Each aircraft and each slot can be used at most once. Let $Y$ count entries attributable to the agreement, including earlier deliveries.}
+{现在固定引进量。把一年分成 $m$ 期，$d_s$ 为第 $s$ 期目标协议下的\emph{全部}交付量，$a_s$ 为该期所有来源的引进量。全年合计分别为 $D,N$，本例中 $N=Q$。交付可匹配当期或以后的一次引进，同期内先后次序自由。每架飞机与每个引进位置都至多使用一次。以 $Y$ 表示归属于目标协议的引进量，包括往年交付、本年入列的飞机。}
+
+\pair{At most $U$ entries may use prior deliveries available at the start of the year. At most $V$ current deliveries may remain outside the year's entries. These nonnegative integer caps apply separately. Earlier deliveries can fill any subset of up to $U$ open slots. Other sources can fill any remaining slots. No further joint quota, minimum use or aircraft-specific restriction is imposed.}
+{往年交付且年初已可用的飞机中，至多 $U$ 架可在本年入列。本年交付中至多 $V$ 架可不计入本年引进。两个上限分别起作用，均为非负整数。往年交付可填补任意至多 $U$ 个空位，其余空位可来自其他来源。模型不另设联合配额、使用下限或逐架限制。}
+\begin{proposition}\label{prop:year}
+\pair{The maximum number of entries matched to current-year deliveries is}{当年引进与当年交付的最大匹配数为}
+\begin{equation}\label{eq:z}
+ Z=\min_{0\le t\le m}\left(\sum_{s=1}^{t}d_s+\sum_{s=t+1}^{m}a_s\right).
+\end{equation}
+\pair{If $D-V>Z$ the inputs are inconsistent. Otherwise the attainable attribution counts $Y$ are exactly the integers satisfying}
+{若 $D-V>Z$，输入相互矛盾。否则，归属量 $Y$ 的可行值恰为下列区间中的所有整数}
+\begin{equation}\label{eq:y}
+ \max(0,D-V)\le Y\le \min(N,U+Z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\pair{At a cut after period $t$, matches up to the cut use deliveries already made, and later matches use later slots. This bounds their sum by the expression in~\eqref{eq:z}. Match each slot whenever an unused delivery is available. With $z_0=0$, the cumulative match count is $z_t=\min(\sum_{s\le t}d_s,z_{t-1}+a_t)$. Expanding gives $z_m=Z$. At least $D-V$ current-year matches are required, and at most $U$ more slots can use earlier deliveries. Conversely, to attain any integer in~\eqref{eq:y}, let $Y$ be that integer and keep exactly $x=\min(Y,Z)$ pairs from a maximum matching. Then $x\ge D-V$ and $0\le Y-x\le\min(U,N-x)$. Fill $Y-x$ open slots from earlier deliveries and the rest from other sources.}
+{在第 $t$ 期末切分，前段匹配数至多为此前累计交付量，后段匹配数至多为余下引进量，两者之和受式~\eqref{eq:z} 中的表达式控制。每遇到引进位置，只要有已交付且未使用的飞机就匹配。令 $z_0=0$，累计匹配数为 $z_t=\min(\sum_{s\le t}d_s,z_{t-1}+a_t)$，展开即得 $z_m=Z$。同年匹配至少要有 $D-V$ 对，往年交付最多再填 $U$ 个空位。反之，对任一满足式~\eqref{eq:y} 的整数 $Y$，从最大匹配中恰好保留 $x=\min(Y,Z)$ 对。于是 $x\ge D-V$ 且 $0\le Y-x\le\min(U,N-x)$。用往年交付填补 $Y-x$ 个空位，其余来自其他来源。}
+\end{proof}
+
+\pair{For example, suppose the three entry months have deliveries $(1,1,2)$ against entries $(1,2,1)$ and all other months have zero deliveries. Then $Z=3$ because the second December delivery cannot fill a November slot. If $U=0$ and $V=1$, exactly three entries are attributable. If $V=0$, the inputs are inconsistent. These are hypothetical delivery numbers. A partial list of observed deliveries cannot be substituted for the complete sequence in Proposition~\ref{prop:year}.}
+{例如，假设三个引进月的交付量为 $(1,1,2)$，对应的引进量为 $(1,2,1)$，其余各月交付量均为零。十二月的第二架交付无法填补十一月的空位，故 $Z=3$。若 $U=0$、$V=1$，恰有三架归属协议。若 $V=0$，则输入相互矛盾。以上交付量为假设值。零散可查的交付记录不能代替命题~\ref{prop:year} 中的完整交付序列。}
+
+\section{\pair{What the records establish}{结论与识别边界}}
+\pair{The 2025 reports identify four gross entries. They supply neither a delivery sequence by agreement nor individual agreement labels. For any subset of the four slots, posit one delivery under the agreement in the month of each selected slot and fill the remaining slots from other sources. These histories have the same observed entries and stocks. The union over admissible delivery histories is therefore exactly $\{0,1,2,3,4\}$. It is an identification set under the stated information, with no probabilities attached.}
+{2025 年月报可以确定毛引进量为四架，但没有给出按协议划分的交付序列或逐架协议标签。任选四个引进位置的一个子集，在每个选中位置的当月安排一架目标协议交付，其余位置由其他来源补足。这些情形下可观测的引进量和存量完全相同。因此，对所有允许的交付历史取并集，恰得 $\{0,1,2,3,4\}$。这个集合描述给定信息下的可行归属量，各取值没有附带概率。}
+
+\pair{With complete, consistent inputs and $N=4$, zero is excluded exactly when $D>V$, and four exactly when $U+Z<4$. A handover record linking a registration to an agreement, together with evidence of that aircraft's entry month, could resolve an individual slot. The fleet counts alone establish neither contract performance nor a basis for accounting recognition. This analysis provides no audit or assurance opinion.}
+{在输入完整、相容且 $N=4$ 时，排除零的充要条件是 $D>V$，排除四的充要条件是 $U+Z<4$。若交接记录同时列明注册号和协议号，再有该机入列月份的证据，就可能确定单个位置的归属。机队数量本身不足以判断合同履行情况或会计确认依据。本文不提供审计或鉴证意见。}
+
+\section*{\pair{Data, code and AI assistance}{数据、代码与人工智能使用说明}}
+\pair{The accompanying ledger links to each monthly report. The code checks inventory paths, source dependence and the matching bounds by finite enumeration. OpenAI Codex assisted with the derivations, implementation, checks and bilingual text.}
+{所附逐月台账链接至各期公告。程序通过有限枚举检查存量路径、信源依赖和匹配界。OpenAI Codex 参与推导、编程、核验与双语撰写。}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{order} \href{https://m.comac.cc/xw/202309/28/t20230928_7370536.html}{\pair{COMAC. Additional order for 100 C919 aircraft, 28 September 2023.}{中国商飞。中国东航与中国商飞签署100架C919购机协议，2023 年 9 月 28 日。}}
+\bibitem{first} \href{https://samc.comac.cc/xwzx/sfyxw/202405/29/t20240529_7385602.shtml}{\pair{Shanghai Aircraft Manufacturing Co. First delivery under the additional order, report dated 29 May 2024.}{上飞公司。东航C919商业运营一周年 接收增订100架C919首架机，2024 年 5 月 29 日。}}
+\bibitem{lease} \href{https://www.cmb-leasing.com/cmsweb/c/2024-05-29/489240.shtml}{\pair{CMB Financial Leasing. C919 handover to China Eastern, May 2024.}{招银金租。招银金租向中国东航交付行业首架金融租赁C919飞机，2024 年 5 月。}}
+\bibitem{opening} \href{https://static.cninfo.com.cn/finalpage/2025-01-16/1222342795.PDF}{\pair{China Eastern Airlines. Monthly operating data, December 2024, pp. 1--2.}{中国东航。2024 年 12 月主要运营数据公告，第 1--2 页。}}
+\bibitem{june} \href{https://static.cninfo.com.cn/finalpage/2025-07-16/1224176539.PDF}{\pair{China Eastern Airlines. Monthly operating data, June 2025, pp. 1--2.}{中国东航。2025 年 6 月主要运营数据公告，第 1--2 页。}}
+\bibitem{nov} \href{https://static.cninfo.com.cn/finalpage/2025-12-16/1224877211.PDF}{\pair{China Eastern Airlines. Monthly operating data, November 2025, pp. 1--2.}{中国东航。2025 年 11 月主要运营数据公告，第 1--2 页。}}
+\bibitem{dec} \href{https://static.cninfo.com.cn/finalpage/2026-01-16/1224935260.PDF}{\pair{China Eastern Airlines. Monthly operating data, December 2025, pp. 1--2.}{中国东航。2025 年 12 月主要运营数据公告，第 1--2 页。}}
+\bibitem{jan} \href{https://www.ceair.com/global/static/AboutChinaEasternAirlines/intoEasternAirlines/InvestorRelations/announcement/ShanghaiExchangeReleased/shExcReleased2026/202602/P020260213612158372881.pdf}{\pair{China Eastern Airlines. Monthly operating data, January 2026, pp. 1--2.}{中国东航。2026 年 1 月主要运营数据公告，第 1--2 页。}}
+\bibitem{others} \pair{China Eastern Airlines. Other monthly operating reports for 2025, pp. 1--2. The subscripts give the reporting month.}{中国东航。2025 年其余月份主要运营数据公告，第 1--2 页。下标为报告月份。} \href{https://static.cninfo.com.cn/finalpage/2025-02-18/1222558807.PDF}{$M_{1}$}, \href{https://static.cninfo.com.cn/finalpage/2025-03-18/1222820948.PDF}{$M_{2}$}, \href{https://global.ceair.com/global/static/AboutChinaEasternAirlines/intoEasternAirlines/InvestorRelations/announcement/ShanghaiExchangeReleased/shExcReleased2025/202504/P020250416310405398198.pdf}{$M_{3}$}, \href{https://static.cninfo.com.cn/finalpage/2025-05-16/1223554802.PDF}{$M_{4}$}, \href{https://static.cninfo.com.cn/finalpage/2025-06-17/1223886971.PDF}{$M_{5}$}, \href{https://static.cninfo.com.cn/finalpage/2025-08-16/1224497605.PDF}{$M_{7}$}, \href{https://static.cninfo.com.cn/finalpage/2025-09-16/1224659556.PDF}{$M_{8}$}, \href{https://dataclouds.cninfo.com.cn/shgonggao/2025/2025-10-16/147ee843a9a411f0bb23fa163e957f7a.pdf}{$M_{9}$}, \href{https://static.cninfo.com.cn/finalpage/2025-11-18/1224809085.PDF}{$M_{10}$}.
+\end{thebibliography}
+\endgroup
+\end{document}

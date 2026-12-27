@@ -1,0 +1,56 @@
+\section{\pair{The onset of a rank failure}%
+     {秩检验失效的临界渐近式}}\label{app:onset}
+\pair{Khan \cite{Khan} obtains a cubic law for a scalar mixture of two uniforms. Here the variance exponent depends on rank. Write $\operatorname B$ for the beta function. For $1\le k<d$, let $G_k,F_k$ be the distribution functions of the projected radii of a uniform ball and sphere, respectively. Their squared radii have beta parameters $(k/2,(d-k)/2+1)$ and $(k/2,(d-k)/2)$. With $c_k=d/(d-k)$, the quantile formula in the article gives $V_k(\mu_c)=qD_{k,2}/k$, where}%
+     {Khan \cite{Khan} 研究了两个均匀分布的标量混合所具有的三次律。这里方差的临界指数依赖秩。记 $\operatorname B$ 为 Beta 函数。对 $1\le k<d$，记均匀球和均匀球面投影半径的分布函数分别为 $G_k,F_k$。其半径平方的 Beta 参数分别为 $(k/2,(d-k)/2+1)$ 和 $(k/2,(d-k)/2)$。令 $c_k=d/(d-k)$，由正文的分位数公式，$V_k(\mu_c)=qD_{k,2}/k$，其中}
+\begin{equation}\label{eq:delta}
+ \delta_k(u)=\big[F_k^{-1}(u/c)-G_k^{-1}(u)\big]_+,\qquad
+ D_{k,p}=\int_0^1\delta_k(u)^p\sd u,\qquad p\ge1.
+\end{equation}
+\begin{prop}[\pair{Onset of the residual}%
+     {残差的起始阶}]\label{prop:onset}
+\pair{Fix $1\le k<d$ and $p\ge1$. Put $\varepsilon=1-c/c_k$ and $A=2/\operatorname B(k/2,(d-k)/2+1)$. As $\varepsilon\downarrow0$,}%
+     {固定 $1\le k<d$ 与 $p\ge1$，令 $\varepsilon=1-c/c_k$，$A=2/\operatorname B(k/2,(d-k)/2+1)$。当 $\varepsilon\downarrow0$ 时，}
+\begin{equation}\label{eq:asymptotic}
+ D_{k,p}\sim
+ \frac{A}{2 k^p}\left(\frac{k+2}{k}\right)^{(k+p)/2}
+ \operatorname B\left(\frac{k+p}{2},p+1\right)
+ \varepsilon^{(k+3p)/2}.
+\end{equation}
+\pair{In particular, the exponent for $V_k$ at the threshold is $k/2+3$.}%
+     {特别地，$V_k$ 在阈值处的指数为 $k/2+3$。}
+\end{prop}
+\begin{proof}
+\pair{Write $F=F_k$, $G=G_k$ and $b=(d-k)/2$. For $0<r<1$,}%
+     {记 $F=F_k$，$G=G_k$，$b=(d-k)/2$。对 $0<r<1$，}
+\[
+ G'(r)=A r^{k-1}(1-r^2)^b,\qquad
+ G'(r)-cF'(r)=A r^{k-1}(1-r^2)^{b-1}(\varepsilon-r^2).
+\]
+\pair{For $1<c<c_k$ let $r_*$ be the unique positive crossing of $G$ and $cF$. It tends to zero because $G(r)<c_k F(r)$ at every $r>0$. Integrating the last display near zero yields}%
+     {当 $1<c<c_k$ 时，记 $r_*$ 为 $G$ 和 $cF$ 在正半轴上的唯一交点。由于对每个 $r>0$ 均有 $G(r)<c_k F(r)$，交点趋于零。对上式在零附近积分得}
+\[
+ G(r)-cF(r)=\frac{A r^k}{k}\left(
+   \varepsilon-\frac{k}{k+2}r^2+O(\varepsilon r^2+r^4)\right).
+\]
+\pair{At $r=r_*$ this gives $r_*^2=\varepsilon(k+2)/k+O(\varepsilon^2)$ by first absorbing the smaller terms to get $r_*^2=O(\varepsilon)$.}%
+     {在 $r=r_*$ 处先吸收高阶项得到 $r_*^2=O(\varepsilon)$，再代回得 $r_*^2=\varepsilon(k+2)/k+O(\varepsilon^2)$。}
+
+\pair{For $0<r\le r_*$ put $T(r)=F^{-1}(G(r)/c)$. On this interval $T(r)\ge r$. Since $G(r)\le c_k F(r)$ we have $F(T(r))/F(r)\le(1-\varepsilon)^{-1}$. As $T(r_*)=r_*\to0$ and $s F'(s)/F(s)\to k$, integration of the logarithmic derivative gives $T(r)/r=1+O(\varepsilon)$ uniformly. Apply the mean value theorem to $c(F(T(r))-F(r))$ to obtain}%
+     {对 $0<r\le r_*$，令 $T(r)=F^{-1}(G(r)/c)$，则在此区间 $T(r)\ge r$。由 $G(r)\le c_k F(r)$ 可知 $F(T(r))/F(r)\le(1-\varepsilon)^{-1}$。由于 $T(r_*)=r_*\to0$，且 $s F'(s)/F(s)\to k$，对对数导数积分得一致的 $T(r)/r=1+O(\varepsilon)$。对 $c(F(T(r))-F(r))$ 应用中值定理即得}
+\[
+ T(r)-r=\frac{r}{k}\left(\varepsilon-\frac{k}{k+2}r^2+O(\varepsilon^2)\right)
+\]
+\pair{uniformly, including the endpoint by continuity. By \eqref{eq:delta},}%
+     {该式在整个区间一致成立，由连续性也包含端点。由 \eqref{eq:delta} 得}
+\[
+ D_{k,p}=\int_0^{r_*}(T(r)-r)^pG'(r)\sd r .
+\]
+\pair{Substitute $r=\sqrt{\varepsilon}\,s$. After division by $\varepsilon^{(k+3p)/2}$ the integrands, extended by zero, are bounded by $C s^{k+p-1}$ on a fixed bounded interval. Dominated convergence gives}%
+     {代入 $r=\sqrt{\varepsilon}\,s$。除以 $\varepsilon^{(k+3p)/2}$ 后，被积函数作零延拓，支撑包含于固定有界区间，且由 $C s^{k+p-1}$ 控制。支配收敛定理给出极限}
+\[
+ \frac{A}{k^p}\int_0^{\sqrt{(k+2)/k}}s^{k+p-1}
+       \left(1-\frac{k}{k+2}s^2\right)^p ds ,
+\]
+\pair{which gives \eqref{eq:asymptotic} by beta integration.}%
+     {通过 Beta 积分即得 \eqref{eq:asymptotic}。}
+\end{proof}

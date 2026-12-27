@@ -1,0 +1,34 @@
+\section{\pair{Reconstructing the finite certificates}%
+     {有限证书的重建}}\label{app:checks}
+\pair{The following systems give Table~\ref{tab:deletions} directly. Order the extra columns in Section~\ref{sec:21} by $(1,2),(1,3),(2,3)$ with the plus sign first. Keep the original row numbers after deletion. For each full list take the row weights in Section~\ref{sec:25}. The column strategy uses column one for five tests and is uniform on $1,2,3$ for six. If test six is removed, take the original five-test row probabilities and use columns two and three with equal mass. Then $h_*=3l^2/(1+2l^2)$ for $l=999/1000$.}%
+     {下列方程组直接给出表~\ref{tab:deletions} 的结果。将第~\ref{sec:21} 节的附加列依 $(1,2),(1,3),(2,3)$ 排列，每对正号在前。删除后仍用原行号。两张完整清单取第~\ref{sec:25} 节的行权重。五项时列策略只取第一列，六项时在 $1,2,3$ 列上均匀选取。若删除第六项，取原五项的行概率并等概率使用第二、三列。此时 $h_*=3l^2/(1+2l^2)$，其中 $l=999/1000$。}
+
+\begin{table}[!ht]
+\caption{\pair{Active rows and columns for the other deletions. Each digit is an index.}%
+     {其余删除情形下的活跃行列。每个数字代表一个指标。}}\label{tab:bases}
+\centering\small
+\begin{tabular}{ccccc}\toprule
+&\multicolumn{2}{c}{\pair{Five tests}{五项}}&\multicolumn{2}{c}{\pair{Six tests}{六项}}\\
+\pair{Removed}{删除项} & \pair{Rows}{行} & \pair{Columns}{列} & \pair{Rows}{行} & \pair{Columns}{列}\\\midrule
+1 & 2345 & 2468 & 23456 & 12468\\
+2 & 1345 & 2479 & 3456 & 2479\\
+3 & 1245 & 3569 & 2456 & 3569\\
+4 & 1235 & 3578 & 2356 & 3578\\
+5 & 1234 & 2578 & 2346 & 2578\\\bottomrule
+\end{tabular}
+\end{table}
+
+\pair{For each entry of Table~\ref{tab:bases} restrict $P$ in \eqref{eq:game21} to the indicated rows and columns, obtaining a square matrix $B$. Put}%
+     {对表~\ref{tab:bases} 的每一种情形，取 \eqref{eq:game21} 中矩阵 $P$ 的指定行和列，得方阵 $B$。令}
+\[
+ a=B^{-1}\one,\qquad b=B^{-\top}\one,\qquad
+ h_*=(\one^\top a)^{-1},\qquad p=h_* a,\qquad\theta=h_* b.
+\]
+\pair{Extend by zero on other columns and remaining rows. For example, deleting the first of five gives $h_*=2/3$. Rational substitution shows that each $B$ is invertible and the active probabilities are positive. On all undeleted rows and all nine columns the vectors satisfy $Pp\le h_*\one$ and $P^\top\theta\ge h_*\one$. These inequalities also hold for the three explicit strategies, so each value is $h_*/5$. Across the 13 cases the minima of the leading principal minors of $Q_I-D/5$ of orders one, two and three are respectively}%
+     {在其他列与其余未删除行上补零。例如五项中删除第一项，得到 $h_*=2/3$。有理数代入表明每个 $B$ 可逆且活跃概率为正。在全部未删除行及全部九列上，向量满足 $Pp\le h_*\one$ 和 $P^\top\theta\ge h_*\one$。三个显式策略也满足这些不等式，故各值为 $h_*/5$。在 13 种情形中，$Q_I-D/5$ 一、二、三阶顺序主子式的最小值依次为}
+\[
+ \frac{4480842707740127}{5613253888767365},\qquad
+ \frac{2807}{129600},\qquad \frac{3983}{486000}.
+\]
+\pair{This verifies the strict comparison used in Section~\ref{sec:25}. The calculations use only the entries printed here and are reproduced in \texttt{from\_appendix.py}.}%
+     {这就验证了第~\ref{sec:25} 节所用的严格比较。计算只需文中列明的数值，可由 \texttt{from\_appendix.py} 复现。}

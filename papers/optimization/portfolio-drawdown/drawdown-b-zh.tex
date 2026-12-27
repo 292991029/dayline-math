@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont{SimSun}[BoldFont={Microsoft YaHei Bold},ItalicFont={KaiTi}]%
+}{%
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont={FandolHei-Regular.otf},ItalicFont={FandolKai-Regular.otf}]%
+}
+\usepackage[hidelinks,unicode]{hyperref}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\newtheoremstyle{result}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\numberwithin{equation}{section}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus 0.5pt}
+\linespread{1.23}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{10pt plus 2pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}\LARGE\@title\par\end{center}}
+\makeatother
+\title{\bfseries 同步报价表删行下的组合最小回撤与全并列集合保护}
+\hypersetup{pdftitle={同步报价表删行下的组合最小回撤与全并列集合保护}}
+\begin{document}
+\maketitle
+\begin{abstract}
+若想从一张同步报价表复核最优持仓，只保存原组合的峰谷就可能漏掉决定其他持仓回撤的时点。设 $n$ 只股票中至多 $s$ 只可自首行起按整手把部分或全部持仓改记为现金。保留首末行，若要同时保住最低最大回撤和所有并列最优方案，最少还要保留多少内部行？本文用各支持集上整数盒的最大凸位置点数夹逼这一数量的最坏值。固定 $s\ge2$，各列均持 $B$ 手时，所需行数为 $\Theta_s(\binom ns B^{s(s-1)/(s+1)})$。当 $s=2$ 时，给出不等手数界与等手数的首项常数。按去重后的内部行数计费，普通与加权选对贪心的最坏近似比均为 $\Theta(\sqrt K)$，其中 $K$ 为候选数。两种贪心的下界可由同一族正整数报价表实现。在一组只允许改动一列的历史样本上，删除重复和被蕴含的要求不影响精确最优解，却改变了两种贪心按总行数的排序。
+\end{abstract}
+
+\noindent\textbf{关键词}\quad 组合回撤，报价表压缩，凸位置格点，整数 Helly 定理，成对集合覆盖，贪心近似比
+
+\noindent\textbf{MSC 2020}\quad 90C27, 52B20, 68W25
+
+\section{引言与主要结果}
+
+两只股票各持一手，三次同步报价依次为 $(10,10)$、$(6,9)$、$(7,7)$。按统一单位计，原组合价值从 20 经 15 降至 14。最大回撤是从首行到末行的 $3/10$，保存这两行就足以重现原组合的最大跌幅。
+
+现在允许把其中一手从一开始就改记为 10 的现金。换掉第一只股票时，组合价值依次为 20、19、17，回撤为 $3/20$。换掉第二只时，组合价值为 20、16、17，回撤为 $1/5$。只有第一种改法最优。删掉中间行以后，两种改法都只剩下从 20 到 17 的下跌。最低回撤仍为 $3/20$，但多出了一个并列最优者。
+
+这个例子区分了三种复核任务。保存某个组合的最大回撤，只需保留它的一对峰谷。要保住最小值，须防止任何候选因删行而降到原最小值以下。要进一步保住最优集合，还须为每个原先落选的方案保留足以将它严格排除的下跌。后两项任务可能借用相同的行，因而逐方案各存一对峰谷往往多存了数据。
+
+Bayat 等\cite{bayat}给出了直接最小化组合回撤的整数非线性模型。这里的目标是用较小的观测子集复核一张给定表上的完整最优集合。每个能排除候选的比较需要两个时点，属于 Hassin 与 Segev\cite{hs}研究的成对集合覆盖。一般覆盖系统可以自由指定一对时点覆盖哪些对象。报价表则要求所有比较同时来自同一组价格和持仓，选中两对端点还会带来新的交叉比较。
+
+这一限制有两个相反的作用。固定回撤门槛后，每次比较在持仓上恰好是一个仿射不等式，低维整数几何因此能限制不可缺少的比较数。另一方面，适当分开不同报价块的价格范围，就能在同一张表内实现许多互不替代的比较。下文把两种作用转化为最坏行数的上、下界，再考察按比较选行的贪心算法要多保留多少数据。
+
+\subsection{候选、回撤与删行}
+
+记 $[n]=\{1,\ldots,n\}$。第 $i$ 列持有 $w_i\in\mathbb Z_{>0}$ 手，每手 100 股。各时点 $t=0,\ldots,T$ 的每股报价 $p_{ti}>0$ 以分计，$T\ge1$。给定 $1\le s<n$，以 $k_i$ 表示按首价改记为现金的手数，允许不改。可行集与静态估值（元）为
+\begin{equation}\label{eq:table}
+\begin{aligned}
+ \mathcal K&=\{k\in\mathbb Z^n: 0\le k_i\le w_i,\ |\{i:k_i>0\}|\le s\},\qquad K=|\mathcal K|,\\
+ X_t(k)&=\sum_{i=1}^n\big[(w_i-k_i)p_{ti}+k_i p_{0i}\big].
+\end{aligned}
+\end{equation}
+对保留首末的行集 $E\subseteq\{0,\ldots,T\}$，按原顺序记
+\begin{equation}\label{eq:loss}
+ D_E(k)=\max_{\substack{a,b\in E\\a\le b}}\left(1-\frac{X_b(k)}{X_a(k)}\right),\quad
+ M_E=\min_{k\in\mathcal K}D_E(k),\quad
+ \mathcal W_E=\{k:D_E(k)=M_E\}.
+\end{equation}
+全表时略去下标。相同时点可比，故回撤非负。删行只会减少有序对，故 $D_E(k)\le D(k)$。称 $E$ 保真，若 $M_E=M$ 且 $\mathcal W_E=\mathcal W$。对每张表最小化 $|E|-2$，再对一切有限正报价表取上确界，记所得最坏内部行数为 $R_s(w)$。每个候选保留一对峰谷已给出 $2K$ 的上界，故该整数上确界可达。
+
+这里一个候选是一种现金替代方案。删去时点时，所有候选共用同一张子表，第一行的现金折算额保持不变。计数单位是观测时点，同一时点即使服务于多个候选也只计一次。
+
+\subsection{几何界与近似比}
+
+把实际改动的列称为候选的支持集。固定支持集以后，每一列的改动量从一手到原持仓手数，所有组合恰好排成一个整数盒。对盒中的候选，能够分别用一个线性函数从其余所选点中严格分离出来的点有多少？这个几何问题决定了主要项。
+
+对每个支持集 $J\subseteq[n]$，记 $H_J$ 为正整数盒 $\prod_{i\in J}\{1,\ldots,w_i\}$ 中处于凸位置的最大点数，即每个所选点均为所选点集凸包的顶点。令 $V_J=\prod_{i\in J}\min(2,w_i)$ 为不同角点数，$\delta_J=\mathbf 1_{\{\exists i\in J:\,w_i\ge3\}}$，约定 $H_\varnothing=V_\varnothing=1$。
+
+\begin{theorem}[最坏内部行数]\label{thm:geo}
+任意 $1\le s<n$ 和正整数向量 $w$ 满足
+\begin{equation}\label{eq:geo}
+ 2\sum_{|J|=s}(H_J+\delta_J)\ \le\ R_s(w)
+ \le\ 2\sum_{|J|\le s}(H_J+V_J).
+\end{equation}
+两界之比至多为 $2^{s+1}$。
+\end{theorem}
+
+\begin{corollary}[持仓规模]\label{cor:scale}
+若 $s=2$，令 $d_{ij}=\min\{w_i,w_j,(w_iw_j)^{1/3}\}$，$S=\sum_{i<j}d_{ij}$，则 $S/8\le R_2(w)\le32S$。固定 $s\ge2$，记 $\mathbf B=(B,\ldots,B)$。当 $B\to\infty$ 时，对 $n\ge s+1$ 一致有
+\begin{equation}\label{eq:asympt}
+ R_s(\mathbf B)=\Theta_s\!\left(\binom ns B^{s(s-1)/(s+1)}\right),\qquad
+ R_2(\mathbf B)\sim\frac{24}{(2\pi)^{2/3}}\binom n2 B^{2/3}.
+\end{equation}
+\end{corollary}
+
+\begin{theorem}[按行计费的选对贪心]\label{thm:greedy}
+每步优先用尽已选行间的免费比较，若仍有未满足的要求，则在直接新增覆盖数为正的时点对中选一对，使直接新增覆盖数或该数与新增内部行数之比最大。对候选数至多为 $K$ 且最优内部行数为正的表，两种规则的最坏近似比均为 $\Theta(\sqrt K)$。同一族正整数报价表同时达到两个下界，且所有候选回撤相同。
+\end{theorem}
+
+例如允许改动两列、各持 $B$ 手时，每一对股票有 $B^2$ 种正的改动量组合，而最坏情形下每对股票平均只需与 $B^{2/3}$ 同阶的行数。式 \eqref{eq:geo} 的上界适用于任意正报价。下界允许任意有限表长和足够大的整数报价。这里比较的是同一计价基准下的静态估值，未模拟成交、滑点或交易费用。
+
+\section{整数 Helly 论证与凸位置分离}\label{sec:upper}
+
+由正值条件，有序对 $(a,b)$ 的跌幅与 $M$ 的比较由仿射式
+\begin{equation}\label{eq:affine}
+ L_{ab}(k)=(1-M)X_a(k)-X_b(k).
+\end{equation}
+的符号决定。具体说，$L_{ab}(k)\ge0$ 等价于该对跌幅至少为 $M$，严格大于零则表示超过 $M$。按正坐标的集合 $J$ 将 $\mathcal K$ 分为不交的正整数盒，盒外坐标置零。固定其中一个盒。我们分别寻找排除低于门槛的候选和排除新增并列的最小条件族。这两步需要不同的严格性。
+
+\begin{proof}[定理 \ref{thm:geo} 的上界]
+\textbf{保住最低值。} 若 $M=0$，无需额外选行。否则整族 $L_{ab}<0$ 在盒内无整数解。我们使用 Doignon 整数 Helly 定理的奇偶论证\cite{doignon,aliev}。取一个按包含极小的不可行子族，写成 $f_j(x)<b_j$。依次把 $b_j$ 增至满足其余当前严格式的盒内整数点中 $f_j$ 的最小值。这样的点始终存在，因为原子族去掉该式后可行，而其他界只会放宽。当前系统无解，故新界不小于旧界。取严格不等式后仍无解。达到最小值的一点在本式取等，在其余式严格成立，后续放宽仍保留这一性质。
+
+每条保留式得到一个见证点。若两点相同，就会同时要求某式在该点严格成立和取等，故这些点互异。恒为 1 的坐标只贡献一种奇偶性，其余坐标各有两种，因此至多有 $V_J$ 种奇偶向量。若见证点更多，则两个点各坐标奇偶相同，中点仍为盒内整数点。每式在两端均不超界，且至少在一端严格成立，故中点严格满足全部条件，矛盾。取回放宽前的至多 $V_J$ 个原式，对应的时点对就能保证盒内每个候选的回撤至少为 $M$。
+
+\textbf{排除新增并列。} 全族 $L_{ab}\le0$ 在本盒中的整数解恰为全表最优集合 $\mathcal W$ 落入本盒的部分，可能为空。取保持这一整数解集的按包含极小子族。去掉其中任一式均会产生新的整数解。为每条保留式取一个这样的新解，它严格违反本式，却满足其余保留式。因此每条保留式都将自己的见证与其他见证严格分开。若自己的见证是其余见证的凸组合，仿射性会迫使该式在它上面也成立，矛盾。所有见证都处于凸位置，至多需 $H_J$ 对。
+
+合并各盒两步选出的端点，每对至多占两行。第一步保证每个候选的回撤至少为 $M$。原最优者的回撤又不可能因删行上升，所以恰为 $M$。第二步保证每个原非最优者都保留一次严格超过 $M$ 的跌幅。不同候选选出的端点之间即使形成新的交叉比较，它们也属于原表，不会破坏上述结论。对所有盒求和即得上界。
+\end{proof}
+
+\section{仿射约束在同一张报价表中的实现}
+
+上界允许不同候选共用时点。证明下界则必须反过来安排报价，使某一对时点确实不可替代。我们把每个目标不等式放进单独的双行块，并使每一块的最低报价高于前一块的最高报价。这样删掉块内任一时点后，其他块无法补回这次下跌。
+
+\begin{proposition}[逐块实现]\label{prop:realize}
+设 $L_j(k)=c_j+a_j\cdot k$ 为 $N$ 个有理仿射函数，满足 $L_j(w)<0$。存在正整数报价表与统一门槛 $\tau>0$，其中每个函数由一对专用内部行实现，跌幅与 $\tau$ 的比较由 $L_j(k)$ 的符号决定。跨块不产生正回撤。
+\end{proposition}
+\begin{proof}
+我们构造的跌幅比较式在整个持仓空间上都是 $L_j$ 的正倍数。全现金点 $w$ 虽然不属于 $\mathcal K$，但该点的估值恒定，正门槛使比较式严格为负，故这种构造要求 $L_j(w)<0$。若只要求在可行候选上同号，条件还可以放宽。例如取 $w=(1,1)$、$s=1$，则 $k_1-1/2$ 和 $k_1-k_2-1/2$ 在三个可行候选上同号，在全现金点却异号。以下取
+\[
+ W=\sum_i w_i,\qquad P=20(N+2),\qquad
+ U=\max\left\{1,\max_{j,i}\frac{|a_{ji}|}{-L_j(w)}\right\},\qquad
+ \tau=\frac{1}{4WPU}.
+\]
+首末行各列分别取 $P$ 和 $P+N+1$。第 $j$ 块依次放入
+\begin{equation}\label{eq:quotes}
+ p^-_{ji}=P+j,\qquad
+ p^+_{ji}=P+(1-\tau)j+\tau WP\,\frac{a_{ji}}{-L_j(w)} .
+\end{equation}
+因 $\tau j<1/4$ 且末项绝对值至多 $1/4$，每一列跨块严格递增。代入 \eqref{eq:table}，未清分母时有
+\[
+ (1-\tau)X^-_j(k)-X^+_j(k)=\frac{\tau WP}{-L_j(w)}L_j(k).
+\]
+比例系数为正，故三种符号均得到保留。任一候选还持有至少一只股票，因而跨块时它的现金部分不变、股票部分严格上升。统一清分母不改变任何跌幅，删去块内任一行即消去该比较。
+\end{proof}
+
+\begin{proposition}[大小为 $s$ 的支持集]\label{prop:lower}
+可在同一张报价表中对每个 $|J|=s$ 强制保留 $2(H_J+\delta_J)$ 个内部行，且不同 $J$ 的要求互不重叠。
+\end{proposition}
+\begin{proof}
+在正整数盒内取 $H_J$ 个凸位置点组成 $P_J$。另选基准候选 $v_0$。若 $H_J>V_J$，必有两点奇偶向量相同，取其中点为 $v_0$，它是非顶点整数点。若 $H_J=V_J$ 且 $\delta_J=1$，取全部盒角为 $P_J$，在一条 $w_i\ge3$ 的边上取第 $i$ 坐标为 2、其余坐标为 1 的点为 $v_0$。若 $\delta_J=0$，盒内只有角点，任选其一为 $v_0$。
+
+对每个 $v\in P_J\setminus\{v_0\}$，由严格分离取线性函数 $g_v$ 使之在 $P_J\cup\{v_0\}$ 上唯一最大于 $v$。因比较有限，可取有理系数。令有理数 $\epsilon_v>0$ 小于该最大值与其余所有函数值的最小差，置
+\[
+ f_v(x)=g_v(x)-g_v(v)+\epsilon_v,\qquad
+ C_v=1+\max\left\{0,\max_{0\le x_i\le w_i,\ i\in J} f_v(x)\right\}.
+\]
+第二个最大值可在角点取得。每个支持集使用一个基准式和若干排除式
+\begin{equation}\label{eq:sep}
+ L_{J,0}(k)=-\sum_{\ell\notin J}k_\ell,\qquad
+ L_{J,v}(k)=f_v(k_J)-C_v\sum_{\ell\notin J}k_\ell .
+\end{equation}
+只要 $J$ 外至少有一手改为现金，所有这些式子都严格为负。因 $s<n$，全现金点满足这一条件，故可用命题 \ref{prop:realize} 一并实现。
+
+每个候选的支持都包含于某个大小为 $s$ 的集合，在相应基准式上取零，最低回撤至少为 $\tau$。将 $v_0$ 在盒外补零，它只在本组基准式取等，在其余各式均严格为负，因为它的支持恰为 $J$。故最低值恰为 $\tau$，且删去本组基准块任何一行都会降低最低值。
+
+同样补零的 $v\ne v_0$ 只在自己的排除式为正，基准式为零。若删去专用块任一行，它的回撤就会降至至多 $\tau$。此后无论再删哪些行，只要最低值仍为 $\tau$，它就会成为新增的最优者。若其回撤降得更低，则连最低值也无法保住。因此每个排除块同样不可缺少。每组共强制 $1+(H_J-1+\delta_J)=H_J+\delta_J$ 个双行块，退化的单点盒只需基准块。
+\end{proof}
+
+这证明了定理 \ref{thm:geo} 的下界。角点处于凸位置，故 $V_J\le H_J$。若 $J\subseteq I$，补入固定正坐标可知 $H_J\le H_I$。把每个大小至多 $s$ 的支持集归到某个大小为 $s$ 的超集，每个超集至多接收 $2^s$ 个子集。因此上界至多为 $4\cdot2^s\sum_{|J|=s}H_J$，与下界之比至多为 $2^{s+1}$。
+
+\section{从凸位置点数到持仓规模}
+
+式 \eqref{eq:geo} 把删行问题转化成了整数盒中的顶点计数。两列持仓可能相差很大，狭长的矩形还受到短边的限制。各列持仓相同时，主要贡献来自恰好改动 $s$ 列的候选，较小支持集只影响误差项。
+
+\begin{proposition}[两列不等手数]\label{prop:two}
+沿用推论 \ref{cor:scale} 的记号，有 $S/8\le R_2(w)\le32S$。
+\end{proposition}
+\begin{proof}
+上界对每个二元支持集改用含零的闭盒 $[0,u]\times[0,v]$，其中 $u=w_i\le v=w_j$，必要时交换下标。允许重复覆盖小支持集，这样无需另计它们。取至少三个凸位置格点，沿凸包边界行进。平行坐标轴的边至多四条，其余 $m$ 条有向整数边向量互异。横向和纵向总绝对增量分别不超过 $2u,2v$，故 $m\le2\min(u,v)$。若 $m>0$，至少一半边同时满足
+\[
+ |dx|\le 8u/m,\qquad |dy|\le8v/m,
+\]
+因为每个条件至多排除四分之一。这样的双非零整数向量至多有 $4(8u/m)(8v/m)$ 个，故 $m^3\le512uv$。顶点数至多为 $4+8d_{ij}\le12d_{ij}$，一两个点时也成立。再按第 \ref{sec:upper} 节为最低值保留至多四对，每盒至多 $2(4+12d_{ij})\le32d_{ij}$ 行。
+
+下界回到正整数盒。令 $t=\min\{u,(uv)^{1/3}\}$，$a=\lfloor u/t\rfloor$，$b=\lfloor t^2/u\rfloor$。由 $\sqrt u\le t\le u$ 和取整有
+\[
+ ab\ge t/4,\qquad a^2b\le u,\qquad ab^2\le v .
+\]
+在 $1\le p\le a,\ 1\le q\le b$ 中，不互质的向量至多 $ab\sum_{d\ge2}d^{-2}\le3ab/4$ 个，最后一步用首项加积分估计。将至少 $t/16$ 个互质向量按斜率递增排序，从原点依次累加。各步终点均在正整数盒内。在第 $h$ 个斜率和下一斜率之间取有理数 $\eta_h$，末步则取比末斜率大的数。线性函数 $\eta_h x-y$ 到第 $h$ 步为止递增，此后递减，故每个终点都是顶点。命题 \ref{prop:lower} 给出每组至少 $2(t/16)$ 行。
+\end{proof}
+
+\begin{proposition}[等手数的渐近式]\label{prop:equal}
+记 $H_j(B)$ 为 $\{1,\ldots,B\}^j$ 的最大凸位置点数。对固定 $s\ge2$，有
+\begin{equation}\label{eq:order}
+ R_s(\mathbf B)=2\binom ns H_s(B)
+ \left(1+O_s\!\left(B^{-1+2/(s(s+1))}\right)\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+置 $\beta_j=j(j-1)/(j+1)$。由 Andrews 的体积界\cite{andrews}与 Bárány--Larman 的整数球构造\cite{ball}，参见综述\cite{survey}定理 3.1、3.3，得 $H_j(B)=\Theta_j(B^{\beta_j})$。具体地，满维整数多面体体积至多 $B^j$，其顶点数至多为体积的 $(j-1)/(j+1)$ 次幂乘以维数常数。若实际维数为 $d<j$，选出 $d$ 个坐标使投影在仿射包上单射，即可保留格点与顶点，用低维界。零维和一维直接计数。反向在盒内放入以格点为中心、半径 $\lfloor(B-1)/2\rfloor$ 的球，其整数凸包给出所需下界。
+
+当 $j\le s$ 时，$\binom nj/\binom ns\le\binom sj$。于是 \eqref{eq:geo} 的全部小支持集贡献为 $O_s(\binom ns B^{\beta_{s-1}})$，全部角点贡献为 $O_s(\binom ns)$。由 $\beta_s-\beta_{s-1}=1-2/(s(s+1))$ 即得 \eqref{eq:order}，常数与 $n$ 无关。
+
+二维方格的经典渐近式见 Acketa 与 Žunić\cite{acketa}，早期结果亦归于 Thiele\cite{pournin}。为明确边长约定，取 $L=B-1$。所有 $\ell_1$ 长度至多 $q$ 的有向本原整数向量，其条数和总长度分别为
+\[
+ N(q)=4\sum_{h\le q}\varphi(h)\sim\frac{12}{\pi^2}q^2,\qquad
+ P(q)=4\sum_{h\le q}h\varphi(h)\sim\frac{8}{\pi^2}q^3.
+\]
+这里 $\varphi$ 是欧拉函数。第一式来自 $2\sum_{h\le q}\varphi(h)-1=\sum_{d\le q}\mu(d)\lfloor q/d\rfloor^2$ 和 $\sum_{d\ge1}\mu(d)/d^2=6/\pi^2$，其中 $\mu$ 是莫比乌斯函数。第二式由分部求和得到。取满足 $P(q)\le4L$ 的最大整数 $q$。把这些向量按极角依次相加得到闭凸多边形，对称性使其两向宽度均为 $P(q)/4$。反之，任一方格内凸格多边形的有向边方向互异，周长按此范数至多 $4L$，若有 $N(q+1)$ 条边则周长至少 $P(q+1)$。故
+\[
+ N(q)\le H_2(B)<N(q+1),\qquad
+ H_2(B)\sim\frac{12}{(2\pi)^{2/3}}(B-1)^{2/3}.
+\]
+代入 \eqref{eq:order} 即得推论 \ref{cor:scale}。
+\end{proof}
+
+\section{成对贪心算法的行数近似比}\label{sec:greedy}
+
+原最优者需保留一对跌幅 $\ge M$ 的时点，其余候选需保留一对跌幅 $>M$ 的时点。若只保最低值，则全部改用非严格要求。$M=0$ 时非严格要求自动满足。每对 $(a,b)$ 覆盖能由它满足的候选。固定首末，先记下所有已满足的要求。若还有未满足的要求，只对能直接新增覆盖的时点对评分。它们各需新增一行或两行，分母严格为正。普通贪心每步选直接覆盖最多剩余候选的一对。加权贪心按其覆盖数除以新增内部行数选对。两者每次增选后都先记入已选行之间的全部免费比较。
+
+若把每对单独计费且只给直接覆盖记分，普通集合覆盖贪心有 $1+\log K$ 的近似保证\cite{chvatal}。按行计费则属于成对集合覆盖\cite{hs}。Hassin 与 Segev 的引理 3 已为一般系统给出平方根级坏例，他们的贪心把一次增选一行或两行产生的全部新比较计入收益。以下先按行分析直接选对，再证明同一张报价表可使这三种规则同时表现不佳。
+
+\begin{proposition}[上界]\label{prop:upgreedy}
+设保真所需最少内部行数为 $R$，则两种直接选对规则保留的内部行数均满足 $R_g\le4\sqrt{2K}\,R$。
+\end{proposition}
+\begin{proof}
+若 $R=0$，首末已足。若 $R\ge1$，一个最优解连同首末至多提供 $p=\binom{R+2}{2}-1=R(R+3)/2\le2R^2$ 个有用对。首末之间的比较已免费使用，故减一。还剩 $t$ 个候选时，最优解中的这些对仍覆盖全部剩余候选，至少一对覆盖 $\max(1,t/p)$ 个，新增行数不超过二。普通规则的直接覆盖数至少与该对相同，加权规则的单位行覆盖数至少与该对相同。两种情形下，每个新覆盖候选均摊的行数都至多为 $2\min(1,p/t)$，免费交叉比较只会降低均摊。一次覆盖多个候选时，可逐个扣减剩余数，所得上界只会增大。因此
+\[
+ R_g\le2\sum_{t=1}^K\min(1,p/t)
+ \le 2\sqrt p\sum_{t=1}^K t^{-1/2}
+ \le4\sqrt{2K}\,R. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[同表下界]\label{prop:bad}
+任取偶数 $m\ge4$，令 $n=2m$，各列一手，$s=2$，故 $K=1+2m+\binom{2m}{2}$。存在全体候选回撤并列的正整数报价表，不计首末两行，最优解保留 $2m+4$ 行，普通、加权和计入所有新交叉比较的贪心在任意平局规则下均用 $m^2+4$ 行。
+\end{proposition}
+\begin{proof}
+将列等分为 $A,B$ 两组。以下各式在候选上均非正，在全现金点严格为负，等于零即覆盖。两个基准块取 $-\sum_{i\in A}k_i$ 和 $-\sum_{i\in B}k_i$，合起来覆盖全部不跨组的候选。另有 $m$ 个共享峰和 $m$ 个共享谷，每对 $p\in A,q\in B$ 产生
+\[
+ -2+2k_p+2k_q-\sum_i k_i,
+\]
+恰好覆盖跨组候选 $(p,q)$。将 $B$ 分成不交二元组 $\{q,q'\}$，对每个 $p\in A$ 和每个二元组增设一个独立块，取
+\[
+ 2k_p+k_q+k_{q'}-3-\sum_{i\notin\{p,q,q'\}}k_i,
+\]
+恰好覆盖 $(p,q)$ 和 $(p,q')$ 两个候选。
+
+取 $N=3+m^2/2$，$P=20(N+2)$，$\tau=1/(4nP)$，$\rho=\tau nP/(n-2)$。前两个基准块与第 4 至第 $N$ 块按 \eqref{eq:quotes} 实现，因其系数均有 $|a_{ji}|\le-L_j(w)$，可共用此门槛。第三块先放全部峰，再放全部谷。记 $\mathbf1$ 为全一向量，$e_i$ 为单位向量，置
+\[
+ P_p=(P+3)\mathbf1-\frac{2\rho}{1-\tau}e_p,\qquad
+ Q_q=(P+3(1-\tau)-\rho)\mathbf1+2\rho e_q .
+\]
+将一行报价 $p$ 的估值记为 $X(p;k)$，代入剩余手数 $\mathbf1-k$ 和首价现金即得
+\[
+ (1-\tau)X(P_p;k)-X(Q_q;k)
+ =\rho\left(-2+2k_p+2k_q-\sum_i k_i\right).
+\]
+同为峰或同为谷的金额差至多 $2\rho/(1-\tau)<1/4$，而达到门槛需跌至少 $\tau nP=1/4$。各列偏离块中心不足半个单位，跨块严格递增。统一清分母后，所有候选的回撤都是 $\tau$，没有其他有效比较。
+
+每个基准块都有专属的不跨组候选，且即使另一个已选，其新增覆盖仍多于两个，故三种贪心都先选完这两块。随后每个独立块覆盖两个新候选，共享对只覆盖一个。归纳看，已选行只来自完整的独立块和基准块，不能与未选行形成新的有效比较。加入两个时点也只有它们之间的比较可能有用。于是任意平局规则都会选完 $m^2/2$ 个独立块，共留 $m^2+4$ 个内部行。
+
+若选取 $x$ 个共享峰，所选共享谷中有 $y$ 个完整二元组，则至多可省去 $xy$ 个独立块。两个基准块必需，故内部行数至少为
+\[
+ 4+x+2y+m^2-2xy\ \ge\ 4+2m .
+\]
+当 $y=0$ 时显然。当 $y\ge1$ 时，左侧关于 $x$ 的系数为 $1-2y<0$，取 $x=m$ 最小。再取 $y=m/2$ 即得所需下界。两个基准块与全部共享峰谷达到此界。因此比值为 $\Omega(m)=\Omega(\sqrt K)$。相邻偶数 $m$ 所给候选数之比趋于一，故对候选数量的每个充分大的上限，都可选一例使候选数与该上限同阶。结合命题 \ref{prop:upgreedy} 即得定理 \ref{thm:greedy}。
+\end{proof}
+
+\section{数值对照与适用边界}
+
+\subsection{构造与短表}
+
+以整数或有理数计算，检验 $1\le u\le v\le80$ 的 3240 个矩形中的凸链。另取 $s=2,3,4$ 的 10 张构造表，枚举 5844 个候选，逐一实际删去 652 个专属行并复核各自的见证。所用点来自角点、凸链和球面，未要求它们达到每个盒的最大凸位置点数。命题 \ref{prop:bad} 在 $m=4,6,8,12$ 时的贪心与最优内部行数依次为 $20/12,40/16,68/20,148/28$。四例均核对全部候选与时点对，前两例还穷举全部共享行子集，后两例的最优值依证明计数。
+
+另用固定种子 2612262 生成 240 张含 3 至 5 列、4 至 10 行的短表，每列持 1 至 3 手，最多改动两列。报价独立均匀取 993 至 1007 的整数。从零开始编号，序号为 10 的倍数时将各列分别升序排列，余下序号为 7 的倍数时令末行等于首行。逐表枚举保留首末的所有子序列，重算 \eqref{eq:loss}，共有 38 张表存在并列。保留最低值和全并列集合，精确最短、普通贪心、加权贪心及逐候选各取一对峰谷的并集合计分别为 604、643、640、910 个内部行。后三者分别在 205、206、84 张表达到最短。
+
+在同批短表的 2703 个支持集整数盒中，另按第 \ref{sec:upper} 节的证明，逐式删除冗余条件。保住最低值和排除新增并列分别选出 2586、2657 个比较，按盒分别计数。前者逐式放宽并核对见证点的奇偶性，后者核对严格分离，另枚举每个至多九点的小盒的全部子集求最大凸位置点数。合并时点后共保留 843 个内部行，逐表复算均保真。证明中的构造控制的是最坏规模，在具体表上未必给出短的子序列。
+
+\subsection{原始全候选与压缩条件的配对比较}
+
+历史样本采用 BaoStock 五分钟数据与通达信日线归档，来自 2023 年 1 月至 2026 年 10 月间 16 个季度窗口的 80 个指定日期。逐证券日以五分钟栏和日线交叉检查时点、首高低末、量额及样本规定的价格范围，排除名称异常和风险警示。1600 个证券日有 838 个通过，去掉其中 4 个除权息日后余 834 个。每天取全部合格的 4 至 20 只股票，以 09:35 至 15:00 的 48 个同步五分钟末价独立估值。首价指第一个五分钟末价。
+
+只允许改动一列。不等手数取 $w_i=\max\{2,\lfloor10000/p_{0i}\rfloor\}$，对照组每列两手。按日保留不改动及全部逐手候选，两组分别有 12\,277 和 1\,748 个候选。设候选 $k$ 的有效时点对集为 $E_k$。满足它只需从 $E_k$ 中保留一对的两个端点。若 $E_k\subseteq E_\ell$，满足前者即满足后者。压缩时剔除免费条件、合并相同对集并仅保留按包含极小的对集。
+
+这种压缩保留所有可行行集。反过来，在每个保留的对集中各选一对，端点并集再加首末就是可行行集。任意可行解也必含有这样一个并集。因此逐组枚举各选一对，比较并集的大小，就能得到精确最短长度。
+
+两种贪心分别在全候选、仅合并相同要求和仅保留极小要求三种口径上运行。有效对平局按原时点对字典序打破。峰谷并集使用从前向后扫描所得首个最大回撤对，峰值相同取最早者，零回撤不需要另选行。全候选与极小要求两组结果用原报价逐候选重算回撤，另以逐候选的有效对集核验三种口径。表 \ref{tab:real} 只数内部行。
+
+\begin{table}[htbp]
+\centering
+\caption{同一批 80 日在两种持仓与两个目标下的内部行合计}\label{tab:real}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{原始全候选} & \multicolumn{2}{c}{压缩条件} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+持仓 & 目标 & 最短 & 普通 & 加权 & 普通 & 加权 & 峰谷并集 \\
+\midrule
+不等手数 & 最低值 & 188 & 193 & 196 & 196 & 194 & 293 \\
+不等手数 & 值与全并列 & 189 & 193 & 196 & 197 & 195 & 293 \\
+每列两手 & 最低值 & 187 & 200 & 205 & 198 & 195 & 291 \\
+每列两手 & 值与全并列 & 187 & 200 & 205 & 198 & 195 & 291 \\
+\midrule
+合计 & & 751 & 786 & 802 & 789 & 779 & 1168 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+同一批 320 道题中，全候选普通和加权贪心分别有 285 和 275 题达到最短，压缩后分别为 282 和 294 题。按内部行合计，普通贪心由领先 16 行转为多用 10 行。压缩分别改变了两种规则在 29 和 69 题上的选行集合，其中行数改变 17 和 57 题。未满足的候选会给自己的每个有效时点对各计一票。压缩会改变这些票数，进而可能改变后续免费覆盖的范围和新增行成本。
+
+分开两步压缩可以看出排序何时改变。四组共 28\,050 次候选要求中，2218 次无需另选行。其余要求合并相同对集后减少 17\,465 次。此时普通与加权贪心分别用 789 和 801 行，普通仍较短。再去掉 7867 个严格包含其他对集的要求，余下 500 个，行数变成 789 和 779。排序反转出现在第二步。
+
+第二步中，普通贪心四组内部行数的变化依表中次序为 $+2,+2,-2,-2$，合计为零。加权贪心合计少用 22 行。表 \ref{tab:paired} 逐题比较全候选与仅保留极小要求的计分结果。每列两手且保全部并列时，加权贪心在 13 天因压缩而少用行，在 5 天反而多用行。即使精确问题完全相同，去掉被蕴含要求也没有逐题一致的改进方向。
+
+\begin{table}[htbp]
+\centering
+\caption{原始全候选与压缩条件下贪心行数的逐日比较}\label{tab:paired}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{普通贪心} & \multicolumn{3}{c}{加权贪心} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+持仓 & 目标 & 更少 & 相同 & 更多 & 更少 & 相同 & 更多 \\
+\midrule
+不等手数 & 最低值 & 5 & 73 & 2 & 5 & 69 & 6 \\
+不等手数 & 值与全并列 & 5 & 74 & 1 & 5 & 70 & 5 \\
+每列两手 & 最低值 & 0 & 78 & 2 & 5 & 62 & 13 \\
+每列两手 & 值与全并列 & 0 & 78 & 2 & 5 & 62 & 13 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize “更少”表示原始全候选比压缩后少用行，单位为天。}
+\end{table}
+
+四组比较重复使用相同日期，不能当作 320 个独立市场样本。这些报价只用于比较同一输入下不同算法的选行结果，没有模拟账户交易。
+
+% Allow the final subsection to share this page with the conclusion.
+\section{结论与开放问题}
+
+保住最小回撤只要求每个候选仍有一次跌幅达到原门槛。若要恢复完整的最优集合，每个原非最优者还必须留下一次严格越过门槛的跌幅。把这两项要求分开后，整数盒中的奇偶性控制第一项的比较数，凸位置点数控制第二项。各列手数相同时，恰好改动 $s$ 列的候选给出主项，原因是能够在单张报价表中为每个支持集分别实现严格分离。
+
+计算最短子表时，可以先删除重复和被蕴含的要求。按覆盖数打分时，删除这些要求会改变每对时点的得分。历史样本中的排序反转说明，报告贪心结果时还需要列明计分前保留了哪些要求。两种规则的平方根级下界来自一族特制报价，不能据此推断日常样本的误差，也未排除其他算法有更强的保证。
+
+不等手数下，一般界尚未给出每个具体持仓向量的精确最坏行数。若另行限制报价幅度、价格格点数或表长，逐块构造能保留多大规模的下界，也有待确定。历史比较只允许单列改动，多列同时改变时，交叉比较能节省多少行仍需另作检验。
+
+\section*{数据与计算}
+补充材料包含构造、随机短表和去标识的逐候选时点对关系。这些关系保留重复次数，可复算表 \ref{tab:real} 及表 \ref{tab:paired} 的选行结果。原始分时和日线归档未随文分发，独立复核价格筛选及从价格生成关系需同一归档。
+
+\section*{人工智能辅助说明}
+Carbon 参与调整论文结构与表述。OpenAI Codex 参与数学推导、证明与引文核对、计算程序的编写和运行，以及中英文写作与排版。
+
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{bayat} M. Bayat, F. Hooshmand and S. A. MirHassani.
+\href{https://doi.org/10.1111/itor.13588}{Drawdown minimization in asset portfolio selection: MINLP models and efficient cross-entropy algorithm}.
+\emph{International Transactions in Operational Research} \textbf{33} (2026), 1806--1830.
+
+\bibitem{hs} R. Hassin and D. Segev.
+\href{https://doi.org/10.1007/11590156_13}{The set cover with pairs problem}.
+In \emph{FSTTCS 2005}, Lecture Notes in Computer Science \textbf{3821}, Springer (2005), 164--176.
+
+\bibitem{doignon} J.-P. Doignon.
+\href{https://doi.org/10.1007/BF01949705}{Convexity in crystallographic lattices}.
+\emph{Journal of Geometry} \textbf{3} (1973), 71--85.
+
+\bibitem{aliev} I. Aliev, R. Bassett, J. A. De Loera and Q. Louveaux.
+\href{https://doi.org/10.1007/s00493-015-3266-9}{A quantitative Doignon--Bell--Scarf theorem}.
+\emph{Combinatorica} \textbf{37} (2017), 313--332.
+
+\bibitem{andrews} G. E. Andrews.
+\href{https://doi.org/10.1090/S0002-9947-1963-0143105-7}{A lower bound for the volume of strictly convex bodies with many boundary lattice points}.
+\emph{Transactions of the American Mathematical Society} \textbf{106} (1963), 270--279.
+
+\bibitem{ball} I. Bárány and D. G. Larman.
+\href{https://doi.org/10.1007/s002080050217}{The convex hull of the integer points in a large ball}.
+\emph{Mathematische Annalen} \textbf{312} (1998), 167--181.
+
+\bibitem{survey} I. Bárány.
+\href{https://www.renyi.hu/~barany/cikkek/psurveyAMS.pdf}{Extremal problems for convex lattice polytopes: a survey}.
+In \emph{Surveys on Discrete and Computational Geometry}, Contemporary Mathematics \textbf{453}, American Mathematical Society (2008), 87--103.
+
+\bibitem{acketa} D. M. Acketa and J. D. Žunić.
+\href{https://doi.org/10.1016/0097-3165(95)90058-6}{On the maximal number of edges of convex digital polygons included into an $m\times m$-grid}.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{69} (1995), 358--368.
+
+\bibitem{pournin} L. Pournin.
+\href{https://semflajolet.math.cnrs.fr/wp-content/uploads/2022/03/Pournin-slides-IHP.pdf}{Geometric and combinatorial questions on lattice polytopes}.
+Lecture slides, section on vertices, p.~5.
+
+\bibitem{chvatal} V. Chvátal.
+\href{https://doi.org/10.1287/moor.4.3.233}{A greedy heuristic for the set-covering problem}.
+\emph{Mathematics of Operations Research} \textbf{4} (1979), 233--235.
+\end{thebibliography}
+\end{document}

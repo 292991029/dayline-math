@@ -1,0 +1,74 @@
+% The language wrappers select the text. All mathematical displays are shared.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr}
+\ifzh
+  \usepackage{fontspec,xeCJK}
+  \IfFontExistsTF{SimSun}{%
+    \setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}
+    \setCJKsansfont{SimHei}\setCJKmonofont{SimSun}
+  }{%
+    \setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+    \setCJKsansfont{FandolHei-Regular.otf}\setCJKmonofont{FandolFang-Regular.otf}
+  }
+  \long\def\pair#1#2{#2}
+  \linespread{1.18}
+  \setlength{\parindent}{2em}
+  \renewcommand{\abstractname}{摘\quad 要}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \renewcommand{\proofname}{证明}
+  \newcommand{\mscstatement}[2]{\noindent\textbf{2020 数学主题分类}\quad 主分类 #1，次分类 #2\par}
+\else
+  \usepackage{fontspec}
+  \long\def\pair#1#2{#1}
+  \linespread{1.06}
+  \newcommand{\mscstatement}[2]{\noindent\textbf{2020 Mathematics Subject Classification}\quad Primary #1, Secondary #2\par}
+\fi
+\newtheorem{thm}{\pair{Theorem}{定理}}[section]
+\newtheorem{prop}{\pair{Proposition}{命题}}[section]
+\newtheorem{lem}{\pair{Lemma}{引理}}[section]
+\newtheorem{cor}{\pair{Corollary}{推论}}[section]
+\theoremstyle{remark}\newtheorem{rem}{\pair{Remark}{注}}[section]
+\newcommand{\rd}{\mathrm d}\newcommand{\sd}{\,\rd}
+\newcommand{\keywords}[1]{\noindent\textbf{\pair{Keywords}{关键词}}\quad #1\par}
+\newcommand{\data}{\section*{\pair{Data and code}{数据与代码}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\ifsupplement\pair{Supplement}{补充材料}\quad\fi
+  \pair{Projection tests and simultaneous variance bounds}{投影完全可混合性与同时方差限额}}
+\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\printtitle}[1]{\begin{center}\LARGE\bfseries#1\end{center}\thispagestyle{plain}}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={\ifsupplement\pair{Supplement to }{补充材料\space}\fi
+\pair{Complete mixability under projection and simultaneous variance bounds}{投影完全可混合性与同时方差限额}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\push}{_{\#}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\fr}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\val}{\mathcal V}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\providecommand{\bmu}{\boldsymbol{\mu}}
+\providecommand{\bnu}{\boldsymbol{\nu}}
+\providecommand{\cH}{\mathcal H}
+\providecommand{\bS}{\boldsymbol{\Sigma}}
+\raggedbottom

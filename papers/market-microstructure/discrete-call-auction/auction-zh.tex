@@ -1,0 +1,499 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=10pt,footskip=22pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr}
+\usepackage{xeCJK,indentfirst}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}\setCJKsansfont{SimHei}\setCJKmonofont{SimSun}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolSong-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}\setCJKmonofont{FandolFang-Regular.otf}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\renewcommand{\proofname}{证明}
+\linespread{1.12}
+\definecolor{ink}{RGB}{26,60,78}
+\definecolor{link}{RGB}{18,82,112}
+\usepackage[unicode,colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={基于汇总委托快照的离散集合竞价联合量价可达集与双边申报单位分析}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}离散集合竞价的联合量价可达集}
+\fancyhead[R]{\small\color{ink}双边申报单位}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\parskip}{1pt plus 0.5pt}
+\setlength{\belowcaptionskip}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}基于汇总委托快照的离散集合竞价\\联合量价可达集与双边申报单位分析\par}
+\end{center}
+\begin{abstract}
+集合竞价中，成交股数的上界与全场成交价的上界可能来自不同的委托簿，二者相乘会高估一笔买单的最大支出。本文给定同一时点的虚拟价、匹配量、带方向的未匹配量及买卖两侧的总量与均价区间，求旧簿冻结时追加一笔限价单后所有可同时实现的获配量与全场价。固定定价规则后，原价相容性与价矩约束可化为分支内两个独立的整数位置问题。若至少一侧以单股为单位，合法档位为 $[-J,H]$，买入限价为 $k$，则联合可达集的压缩表示及费前成交金额紧界可用 $O((J+H+1)((k+1)^2+H+1))$ 次算术运算求得。对任意双边申报单位，本文给出两端半群检验遗漏的缺口数，利用三维整数盒并集去重计数，并证明满配并列时的整数消元仍然有效。同簿比较还表明，提高申报量可能使获配不变而支出上升。
+\end{abstract}
+\noindent\textbf{关键词}\quad 离散集合竞价，部分识别，联合可达集，双边申报单位，整数规划，整除和
+
+\noindent\textbf{MSC 2020}\quad 90C27, 90C10\qquad\textbf{JEL}\quad D44
+
+\section{引言与问题设定}
+\subsection{为何必须联合求解获配量与成交价}
+一笔买单少成交一股，反而可能多付 9.98 元。考虑一张人工快照。合法价格从 9.00 元至 11.00 元，每档 0.01 元，前收盘价与原虚拟价均为 10.00 元。原匹配量为 2,000 股，原价上有 99 股卖单未匹配。旧买共 2,000 股，均价 10.0010 元，旧卖共 2,099 股，均价 10.0000 元。两均价的绝对误差均不超过 0.00005 元。买方每手 100 股，卖方按股计。追加一笔 2,000 股、限价 10.02 元的买单，排在同价旧买之后。表~\ref{tab:opening} 列出所有可能的量价组合。
+
+\begin{table}[htbp]
+\centering\small
+\caption{同一汇总快照下的全部量价组合。价格与金额均以元计。}
+\label{tab:opening}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+相容的旧买分布（股数 $\times$ 价格） & 获配股数 & 全场价 & 费前成交金额\\
+\midrule
+$1{,}900\times10.00,\quad 100\times10.02$ & 1,999 & 10.02 & 20,029.98\\
+$1{,}800\times10.00,\quad 200\times10.01$ & 2,000 & 10.01 & 20,020.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+旧买全部在原价或更高，20 手相对原价的档位和属于 $[1.9,2.1]$，故只能为 2。表中两行正是 2 的两种分拆。旧卖全部不高于原价，舍入容许其向下偏离的总档数为 0 至 10，因而至少 2,089 股在原价。第一行有 100 股旧买排在限价上，新单只剩 1,999 股可得。第二行在 10.00 元有过多优价买单，在 10.02 元有过多优价卖单，故只能在 10.01 元满配。独立上界的乘积 20,040 元不可达，模型内可达的费前支出上界为 20,029.98 元。
+
+这一现象可以推广。若匹配量、旧买总量和试买量同为 $q=nh$，$n,h\ge2$，每手 $h$ 股，旧卖 $q+h-1$ 股均在原价，旧买档位和按手为 2，限价高两档，则两种结果为 $(q-1,2)$ 与 $(q,1)$。以最小价位为单位记原价为 $p_0$，前一笔金额减去后一笔为 $q-p_0-2$。因此，在 $q>p_0+2$ 时，较小的获配量对应较大的支出。
+
+这个例子提出一个部分识别问题。只凭汇总快照就能排除哪些量价组合？若进一步给出两侧均价，获配量的不确定范围能缩小多少？要回答这两个问题，每一对结果都须由同一本旧簿同时解释原始行情、追加后的清算价和新单的排队位置。
+
+Muni Toke~\cite{muni} 用顺序统计量研究随机委托下的成交价区间，Šmíd 与 Kuběna~\cite{smid} 研究成交价与成交量的分布。Garg 与 Sarswat~\cite{garg} 给出完整委托簿的优先顺位表示。Salek 等~\cite{salek} 刻画额外市价单改变定价的阈值。已知矩条件下求紧界也有一般理论~\cite{bp}。本文不对未观测的委托分布指定概率。先筛选能产生原虚拟价的旧簿，再消去与追加方向相反的档位。部分获配的定价由限价确定，零获配和满配则需另求全场价。满配出现并列时，两个端点的委托量共用同一整数参数，这是保持量价相容的关键。
+
+\subsection{规则、快照与方向}
+以原虚拟价为 0，合法价格为连续整数档 $[-J,H]$，其中 $J,H\ge0$，行情显示的前收为区间内的整数 $d$。两次定价的有效价带相同。原虚拟价为 $p_0$ 个最小价位，$p_0>J$，每档的货币价值为 $\delta>0$。在 $i$ 档，买卖股数 $B_i,A_i$ 分别是正整数申报单位 $u,v$ 的非负整数倍，成交可按整股拆分。同价按时间优先，优价优先于劣价。给定价带内两侧总量 $T_b,T_a$ 及相互独立的整数价矩闭区间 $U=[U^-,U^+]$、$V=[V^-,V^+]$，要求
+\begin{equation}\label{eq:mom}
+ \sum_i B_i=T_b,\quad \sum_i A_i=T_a,\qquad
+ \sum_i i B_i/u\in U,\quad \sum_i i A_i/v\in V.
+\end{equation}
+给定原匹配股数 $Q>0$ 以及原虚拟价上未成交的卖量减买量 $R$，二者均为整数。记 $y_+=\max(y,0)$，以 $\mathbf1$ 表示示性函数，定义
+\begin{equation}\label{eq:cross}
+ D_j=\sum_{i\ge j}B_i,\quad S_j=\sum_{i\le j}A_i,\quad
+ g_j=S_j-D_j,\quad x_j=S_j-D_{j+1}=g_j+B_j .
+\end{equation}
+所有严格优价单均成交，原价上至少一侧全成，故达到原价的买卖量各等于匹配量加上本侧在原价的未匹配量。于是 $D_0=Q+(-R)_+$，$S_0=Q+R_+$。这里 $R=g_0$，一般与 $T_a-T_b$ 不同。例如在表~\ref{tab:opening} 第一行再加 300 股 9.99 元旧买和 50 股 10.03 元旧卖，原价、匹配量和卖余 99 股均不变，两侧总量之差却变为 $-151$ 股。非负档买、负档买、非正档卖、正档卖的单位数分别为
+\[
+ N=D_0/u,\qquad z=(T_b-D_0)/u,\qquad M=S_0/v,\qquad n_{a,+}=(T_a-S_0)/v.
+\]
+四个数均须为非负整数。若 $J=0$ 则 $z=0$，若 $H=0$ 则 $n_{a,+}=0$。这些只是必要条件，原价是否胜出还取决于定价规则。
+
+定价先要求成交量最大、严格优价单全成、同价至少一侧全成，再依次最小化 $|g_j|$ 与 $|j-d|$。仍并列时固定取高或取低。逐档模型允许所有合法档，报价模型只保留有委托的档。前后两次定价使用同一候选口径与同距方向。若规则未知，可对每套固定规则分别计算再取并集。
+
+模型参考深交所交易规则第 3.4.2、3.4.3、5.2.1、10.4 和 10.6 条，以及 Binary 接口规范表 4-13-1 的注 2 和注 3~\cite{szse,binary}。规则中“以上”和“以下”均含本档。接口以买一、卖一揭示虚拟量价，以买二或卖二揭示相应方向的未匹配量。\texttt{x3} 和 \texttt{x4} 描述有效竞价范围内的买卖总量与数量加权均价。本文显式规定绝对差、空档和末级同距的处理方式，不据字段定义推断终端已同步提供全部数据。
+
+冻结旧簿，单独追加一笔排在同价旧买之后的限价单，$0\le k\le H$，$q>0$，$u\mid q$。令 $\mathcal A$ 为所有能产生上述快照的旧簿在追加后给出的 $(F,P)$ 的集合，其中 $F$ 是新单获配股数，$P$ 是全场价的相对档位。即使 $F=0$，原有成交仍可实现，全场价仍有定义。费前成交金额为 $\delta F(p_0+P)$。对限价为 $-k$ 的卖单，要求 $0\le k\le J$、$v\mid q$，施行反射
+\[
+ (J,H,d,R,u,v,T_b,T_a,U,V)
+ \longmapsto (H,J,-d,-R,v,u,T_a,T_b,-V,-U).
+\]
+负区间的上下端互换，同距方向翻转。反射只作用于相对档位，所得价档须先取反，再以原来的 $p_0$ 计算卖出金额。反射保持股数、优先关系和成交量。第~\ref{sec:basic}、\ref{sec:edge} 节先设 $(u,v)=(h,1)$ 或 $(1,h)$，第~\ref{sec:both} 节解除此限制。各档可由多笔申报构成，模型不另限申报笔数或持有人数。
+
+\section{固定总量与价矩时的联合可达集}\label{sec:basic}
+\begin{theorem}[基本模型]\label{thm:main}
+固定候选口径和末级同距方向。若 $\min(u,v)=1$，则 $\mathcal A$ 可精确表示为零获配价格集、满配价格集及若干带同余限制的部分获配区间。无相容旧簿时该集合为空。计算此表示及费前成交金额紧界的算术运算次数与存储量分别为
+\begin{equation}\label{eq:cost}
+ O\!\left((J+H+1)\big((k+1)^2+H+1\big)\right),\qquad O(J+H+1).
+\end{equation}
+\end{theorem}
+运算次数不随总股数和申报量增加。位运算成本与显式列出所有结果的输出成本另计。证明分三步，先筛出能解释原价的旧簿，再确定获配量，最后对零获配与满配单独定价。
+
+\subsection{原价相容性与旧簿投影}
+在价带边界取 $S_{-J-1}=D_{H+1}=0$，于是 $x_{-J-1}=-T_b$，$x_H=T_a$。在档位 $p$，严格高价买量须不超过 $S_p$，严格低价卖量须不超过 $D_p$，即
+\begin{equation}\label{eq:candidate}
+ x_{p-1}\le0\le x_p.
+\end{equation}
+反过来，若式~\eqref{eq:candidate} 成立，按优先序成交 $\min(D_p,S_p)$ 股就满足优价与同价条件。更低价的供给不超过 $S_{p-1}\le\min(D_p,S_p)$，更高价的需求不超过 $D_{p+1}\le\min(D_p,S_p)$，故该量最大。因 $x_j-x_{j-1}=A_j+B_j$，满足条件的整数档从 $x$ 首次非负到首次严格为正。两端均有单，若两端不同，内部全为空档。报价模型仅保留端点。
+
+原价为 0 要求 $x_{-1}=R-A_0\le0$ 且 $x_0=R+B_0\ge0$。先看右侧。若 $x_0>0$，右侧没有竞争价，只需在 0 档至少预留 $b=\max(0,\lfloor -R/u\rfloor+1)$ 个买单位。称此为严格分支，记起档 $t=1$、远端预留量 $w=0$。
+
+若 $x_0=0$，须有 $R\le0$ 且 $u\mid R$。零档买恰为 $b=-R/u$ 个单位，仍有 $Q>0$ 股旧买在正档。首个正报价 $t$ 与原价的差值指标分别是 $A_t$ 和 $-R$，中间空档的指标为 0。若差值相等时 $t$ 胜过 0，令 $\lambda(t)=1$，否则取 0。报价模型要求所有正档单落在 $[t,H]$，并在 $t$ 至少预留
+\begin{equation}\label{eq:reserve}
+ w=\left\lceil\frac{-R+\lambda(t)}{v}\right\rceil
+\end{equation}
+个卖单位。按 $t=1,\ldots,H$ 枚举。首次 $w=0$ 时必有 $R=0$，更远的档均不胜过 0，可把其余取等分支合并，允许起档无单。逐档模型仅检验 $t=1$。此时若 $w>0$，第 1 档为空就会胜过 0。若 $w=0$，则 $R=0$ 且 $d\le0$，右侧没有威胁。若 $H=0$，取等分支不存在。
+
+左侧反射后用同一判据，依次记零档卖预留、负向距离和 $-s$ 档买预留为 $c,s,y$。左侧严格时取 $s=1$、$y=0$、$e=0$，取等时取 $e=s$。报价模型排除 $R=0$ 且左右均取等的情形，此时原价无单。所有预留均不得超过对应段的单位数。
+
+负档买的位置和取遍 $[-J(z-y)-sy,-sz]$。非正档卖中扣去零档预留后，位置和取遍 $[-J(M-c),-e(M-c)]$。这是因为整数闭区间的和仍为整数闭区间。若一段为空，其单位数与位置和都须为零。扣除 $t$ 档预留的卖矩 $tw$ 就得到表~\ref{tab:projection}。每行的可行性等价于 $[n\alpha,nH]\cap[L,W]\ne\varnothing$，且 $n>0$ 时要求 $\alpha\le H$。两行独立，任意满足投影的放置均可补回被消去的订单。
+
+\begin{table}[htbp]
+\centering\small
+\caption{投影后的两行位置问题。右侧严格时取 $\alpha_b=0$，取等时取 $\alpha_b=t$。}
+\label{tab:projection}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+侧别 & 单位数 $n$ & 可放档位 $[\alpha,H]$ & 位置和区间 $[L,W]$\\
+\midrule
+买 & $N-b$ & $[\alpha_b,H]$ & $[U^-+sz,\ U^++J(z-y)+sy]$\\
+卖 & $n_{a,+}-w$ & $[t,H]$ & $[V^-+e(M-c)-tw,\ V^++J(M-c)-tw]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+令 $\beta=R+ub\ge0$、$\rho=vw$。右侧严格时 $\beta>0$，取等时 $\beta=0$。两行可变单位中不高于 $j$ 的个数分别记为 $C_b(j),C_a(j)$。对 $j\ge0$，
+\begin{equation}\label{eq:projection}
+ x_j=\beta+uC_b(j)+vC_a(j)+\rho\mathbf1_{\{t\le j\}}.
+\end{equation}
+
+\subsection{邻档同时可达与获配集合}
+给定一行 $(n,\alpha,H,L,W)$，若有 $i$ 个单位不高于 $p$，位置和的两端为 $i\alpha+(n-i)(p+1)$ 和 $ip+(n-i)H$。与 $[L,W]$ 相交可得 $i$ 取遍 $[l(p),m(p)]$ 的整数，$\alpha\le p<H$ 时
+\begin{equation}\label{eq:count}
+ l(p)=\max\left(0,\left\lceil\frac{n(p+1)-W}{p+1-\alpha}\right\rceil\right),\qquad
+ m(p)=\min\left(n,\left\lfloor\frac{nH-L}{H-p}\right\rfloor\right).
+\end{equation}
+若 $p<\alpha$，区间退化为 $\{0\}$，若 $p\ge H$，退化为 $\{n\}$。
+
+\begin{lemma}[两个阈值的相反极值]\label{lem:joint}
+对 $\alpha\le p\le p'\le H$，存在同一可行放置，其中恰有 $l(p-1)$ 个单位严格低于 $p$，且恰有 $m(p')$ 个单位不高于 $p'$。
+\end{lemma}
+\begin{proof}
+固定两个计数 $i\le j$。三段 $[\alpha,p-1]$、$[p,p']$、$[p'+1,H]$ 分别放 $i,j-i,n-j$ 个单位，空段数量为零。从实现最小 $i$ 的放置出发，增大 $j$ 至其最大值只会降低最小位置和，故下端不超过 $W$。从实现最大 $j$ 的放置出发，减小 $i$ 至其最小值只会提高最大位置和，故上端不低于 $L$。三段位置和无缺口，故两极值同时可达。
+\end{proof}
+在限价及以上的 $D_k$ 股旧买都排在新单之前。若全场价低于 $k$，优价买单全成，故 $S_k\ge D_k+q$。若全场价高于 $k$，不高于限价的卖单须全成，故 $S_k\le D_k$。若全场价等于限价，按优先序扣除前面的旧买。这三种情形都给出 $F=\min(q,(g_k)_+)$。因此 $k=0$ 时 $F=\min(q,R_+)$，而 $k>0$ 时
+\begin{equation}\label{eq:fill}
+ g_k=\beta+uC_b(k-1)+vC_a(k)+\rho\mathbf1_{\{t\le k\}}\ge0.
+\end{equation}
+两计数同取下限、上限分别得 $g_-,g_+$。设单股侧计数宽度为 $w_1$，$h=\max(u,v)$。固定另一侧计数后得到长度为 $w_1$ 的整数区间，左端按 $h$ 递增。并集恰为
+\begin{equation}\label{eq:residue}
+ g_-\le g\le g_+,\qquad (g-g_-)\bmod h\le w_1 .
+\end{equation}
+部分获配 $0<F<q$ 必在限价 $k$ 成交。于是式~\eqref{eq:residue} 与 $[1,q-1]$ 的交集已完成这部分的量价刻画，端点只需用余数向内调整。剩下的两类只需求价格集。
+
+\subsection{追加后的定价与满配并列消元}
+追加后 $x'_j=x_j-q\mathbf1_{\{j<k\}}$，$g'_j=g_j-q\mathbf1_{\{j\le k\}}$。因 $x'_{-1}<0$，新价非负。记 $\ell,r$ 为 $x'_j$ 首次非负和首次严格为正的档。若 $\ell<r$，由式~\eqref{eq:cross} 得端点绝对差分别为 $B'_\ell$ 和 $A_r$。报价模型或相邻端点直接比较二者，再按距离和同距方向裁决。逐档模型若有内档，删去差非零的端点，在剩余闭区间取最接近 $d$ 的整数。
+
+\paragraph{零获配与零档限价。}
+若 $k=0$ 且 $\beta>0$，则 $x'_0>0$，唯一价格为 0，获配量已知。其余零获配只能来自 $\beta=0$ 的分支。此时零档旧买为 $ub$，首个正报价 $r$ 必满足 $r\ge k$，否则式~\eqref{eq:fill} 为正。若 $r=k>0$，零获配的充要条件是该档有旧买而无卖，价格为 $k$。若 $r>k$，候选端点是 $k,r$，差值为 $q+ub\mathbf1_{\{k=0\}}$ 和 $A_r$。
+
+若 $\rho>0$ 则 $r=t$，否则枚举 $r\ge t$。将两行下限提高至 $r$ 后复查可行性，以式~\eqref{eq:count} 算出该档数量区间，并计入预留。若不可能有买则要求卖量为正。有内档的逐档模型只区分右端差是否为零。其余情形中，右端差越大，左端越有利。因此检验可行的最小值和最大值即可。
+
+\paragraph{满配且候选为单点。}
+若 $p<k$，充要条件为 $x_{p-1}<q<x_p$。用引理~\ref{lem:joint} 在两行同时取前一项最小和后一项最大即可。若 $p=0$，左式自动成立。阈值低于行起档时对应计数恒为零。若 $p=k>0$，条件为 $x_{k-1}<q\le g_k$，因为后一式保证 $x'_k=x_k\ge q>0$。两式共用同一买计数 $i=C_b(k-1)$，卖侧可同时取反向极值。故在买计数区间检验是否存在整数 $i$ 使
+\begin{equation}\label{eq:singleton}
+ \beta+ui+v l_a(k-1)+\rho\mathbf1_{\{t<k\}}<q
+ \le\beta+ui+v m_a(k)+\rho\mathbf1_{\{t\le k\}} .
+\end{equation}
+
+\paragraph{满配且候选有两个不同端点。}
+只需枚举 $0\le\ell<r\le k$。事实上，满配要求 $g_k\ge q$，故 $x'_k>0$。此时 $x_\ell=q$ 且 $(\ell,r)$ 为空档。右侧取等时 $\ell<t$ 会使 $x_\ell=0$，故可排除。所有预留正档卖量均在 $\ell$ 或其左侧。令 $i_b,i_a$ 表示两行在左段的单位数，须有
+\begin{equation}\label{eq:linear}
+ u i_b+v i_a=K,\qquad K=q-\beta-\rho.
+\end{equation}
+反过来，若两端均有单，空档与式~\eqref{eq:linear} 保证 $x'_{\ell-1}<0=x'_\ell=x'_{r-1}<x'_r$。当 $r=k$ 时 $g_k=x_{k-1}+A_k\ge q$。当 $r<k$ 时优价全成，故均满配。若 $K<0$ 则无解。否则 $v=1$ 时取 $(i_b,i_a)=(z_*,K-uz_*)$，$v>1$ 时取 $(K-vz_*,z_*)$，只剩一个整数参数 $z_*$。
+
+枚举 $B_\ell>0$ 与 $A_r>0$ 的四种真假组合。若 $\ell>0$ 且左端无买，在未由预留覆盖时另留一个卖单位在 $\ell$。若 $\ell=0$ 且无买，由 $x_0=q>0$ 及 $x_{-1}\le0$ 知已有卖。右端无卖且 $r<k$ 时，在 $r$ 留一个买单位。$r=k$ 时新单提供报价。每次留位同时扣除相应计数及矩。余下每行有 $i$ 个单位在 $[\alpha,\ell]$，$j$ 个在 $[r,H]$。二者都是 $z_*$ 的整数仿射式，须非负，且 $\alpha>\ell$ 时 $i=0$。沿用 $[L,W]$ 表示扣减后的矩区间。先检查
+\[
+ C=\alpha i+rj\le W,\qquad D=\ell i+Hj\ge L.
+\]
+设买行有 $m$ 个可变单位恰在 $\ell$，卖行有 $n$ 个恰在 $r$。固定 $m$ 时买矩范围为 $[C+(\ell-\alpha)m,D-i+m]$，固定 $n$ 时卖矩范围为 $[C+j-n,D-(H-r)n]$，其中各符号取自本行。由相交条件分别得到
+\begin{equation}\label{eq:edges}
+ \begin{aligned}
+ \max(0,L-D+i)&\le m\le\min\left(i,\left\lfloor\frac{W-C}{\ell-\alpha}\right\rfloor\right)
+ &&(\alpha<\ell),\\
+ \max(0,C+j-W)&\le n\le\min\left(j,\left\lfloor\frac{D-L}{H-r}\right\rfloor\right)
+ &&(r<H).
+ \end{aligned}
+\end{equation}
+若 $\alpha\ge\ell$ 则 $m=i$，若 $r=H$ 则 $n=j$。令 $b_*=ub\mathbf1_{\{\ell=0\}}$，按先前枚举的情形，分别限定 $um+b_*$ 和 $vn$ 为正或为零。固定 $z_*$ 时，两侧独立，式~\eqref{eq:edges} 内每个整数均可实现。
+
+各下界项是整数仿射式 $L_*(z_*)$，各上界项形如 $\lfloor A(z_*)/c_*\rfloor$，$c_*>0$。两者相容等价于 $c_*L_*(z_*)\le A(z_*)$。逐档且有内档时，正零条件已决定价格。否则，令 $\lambda$ 表示差值相等时左端是否落败。左端能胜当且仅当能有 $um+b_*+\lambda\le vn$，即对每个买下界项，所有卖上界项均至少为
+\begin{equation}\label{eq:ceil}
+ \left\lceil\frac{uL_*(z_*)+b_*+\lambda}{v}\right\rceil .
+\end{equation}
+分子斜率必被 $v$ 整除。若 $v=1$，整除性显然。若 $v>1$，买行两段计数的斜率是 $\pm v$，下界项由这些计数作整数线性组合再加常数而成。故上取整只作用于常数项。右端胜出时对称处理，分子中固定量改为 $-b_*$，并反转同差优先方向。每个判据最终只需在同一个 $z_*$ 上求常数个整数区间的交。
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+任意相容旧簿通过原价检验，且必落入部分、零或满配三类之一。反之，每个通过判据的结果都有共同的整数计数见证。按各段的完整矩区间放置，再补回投影删去的单位，就得到同时解释原价和追加结果的旧簿。金额极值在零、部分获配的两个可达端点乘限价、满配的两个可达端价乘 $q$ 之间比较，略去空类。
+
+若 $R\ne0$，至多一侧取等。若 $R=0$，至多一侧朝向前收，另一侧的取等检验无需逐档预留。故分支共 $O(J+H+1)$ 个。每支检查 $O((k+1)^2)$ 对满配端点及至多 $H$ 个零获配首档，每次只需常数次运算。按分支保存部分获配区间，以布尔数组记录两张价格表，即得式~\eqref{eq:cost}。
+\end{proof}
+
+\section{规则口径、舍入误差与边界性质}\label{sec:edge}
+\subsection{同距裁决的作用范围}
+规则第 3.4.3 条在开盘竞价中比较与前收的距离，但该条本身没有继续指定严格同距时的方向~\cite{szse}。考虑报价模型中 $R=0$ 的一类分支。原价与前收相距 $d_0>0$ 档。原价与朝向前收的首个报价是仅有的两个候选，且两者差值指标均为零。设在这类分支中，该报价与原价的距离最大可达 $D$。若实际间距为 $t$，原价至少不劣要求 $d_0\le |t-d_0|$，即 $t\ge 2d_0$。表~\ref{tab:tie} 给出原价可入选的门槛，其中高低按物理价格判断。
+
+\begin{table}[htbp]
+\centering\small
+\caption{两个差值均为零的报价端点。各列按原虚拟价相对前收的位置区分。}
+\label{tab:tie}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+末级同距处理 & 低于前收 & 高于前收\\
+\midrule
+并列者均可入选 & $D\ge2d_0$ & $D\ge2d_0$\\
+固定取高 & $D>2d_0$ & $D\ge2d_0$\\
+固定取低 & $D\ge2d_0$ & $D>2d_0$\\
+另取中点 & $D>2d_0$ & $D>2d_0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+中点规则会引入无报价的新价，不能一般地靠改变不等号处理。例如前收 10.00 元，买卖各 100 股分别在 11.00 和 9.00 元，逐档模型与中点规则选 10.00 元，报价模型只能选两端。另有两条单向蕴含。若 $R\ne0$，由式~\eqref{eq:candidate} 原价必有单，删去空档不影响其胜出，故逐档相容蕴含报价相容。若 $R=d=0$，原价的差值与距离均为零，任何满足原摘要的平衡簿都能由逐档模型解释。
+
+在价带端点，取等分支可能完全消失。若 $H=0$，则 $x_0=T_a>0$，唯一允许的试买限价为 $k=0$。追加后 $x'_{-1}<0<x'_0$，因此 $P=0$，$F=\min(q,R_+)$。若 $J=0$，则 $x_{-1}=-T_b<0$，左侧无需比较。特别地，$J=H=0$ 时，一切旧单都在原价，两个价矩区间都须包含零。
+
+\begin{proposition}[单笔追加不连续触发末级同距]\label{prop:tie}
+前收为整数档、候选口径固定，在不低于原价处追加一笔正量买单，或在不高于原价处追加一笔正量卖单，原定价与追加定价不可能都需要末级同距裁决。
+\end{proposition}
+\begin{proof}
+逐档模型中相邻档不可能距整数前收相等。若有内档，删去差非零的端点后，剩余整数区间到前收的最近点唯一。故只需考虑报价模型。设原并列端点为 $\ell<r$，则 $d=(\ell+r)/2$，$x_j=0$ 对 $\ell\le j<r$ 成立。追加买单时 $k\ge\ell$。若 $k=\ell$，左端差的绝对值严格增加，右端不变。若 $\ell<k<r$，新端点为 $k,r$，中点已改变。若 $k\ge r$，则 $j<r$ 时 $x'_j<0$，候选均高于前收。卖单同理。
+\end{proof}
+
+\subsection{均价精度与卖单反射}
+取买单位为一手，令 $n=T_b/h$，买均价相对原价为 $x$ 档，绝对误差半宽为 $\varepsilon$，$\eta=\varepsilon/\delta$。在闭区间约定下，买矩的允许区间为
+\[
+ U=\big[\lceil n(x-\eta)\rceil,\ \lfloor n(x+\eta)\rfloor\big].
+\]
+总量本身不能决定均价约束何时失效。取 $H\ge1$，$d=R=0$，$T_b=T_a=Q=hn$，旧卖全在 0。若 $x=0$ 且 $\eta=1/2$，旧买档位和至多 $\lfloor n/2\rfloor$，至少 $\lceil n/2\rceil$ 手在 0。任意 $n\ge1$ 下，限价 1 档试买一手均满配。去掉均价约束，把旧买全放在 1 即可零获配。
+
+若改为 $x=H$，以 $1\le k\le H$ 试买 $m$ 手，每把一手从 $H$ 移到 $k-1$ 或更低，至少损失 $H-k+1$ 个档位。恰放在 $k-1$ 可取等，其余全在 $H$，故获配上界为
+\[
+ h\min\left(m,n,\left\lfloor\frac{n\eta}{H-k+1}\right\rfloor\right).
+\]
+它等于无均价约束的上界当且仅当 $n\eta\ge\min(m,n)(H-k+1)$。例如 $H=100$，$k=m=1$，每档 0.01 元，半宽为 0.005 和 0.00005 元时，临界量分别为 200 和 20,000 手。若误差左端点开放，等号改为严格不等号。
+
+普通深市主板例中，买入按百股申报，不足百股的余额应一次性申报卖出~\cite{szse,residual}。允许多名持有人各自一次处置合法余股，可以用单股刻画汇总卖量。反射仍须保留旧买整手约束。取 $J=H=h=100$，$d=0$，$Q=50$，$R=-50$，$T_b=300$，$T_a=50$，两矩精确为 $-6,-5000$。旧卖全在 $-100$，原价必有一手买。另两手只能在 $(-5,-1)$、$(-4,-2)$ 或 $(-3,-3)$。假设另有持有人在 $-2$ 一次申报卖出全部 73 股余股，依次得到 $(73,-1)$、$(73,-2)$、$(50,-2)$。从 51 到 72 股都不可达。
+
+\section{双边任意整数申报单位}\label{sec:both}
+现在 $u,v$ 为任意正整数。原价筛选和投影只分别用到本侧单位，故仍成立。对 $k>0$，令 $i$ 为旧买在 $[0,k-1]$ 的总单位数，$j$ 为旧卖在 $[1,k]$ 的总单位数，均含预留。每支的 $(i,j)$ 独立取遍整数矩形。截断前的股数及获配量为
+\begin{equation}\label{eq:grid}
+ G=R+ui+vj\ge0,\qquad F=\min(q,G).
+\end{equation}
+各分支共用偏移 $R$。限价为零时，获配仍是 $\min(q,R_+)$。
+
+\subsection{单分支的有限计数缺口}
+以 $g=\gcd(u,v)$ 记最大公约数。以下另用 $a=u/g$、$b=v/g$ 表示约化步长，不再用 $b$ 表示零档预留。设两个计数区间分别含 $m,n$ 个整数。从 $G$ 减去分支最小值，再除以 $g$，得到
+\[
+ W=\{ai+bj:0\le i<m,\ 0\le j<n\},\quad
+ L=a(m-1)+b(n-1),\quad
+ \mathcal S=\{ai+bj:i,j\ge0\},
+\]
+其中 $i,j$ 取整数。有限和集与两端不可表数的关系见 Granville 与 Walker~\cite{gw} 关于同一集合反复相加的结构定理。当 $m=n=N+1$ 时，$W$ 恰为 $\{0,a,b,a+b\}$ 的 $N$ 重和集。这里两条边长可独立变化，以下计数对任意正整数 $m,n$ 成立。
+
+\begin{theorem}[基数与两端检验的误报数]\label{thm:gaps}
+截断前，不同值的个数、两端均可表但有限计数不可达的值数分别为
+\begin{align}
+ |W|&=mn-(m-b)_+(n-a)_+,\label{eq:card}\\
+ \big|(\mathcal S\cap(L-\mathcal S))\setminus W\big|
+ &=\max\{0,-(m-b)(n-a)\}.\label{eq:holes}
+\end{align}
+步长格内共有 $L+1-|W|$ 个缺口。两端检验精确当且仅当 $(m-b)(n-a)\ge0$。
+\end{theorem}
+\begin{proof}
+同值的两种表示相差 $(b,-a)$ 的整数倍。对每个值只保留 $i$ 最小的表示，被删的点恰好能向 $(i-b,j+a)$ 移动一步，即 $i\ge b$ 且 $j<n-a$。计数得到式~\eqref{eq:card}。
+
+为证式~\eqref{eq:holes}，把任一整数唯一地写为
+\begin{equation}\label{eq:decomp}
+ s=ax+by+ab h',\qquad 0\le x<b,\quad 0\le y<a,\quad h'\in\mathbb Z .
+\end{equation}
+分别模 $b,a$ 确定 $x,y$，模数为 1 时余数取 0。由互素性，余量是 $ab$ 的倍数。记
+\[
+ P_x=\left\lfloor\frac{m-1-x}{b}\right\rfloor,\qquad
+ T_y=\left\lfloor\frac{n-1-y}{a}\right\rfloor .
+\]
+令 $i=x+bp,\ j=y+at$。无限量可表等价于 $h'\ge0$。对 $m-1-x,n-1-y$ 分别作带余除法，$L-s$ 的第三坐标为 $P_x+T_y-h'$，故两端通过等价于 $0\le h'\le P_x+T_y$。有限实现还须
+\[
+ 0\le p\le P_x,\qquad 0\le t\le T_y,\qquad p+t=h'.
+\]
+两上限均非负时，区间和覆盖所有通过的 $h'$。若 $P_x<0$，则 $P_x=-1$，共 $(b-m)_+$ 个 $x$。对每个 $y$ 多报 $(T_y)_+$ 个值。对 $y$ 求和为 $(n-a)_+$，因为它恰数出 $0\le j<n$ 中除以 $a$ 的商至少为 1 的整数。另一侧对称。两上限同时为负时没有通过值，故两类误报不重叠。总数为
+\[
+ (b-m)_+(n-a)_+ +(a-n)_+(m-b)_+=\max\{0,-(m-b)(n-a)\}.
+ \qedhere
+\]
+\end{proof}
+
+例如取 $(J,H)=(1,2)$，$d=0$，$(u,v)=(3,4)$，$(Q,R)=(30,2)$，$(T_b,T_a)=(30,36)$，精确矩为 $(10,1)$。试买 24 股，限价为 1。十个买单位在 0、1、2 档的分布为 $(i,10-2i,i)$，$0\le i\le5$。唯一正档卖单位可在 1 或 2，八个非正档卖单位相应全在 0，或有一个在 $-1$、其余在 0。十二本旧簿均有唯一原价 0。令 $j$ 为 1 档卖单位数，则 $F=2+3i+4j$，$j=0,1$，均为部分获配。10 与 13 到两端 2 和 21 的距离分别为 8 与 11，均可由 3 和 4 凑出，却都需至少两个可移动卖单位。式~\eqref{eq:holes} 恰给出 $(6-4)(3-2)=2$ 个误报。
+
+\subsection{多分支去重前缀计数与满配并列}
+不同分支的矩形可能重叠，其并集又可能缺角。例如 $J=H=3$，$d=-1$，$(u,v)=(3,2)$，$(Q,R)=(6,2)$，$(T_b,T_a)=(9,10)$，精确矩为 $(-1,-6)$。报价模型下以限价 2 试买 12 股。由式~\eqref{eq:reserve} 和表~\ref{tab:projection} 得到矩形 $\{2\}\times\{0,1\}$ 与 $\{1,2\}\times\{0\}$，分别产生 $\{8,10\}$ 与 $\{5,8\}$。直接相加会重复计入 8，取外接矩形又会多报 7。
+
+\begin{proposition}[不同股数的前缀计数]\label{prop:count}
+给定 $B\ge1$ 个同偏移、同步长的非空计数矩形，设下述切分在去重前生成 $M_0\le9B$ 个盒。对 $N(t)=|\{G:G\le t\}|$，可用 $O(M_0)$ 额外空间建立索引。按散列表平均操作计，预处理和单次查询的算术复杂度分别为
+\begin{align*}
+ &O\!\left(B\log(u+v+1)+M_0^2\log(M_0+2)\right),\\
+ &O\!\left(M_0\big(\log(M_0+2)+\log(u+v+1)\big)\right).
+\end{align*}
+\end{proposition}
+\begin{proof}
+对各个矩形 $[i_0,i_1]\times[j_0,j_1]$ 使用真实计数。置 $i=x+bp$，$j=y+at'$，$h'=p+t'$，$\ell_0=ub=va$。则
+\[
+ G=R+ux+vy+\ell_0 h',\qquad
+ \left\lceil\frac{i_0-x}{b}\right\rceil\le p\le
+ \left\lfloor\frac{i_1-x}{b}\right\rfloor .
+\]
+在 $0\le x<b$ 上，商的两端只在 $i_0\bmod b$ 和 $(i_1+1)\bmod b$ 处分段，至多三段。对 $y$ 同理。每一段对上，商区间之和覆盖完整的 $h'$ 区间。每个矩形因此变成至多九个整数盒，式~\eqref{eq:decomp} 保证不同三元组对应不同股数。
+
+把盒转为半开整数区间，沿 $h'$ 的全部端点分层。每层用横向扫描及纵向区间树算出矩形并集面积，乘层高并累加。坐标为整数，半开矩形的面积正好等于格点数。分层数为 $O(M_0)$，每层重建扫描耗费 $O(M_0\log(M_0+2))$，只需保留累计值及当前截面。再计入每个矩形计算最大公约数的成本即得预处理界。
+
+查询时令 $z_0=\lfloor(t-R)/\ell_0\rfloor$。因 $0\le ux+vy<2\ell_0$，所有 $h'\le z_0-2$ 的层全取，$h'>z_0$ 的层全舍。只剩 $h'=z_0-1,z_0$ 两个截面，须在 $ux+vy\le c$ 下计数，$c=t-R-\ell_0 h'$。一次扫描中，在每个活跃集合不变的横段 $[x_0,x_1)$ 令
+\[
+ y_0=1+\left\lfloor\frac{c-u(x_1-1)}{v}\right\rfloor,\qquad
+ y_1=1+\left\lfloor\frac{c-ux_0}{v}\right\rfloor.
+\]
+对活跃的 $y<y_0$，整段均合格，以纵向前缀并长一次计入。对 $y\ge y_1$，整段不合格。在 $[y_0,y_1)$ 内，每个活跃 $y$ 贡献 $1+\lfloor(c-ux_0-vy)/u\rfloor$ 个格点。按纵向端点分割后，对每个被覆盖的子段逆序求和，即为经典欧几里得整除和~\cite{floor}。具体地，令 $T(n,m,A,B)=\sum_{i=0}^{n-1}\lfloor(Ai+B)/m\rfloor$。先提出 $A,B$ 除以 $m$ 的商，剩下 $0\le A,B<m$。若 $An+B=m n'+B'$ 且 $0\le B'<m$，交换格点计数次序得
+\[
+ T(n,m,A,B)=T(n',A,m,B')\quad(n'>0).
+\]
+若 $n'=0$ 则和为零。每步交换并取余，故耗费 $O(\log(u+v+1))$ 次运算。随 $x$ 增大，下一横段的 $y_1$ 不超过上一横段的 $y_0$。因此所有需细查的纵向区间互不相交，穿过的纵向分割点总数为 $O(M_0)$。每段覆盖判定及前缀查询只需对数时间，合并即得查询界。
+\end{proof}
+
+当 $k>0$ 且存在可行分支时，截断后不同获配量的个数是 $N(q-1)+\mathbf1_{\{\max G\ge q\}}$。若每个可达的零获配或满配量有多个可能价格，再加各自的价格数减一，即得量价对数。按序号取值可在数量域二分，须另计搜索次数。以此求部分获配的最小值和最大值，就能沿用定理~\ref{thm:main} 的金额比较。
+
+\begin{proposition}[双边满配的整数消元]\label{prop:bilat}
+对任意正整数 $u,v$，联合可达集的压缩表示可在
+\[
+ O\!\left((J+H+1)\big((k+1)^2\log(u+v+1)+H+1\big)\right)
+\]
+次算术运算内构造。此界不含可选的前缀计数索引及按序号取值。
+\end{proposition}
+\begin{proof}
+部分获配保留式~\eqref{eq:grid} 的矩形，零获配与满配单点沿用前述判据。对式~\eqref{eq:linear}，若 $K<0$ 或 $g\nmid K$ 则无解。否则令
+\[
+ i_*=(K/g)a^{-1}\bmod b,\qquad j_*=(K-ui_*)/v,
+\]
+其中 $b=1$ 时取 $i_*=0$，其余取最小非负余数。若 $j_*<0$ 则无非负解。否则全部非负解为
+\[
+ i_b=i_*+bz_*,\qquad i_a=j_*-az_*,\qquad 0\le z_*\le\lfloor j_*/a\rfloor .
+\]
+买侧各下界斜率均为 $b$ 的倍数，乘 $u$ 后被 $v$ 整除，因为 $ub=va$。卖侧同理。故式~\eqref{eq:ceil} 仍是整数仿射式，每对端点只增加一次最大公约数及模逆成本。由式~\eqref{eq:cost} 的分支计数得证。
+\end{proof}
+
+\section{同一旧簿上的增量申报}\label{sec:same}
+固定同一旧簿和同一限价档 $k\ge0$。从这本簿分别出发，追加两笔替代性买单中的一笔，数量为 $0<q_1<q_2$，且 $u\mid q_1$、$u\mid q_2$。本节以最小价位为单位写绝对限价 $K_0=p_0+k$、成交价 $p_i=p_0+P_i$ 和费前支出 $C_i=F_i p_i$。
+
+\begin{proposition}[同簿增量获配与支出]\label{prop:same}
+精确的成对获配集与增量获配集均可由大单的可达获配集通过下式映射得到
+\begin{equation}\label{eq:same}
+ (F_1,F_2)=(\min(q_1,F_2),F_2),\qquad F_2-F_1=(F_2-q_1)_+ .
+\end{equation}
+若 $F_2>0$，则 $p_0\le p_1\le p_2\le K_0$ 且
+\begin{equation}\label{eq:spend}
+ p_0(F_2-F_1)\le C_2-C_1\le K_0(F_2-F_1)+q_1(K_0-p_0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+逐本旧簿都有 $F_i=\min(q_i,(S_k-D_k)_+)$，消去公共项即得式~\eqref{eq:same}。每一本能实现大单获配的旧簿同时见证相应的小单获配。若小单部分获配，大单也部分获配且两者都按限价成交。若仅大单部分获配，其价格为限价。对任一满配价格 $p$，用绝对价下标表示旧簿累计量，有
+\[
+ S_{<p}-D_{\ge p}\le q\le S_{\le p}-D_{>p}.
+\]
+左式由严格低价卖单全成得到，右式由新单及严格优价买单全成得到。原价满足 $q=0$ 时的不等式。较低价的右端不超过较高价的左端，故更大的 $q$ 不能选更低的满配价格。结合部分获配情形得到价格次序。将其代入 $C_2-C_1=p_2(F_2-F_1)+F_1(p_2-p_1)$ 即得式~\eqref{eq:spend}。
+\end{proof}
+
+若 $F_2<q_1$，支出增量必为零。若 $F_2=q_1$，已获配部分可能重定价。例如前收与原价为 10.00 元，旧买 100 股在 10.01 元，旧卖 200 股在 10.00 元。限价 10.01 元试买 100 和 200 股，均获配 100 股，全场价从 10.00 升至 10.01 元，支出多 1 元。
+
+另取前收与原价均为 10.00 元，档宽 0.01 元，最高价至少为 10.04 元。$Q=400$，$R=99$，$T_b=400$，$T_a=499$，两侧均价精确为 10.01 和 10.00 元。旧卖全在原价，四手旧买的非负档位和为 4。表~\ref{tab:increments} 列出五种分拆。增量支出集为 $\{0,992.99,1000\}$ 元。独立相减得 $3000-990.99=2009.01$ 元，两个端点需要不同的旧簿。式~\eqref{eq:spend} 给出普遍界，对具体快照可能不紧。
+
+\begin{table}[htbp]
+\centering\small
+\caption{同簿替代性买单，限价 10.01 元。中间两列列出获配股数与价格。}
+\label{tab:increments}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+旧买各手的档位 & 试买 200 股 & 试买 300 股 & 支出增量（元）\\
+\midrule
+$1,1,1,1$ & $99\times10.01$ & $99\times10.01$ & 0\\
+$0,1,1,2$ & $199\times10.01$ & $199\times10.01$ & 0\\
+$0,0,2,2$ & $200\times10.00$ & $299\times10.01$ & 992.99\\
+$0,0,1,3$ & $200\times10.00$ & $299\times10.01$ & 992.99\\
+$0,0,0,4$ & $200\times10.00$ & $300\times10.00$ & 1,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{合成委托簿上的数值检验}\label{sec:check}
+定理的证明不依赖数值枚举。为检验实现，第一种方法在有限网格中枚举各档的整数单位数，按数量与精确或分箱后的价矩归组，再逐股配对、逐档比较，并在同一规则下重算原价和追加价。第二种方法把买价降序排列为 $b_i$，卖价升序排列为 $a_i$，令 $M_*=\max\{i:b_i\ge a_i\}$。这里只对正匹配量的簿使用下式。前 $M_*$ 对必须能成交，下一股不能严格优于定价，故候选区间为
+\[
+ \max(a_{M_*},b_{M_*+1})\le p\le\min(b_{M_*},a_{M_*+1}),
+\]
+若某侧已无下一股，便去掉对应的边界项。以新单的优先序号段与前 $M_*$ 股的交集重算获配量。表~\ref{tab:checks} 的所有对照均一致。基本模型扩展组包含 1,788 本旧簿和 132,288 组对照构成的子样本。扩展组中共有 14,438 组获配范围含缺口。顺序检验含 503 张合成快照，原定价与追加定价分别出现末级同距 1,537 和 949 次，两次均出现的记录为零。同簿组中有 2,633 次获配不变而支出增加。分组会复用旧簿，不能据此估计市场频率。
+
+\begin{table}[htbp]
+\centering\small
+\caption{合成旧簿上的实现检验。候选簿计数在原价筛选之前，最后一行按队列对计。}
+\label{tab:checks}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+检验 & 旧簿数 & 对照组数 & 比较对象\\
+\midrule
+基本模型扩展组 & 41,408 & 457,280 & 联合集合与金额界\\
+独立顺序统计量 & 284,878 & 17,478 & 联合集合、金额界及同距\\
+双边单位 & 3,289 & 183,344 & 联合集合、计数及金额界\\
+同簿增量 & 1,015 & 62,316 & 成对数量与支出界\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+另以 28,224 组步长和计数核对式~\eqref{eq:card}、\eqref{eq:holes}，以 3,500 组随机矩形并集检验前缀计数，并核对 $10^{18}$ 量级的整数算例。表~\ref{tab:opening} 中允许的卖矩给出 0 至 10 的全部整数分拆，共 139 种卖簿。与两种买簿组合，逐一重算的 278 本旧簿在两种候选口径下均只产生表中两对结果。
+
+\section*{结论与适用范围}
+汇总快照通常不能重建唯一委托簿，却可能确定一笔假设申报的全部可行量价组合。表~\ref{tab:opening} 的快照若只保留两侧总量及原虚拟行情，令旧买全在限价或全在原价、旧卖全在原价，可分别达到 99 股和 2,000 股。由 $g_k\ge R$ 和申报量上限可知两端均紧。加入两侧均价后只剩 1,999 股与 2,000 股，极差缩小 1,900 股。若按申报单位离散放置，中间的股数还可能不可达，因此区间宽度与可达值个数回答的是不同问题。
+
+这项比较衡量给定快照下均价提供的额外信息。本文只用合成委托簿，输入程序的七条测试记录也均为合成数据。若将同样的方法用于历史开盘集合竞价，必须核实价带、委托状态、数量单位和均价舍入，并区分 09:15 至 09:25 期间的虚拟行情与终局成交~\cite{szse}。时间字符串相同不足以证明同一事件状态。缺失字段不能按零处理。没有相容旧簿时，数据与模型至少有一项假设不成立，不能由此报告零获配。
+
+模型要求原匹配量为正。旧簿冻结排除了撤单、新增竞争申报与队列变化，费前金额不含费用、税费及滑点。因此可达集不提供实际获配保证，也不估计策略收益。对两个同簿替代性申报，式~\eqref{eq:same} 已给出精确的增量获配集。如何在不枚举旧簿的条件下同样求出增量支出集，仍待解决。
+
+\section*{数据、代码与人工智能使用声明}
+配套代码包括离线算法、合成样本生成程序与独立对照程序。OpenAI Codex 参与数学推导、代码编写与检验、双语撰写及排版。
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{muni}
+I.~Muni Toke.
+\href{https://doi.org/10.1142/S238262661550001X}{Exact and asymptotic solutions of the call auction problem}.
+\emph{Market Microstructure and Liquidity} 1(1), 1550001 (2015).
+\href{https://arxiv.org/abs/1407.4512v2}{arXiv:1407.4512v2}, Lemma~1.
+
+\bibitem{smid}
+M.~Šmíd and A.~A.~Kuběna.
+\href{https://doi.org/10.1080/14697688.2026.2636565}{Distribution of price and volume in a call auction}.
+\emph{Quantitative Finance} 26(4), 525--540 (2026).
+
+\bibitem{garg}
+M.~Garg and S.~Sarswat.
+\href{https://doi.org/10.4230/LIPIcs.AFT.2025.25}{The Exchange Problem}.
+\emph{Advances in Financial Technologies}, LIPIcs 354, 25:1--25:19 (2025).
+Definition~14 and Lemma~15.
+
+\bibitem{salek}
+M.~Salek, D.~Challet and I.~Muni Toke.
+\href{https://arxiv.org/abs/2301.05677v2}{Price impact in equity auctions: zero, then linear}.
+arXiv:2301.05677v2 (2023), Proposition~2.
+
+\bibitem{bp}
+D.~Bertsimas and I.~Popescu.
+\href{https://doi.org/10.1137/S1052623401399903}{Optimal inequalities in probability theory: A convex optimization approach}.
+\emph{SIAM Journal on Optimization} 15(3), 780--804 (2005).
+
+\bibitem{szse}
+深圳证券交易所。\href{https://docs.static.szse.cn/www/lawrules/rule/trade/current/W020260424690713155663.pdf}{《深圳证券交易所交易规则（2026 年修订）》}，第 2.3.2、3.3.8、3.3.11、3.4.2、3.4.3、5.2.1、10.4、10.6 条。
+
+\bibitem{binary}
+深圳证券交易所。\href{https://www.szse.cn/marketServices/technicalservice/interface/P020250328368568358456.pdf}{《深圳证券交易所 Binary 行情数据接口规范》}，Ver1.17（2025），表 4-13-1，注 2、3。
+
+\bibitem{residual}
+深圳证券交易所。\href{https://www.szse.cn/lawrules/rule/trade/current/t20150914_565054.html}{《关于严格执行证券竞价交易卖出申报数量有关规定的通知》}，2014 年 7 月 25 日，第一条第（二）项。
+
+\bibitem{gw}
+A.~Granville and A.~Walker.
+\href{https://doi.org/10.1090/proc/15608}{A tight structure theorem for sumsets}.
+\emph{Proceedings of the American Mathematical Society} 149(10), 4073--4082 (2021), Theorem~1.
+
+\bibitem{floor}
+yosupo. \href{https://atcoder.jp/contests/practice2/editorial/579?lang=en}{C -- Floor Sum}.
+\emph{AtCoder Library Practice Contest}, editorial.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,48 @@
+\section{\pair{Finite projection tests and balanced groups}%
+     {有限投影检验与均衡分组}}\label{app:finite}
+\pair{Let $L_1,\ldots,L_N$ be any preassigned proper subspaces, $N\ge1$. Choose unit vectors $u_i\perp L_i$ and let $\zeta$ be uniform on $\{\pm e_j:1\le j\le d\}$. In \eqref{eq:law} take $v=e$, $\alpha=\delta_0$, $c=N+1$ and}%
+     {预先指定任意真子空间 $L_1,\ldots,L_N$，其中 $N\ge1$。取单位向量 $u_i\perp L_i$，令 $\zeta$ 为 $\{\pm e_j:1\le j\le d\}$ 上的均匀分布。在 \eqref{eq:law} 中取 $v=e$，$\alpha=\delta_0$，$c=N+1$，并令}
+\begin{equation}\label{eq:finitetest}
+              \beta=\frac{\zeta+\sum_{i=1}^N(\delta_{u_i}+\delta_{-u_i})/2}{N+1}.
+\end{equation}
+\pair{Each tested projection of $c\beta$ assigns at least unit mass to zero, so all tested images are $n$-CM. In full dimension the two entries in \eqref{eq:transport} are always at distance one. Choosing $\zeta$ as second marginal gives a uniformly signed basis vector with probability $q$ and zero residual otherwise. Taking the average coordinate variance as a lower bound gives $V_d=q/d=2/[d(N+2)]$. The distribution depends on the prescribed tests.}%
+     {每个指定投影下，$c\beta$ 在零点都至少有单位质量，故所有指定的像都是 $n$-CM。在全维空间中，\eqref{eq:transport} 的两项距离恒为一。第二边缘取 $\zeta$，则残差以概率 $q$ 为均匀选取的带符号基向量，其余为零。用坐标方差的平均值作下界，得 $V_d=q/d=2/[d(N+2)]$。这里分布依赖预先指定的检验。}
+
+\subsection{\pair{A finite law with a different worst menu}%
+     {最坏清单不同的有限分布}}
+\pair{For $\mu^{\rm f}$ take $\alpha=\delta_0$, $\beta=\zeta$, $v=e$ and $c=d$. This gives $2d+3$ points. Every proper coordinate projection is $n$-CM since at least one signed pair projects to zero. Yet the worst list can involve diversified portfolios.}%
+     {对 $\mu^{\rm f}$ 取 $\alpha=\delta_0$，$\beta=\zeta$，$v=e$，$c=d$。所得分布有 $2d+3$ 个点。任一真坐标子空间投影至少把一对正负向量映到零，故为 $n$-CM。然而最坏清单可以包含分散化的组合。}
+
+\begin{thm}[\pair{Balanced groups}%
+     {均衡分组}]\label{thm:finite}
+\pair{For $1\le k\le d$ write $d=ks+r$ with integers $s\ge1$ and $0\le r<k$. For $\mu^{\rm f}$,}%
+     {对 $1\le k\le d$，写 $d=ks+r$，其中整数 $s\ge1$，$0\le r<k$。对于 $\mu^{\rm f}$，}
+\begin{equation}\label{eq:finite}
+       V_k(\mu^{\rm f})=\frac{q}{B_{d,k}},\qquad
+ B_{d,k}=(k-r)s^2+r(s+1)^2,\qquad q=\frac{2}{d+1}.
+\end{equation}
+\pair{A worst menu partitions the $d$ coordinates into $k$ groups of sizes $s$ and $s+1$ and uses the equally weighted portfolio on each group.}%
+     {将 $d$ 个坐标分成 $k$ 组，组的大小为 $s$ 或 $s+1$，每组取等权组合，即得一张最坏清单。}
+\end{thm}
+\begin{proof}
+\pair{For the lower bound let $A$ sum the coordinates of each group. The images of signed basis vectors are signed basis vectors, and $Ae$ is a unit vector. Formula \eqref{eq:transport} applied to this image gives $\E\norm{AS}^2\ge q$ for every coupling. If group $i$ has size $b_i$ and portfolio $w_i$, the expectation equals $\sum_i b_i^2\E(w_i^\top S)^2$. Thus the largest variance is at least $q/\sum_i b_i^2=q/B_{d,k}$.}%
+     {为证下界，令 $A$ 将每组的坐标求和。带符号基向量的像仍是带符号基向量，且 $Ae$ 为单位向量。对该像应用 \eqref{eq:transport} 得每个耦合均有 $\E\norm{AS}^2\ge q$。若第 $i$ 组大小为 $b_i$，组合为 $w_i$，则这一期望等于 $\sum_i b_i^2\E(w_i^\top S)^2$。故最大方差至少为 $q/\sum_i b_i^2=q/B_{d,k}$。}
+
+\pair{Conversely, fix any $k$ weights $w_i$. A second marginal uniform on $\{\pm e_j\}$ is dominated by $d\zeta$ and gives variances $q w_{ij}^2$. Mixing these couplings and applying finite minimax bounds the value above by}%
+     {反过来，固定任意 $k$ 个权重 $w_i$。在 $\{\pm e_j\}$ 上均匀的第二边缘由 $d\zeta$ 控制，给出方差 $q w_{ij}^2$。混合这些耦合并用有限极小极大定理，得到上界}
+\begin{equation}\label{eq:game}
+ q\min_{p\in\Delta_d}\max_{i\le k}\sum_{j=1}^d p_j w_{ij}^2
+  =q\max_{\theta\in\Delta_k}\min_{j\le d}\sum_{i=1}^k\theta_i w_{ij}^2.
+\end{equation}
+\pair{For fixed $\theta$ put $v_j=(\sqrt{\theta_i}w_{ij})_{i=1}^k$. These vectors are nonnegative and $\norm{\sum_j v_j}=1$. Set $t=\min_j\norm{v_j}$. If $t>0$, normalisation gives}%
+     {固定 $\theta$，令 $v_j=(\sqrt{\theta_i}w_{ij})_{i=1}^k$。这些向量分量非负且 $\norm{\sum_j v_j}=1$。设 $t=\min_j\norm{v_j}$。若 $t>0$，由归一化可得}
+\[
+       1\ \ge\ t^2\left\|\sum_{j=1}^d\frac{v_j}{\norm{v_j}}\right\|^2
+       \ \ge\ t^2 B_{d,k}.
+\]
+\pair{To prove the second inequality, replace each unit vector in turn by a coordinate unit vector where the sum of the others has its smallest coordinate. Its inner product with that sum cannot increase, since a nonnegative unit vector has coordinate sum at least one. The squared length of the resulting sum is the sum of squares of $k$ integer counts totaling $d$. Moving one unit from a larger to a smaller count whenever they differ by at least two proves its minimum is $B_{d,k}$. Thus $t^2\le1/B_{d,k}$, also true at $t=0$. This proves the desired upper bound in \eqref{eq:game}.}%
+     {为证第二个不等式，依次将每个单位向量替换为一个坐标单位向量，其坐标选为其余向量之和的最小分量所在的位置。由于非负单位向量的分量和至少为一，替换后同其余向量之和的内积不会增大。最终向量和的长度平方为总和为 $d$ 的 $k$ 个整数计数的平方和。每当两个计数相差至少二时，将较大者的一单位移给较小者，便知最小值为 $B_{d,k}$。从而 $t^2\le1/B_{d,k}$，在 $t=0$ 时也成立。这就证明了 \eqref{eq:game} 中所需的上界。}
+\end{proof}
+
+\pair{For $n=d=3$ this nine-state law gives $(V_1,V_2,V_3)=(1/18,1/10,1/6)$. The equal-weight portfolio forces positive variance although any pair of coordinates can be constant. For the continuous components in $\mu_3$, any two portfolios can be constant together. Thus replacing continuous inputs by scenarios can change which lists are worst.}%
+     {当 $n=d=3$ 时，这个九状态分布给出 $(V_1,V_2,V_3)=(1/18,1/10,1/6)$。尽管任意两个坐标都可以同时为常数，等权组合却迫使方差为正。含连续分量的 $\mu_3$ 则允许任意两个组合同时为常数。用有限情景代替连续输入可能改变最坏清单。}

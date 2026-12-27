@@ -1,0 +1,155 @@
+\subsection{\pair{A closed formula for the last deletion}%
+     {删除一项时的闭式公式}}\label{sec:last}
+\pair{Take exactly $p=p_r$ tests. Denote their matrices by $P_i=w_iw_i^\top/b_i$. When these are linearly independent there is a unique symmetric operator $G$ on $L$ interpolating the scales,}%
+     {现取恰好 $p=p_r$ 个检验，记相应矩阵为 $P_i=w_iw_i^\top/b_i$。若这些矩阵线性无关，则在 $L$ 上存在唯一的对称算子 $G$，能对给定尺度作如下插值}
+\begin{equation}\label{eq:interpolate}
+              w_i^\top G w_i=b_i,\qquad 1\le i\le p .
+\end{equation}
+
+\begin{thm}[\pair{Indispensable tests}%
+     {不可省的检验}]\label{thm:delete}
+\pair{If the $P_i$ are linearly dependent or the interpolant $G$ fails to be positive definite, then $\rho_{p-1}=1$. Otherwise form the trace-one matrices $F_i=G^{1/2}P_iG^{1/2}$ and their dual basis $H_i$, defined by $\ip{H_i}{F_j}={\bf1}_{\{i=j\}}$. Put}%
+     {若 $P_i$ 线性相关，或插值矩阵 $G$ 不正定，则 $\rho_{p-1}=1$。否则令 $F_i=G^{1/2}P_iG^{1/2}$，它们的迹均为一。取其对偶基 $H_i$，由 $\ip{H_i}{F_j}={\bf1}_{\{i=j\}}$ 定义。记}
+\[
+        m_i=-\lambda_{\min}(H_i),\qquad M=\sum_i m_i .
+\]
+\pair{All $m_i$ are positive and}%
+     {则所有 $m_i$ 均为正，且}
+\begin{equation}\label{eq:deletion}
+                     \rho_{p-1}(\MM)=\frac{M}{1+M}.
+\end{equation}
+\pair{A common marginal on at most $3+2p(r-1)$ points attains the ratio in the positive definite case. Under the moment and projection restrictions of Theorems~\ref{thm:ratio} and \ref{thm:hetero} the infimum is the same. Without projection or density restrictions the ratio is attained even with those prescribed moments, allowing extra atoms.}%
+     {在正定情形，支撑点至多为 $3+2p(r-1)$ 的共同边缘分布可取到该比值。在定理~\ref{thm:ratio} 与~\ref{thm:hetero} 的矩和投影约束下，下确界不变。若无投影与密度约束，即使指定这些矩，允许增加原子也可取到该比值。}
+\end{thm}
+
+\begin{proof}
+\pair{Write a maximiser in \eqref{eq:dual} as $\sum x_iP_i$. If any coefficient vanishes a proper sublist suffices. Otherwise, for dependent generators choose a nonzero relation $\sum d_iP_i=0$ with $\sum d_i\le0$. The coefficients $x_i+td_i$ reach a first zero at positive $t$. Their remaining sum lies in $(0,1]$, so renormalisation weakly increases the matrix. For independent generators with $G$ not positive definite take $z\ne0$ with $z^\top Gz\le0$. Expanding $zz^\top=\sum d_iP_i$ and pairing with $G$ gives $\sum d_i=z^\top Gz\le0$. Again there is a negative coefficient and the first-zero argument applies, now adding a positive semidefinite matrix before renormalising.}%
+     {将 \eqref{eq:dual} 的最大点写成 $\sum x_iP_i$。如有零系数，真子清单已经足够。否则，若生成元线性相关，取非零关系 $\sum d_iP_i=0$ 且令 $\sum d_i\le0$。系数 $x_i+td_i$ 在某个正 $t$ 首次出现零，其余系数之和属于 $(0,1]$，故重新归一化使矩阵在半正定序下非减。若生成元线性无关但 $G$ 不正定，取 $z\ne0$ 使 $z^\top Gz\le0$。展开 $zz^\top=\sum d_iP_i$ 并与 $G$ 配对，得到 $\sum d_i=z^\top Gz\le0$。仍有负系数，可以再次用首次出现零系数的论证，这次在归一化前还加上了一个半正定矩阵。}
+
+\pair{Now suppose $G\succ0$. Congruence by $G^{1/2}$ preserves every comparison $Q\succeq aT$ in \eqref{eq:ratioexact}. In the new coordinates each $F_j$ pairs to one with $I_r$ and also with $\sum_i H_i$. The $F_j$ span the symmetric matrices, so $\sum_i H_i=I_r$. For fixed $i$, the ranges of the $F_j$ with $j\ne i$ span $L$. Otherwise $p-1$ independent matrices would be supported on a space of dimension at most $r-1$, contradicting $p-1>p_{r-1}$. A positive semidefinite $H_i$ orthogonal to these rank-one matrices would annihilate their ranges, hence vanish, in conflict with $\ip{H_i}{F_i}=1$. Thus $m_i>0$.}%
+     {现设 $G\succ0$。由 $G^{1/2}$ 作合同变换，保持 \eqref{eq:ratioexact} 中所有比较 $Q\succeq aT$。在新坐标下，每个 $F_j$ 与 $I_r$ 的内积为一，与 $\sum_i H_i$ 的内积也为一。由于 $F_j$ 张成整个对称矩阵空间，故 $\sum_i H_i=I_r$。固定 $i$，满足 $j\ne i$ 的 $F_j$ 的像空间必张成 $L$。否则 $p-1$ 个线性无关的矩阵将支撑在至多 $r-1$ 维的空间上，与 $p-1>p_{r-1}$ 矛盾。若 $H_i$ 半正定且与这些秩一矩阵正交，它必在相应像空间上为零，从而恒为零，这与 $\ip{H_i}{F_i}=1$ 冲突。故 $m_i>0$。}
+
+\pair{For $T=\sum_i x_iF_i\succ0$ with all $x_i>0$, the weighted average of $x_i/m_i$ with weights $m_i/M$ is $1/M$. Choose $i$ with $x_i/m_i\le1/M$ and a unit minimum eigenvector $z$ of $H_i$. In $T+tzz^\top$ the coefficient of $F_i$ is $x_i-tm_i$, so some coefficient first vanishes by time $t\le1/M$. The sum of coefficients equals the trace $1+t$. Dividing by $1+t$ gives a proper-face matrix dominating $MT/(1+M)$. A $T$ already on such a face needs no modification.}%
+     {设 $T=\sum_i x_iF_i\succ0$ 且所有 $x_i>0$。以 $m_i/M$ 为权重，$x_i/m_i$ 的加权平均为 $1/M$。取满足 $x_i/m_i\le1/M$ 的 $i$ 及 $H_i$ 的最小特征值对应的单位特征向量 $z$。在 $T+tzz^\top$ 中，$F_i$ 的系数为 $x_i-tm_i$，故至迟在 $t\le1/M$ 时出现第一个零系数。系数和等于迹 $1+t$。除以 $1+t$ 后得到真面上的矩阵，它在半正定序下不小于 $MT/(1+M)$。若 $T$ 已在真面上，则无需改变。}
+
+\pair{For the reverse bound take $T=\sum_i(m_i/M)F_i$. This matrix is positive definite since the ranges span $L$. If $Q$ omits $i$ and $Q\succeq aT$, positivity of $H_i+m_i I_r$ gives $\ip{H_i}{Q-aT}\ge-m_i\tr(Q-aT)$. Consequently}%
+     {为证反向界，取 $T=\sum_i(m_i/M)F_i$。由于各像空间张成 $L$，这个矩阵正定。若 $Q$ 省略了 $i$ 且 $Q\succeq aT$，则由 $H_i+m_i I_r$ 半正定知 $\ip{H_i}{Q-aT}\ge-m_i\tr(Q-aT)$。于是}
+\[
+        0=\ip{H_i}Q
+            \ge a\,m_i/M-m_i\tr(Q-aT)=a\,m_i/M-m_i(1-a).
+\]
+\pair{Both $Q$ and $T$ have trace one, which explains the last equality. Thus $a\le M/(1+M)$ on every proper face.}%
+     {由于 $Q$ 和 $T$ 的迹均为一，最后一个等式成立。从而在每个真面上都有 $a\le M/(1+M)$。}
+
+\pair{For an explicit attaining law put $\lambda_i=m_i/M$ and set}%
+     {为显式构造取等分布，令 $\lambda_i=m_i/M$，并设}
+\[
+ R_i=\frac{H_i+m_i I_r}{m_i+\lambda_i},\qquad C_i=T^{1/2}R_iT^{1/2}.
+\]
+\pair{The numerator of $R_i$ is positive semidefinite and singular. Since $\ip{H_i}T=\lambda_i$ and $\tr T=1$, cyclicity of trace gives $\tr C_i=\ip{R_i}T=1$. For $j\ne i$ one has $\ip{R_i}{F_j}=M/(1+M)$. Use one spectral measure of $C_i$ per deletion in the finite construction of \eqref{eq:edesign}, with $c=p$. After applying $G^{1/2}T^{-1/2}$, the cost of test $j\ne i$ is $q\ip{C_i}{T^{-1/2}F_jT^{-1/2}}=q\ip{R_i}{F_j}$. Testing the full list at $G^{-1/2}TG^{-1/2}$ in the original coordinates gives a lower bound of $q$. The universal ratio forces equality for $U_{p-1}$ and $V$. Each $C_i$ needs at most $2(r-1)$ signed eigenvectors, besides the three common atoms. Applying Lemma~\ref{lem:lift} at the corresponding full test in original coordinates preserves attainment.}%
+     {$R_i$ 的分子半正定且奇异。由 $\ip{H_i}T=\lambda_i$ 与 $\tr T=1$，利用迹的循环性得 $\tr C_i=\ip{R_i}T=1$。对 $j\ne i$ 有 $\ip{R_i}{F_j}=M/(1+M)$。在 \eqref{eq:edesign} 的有限构造中，令 $c=p$，为每种删除情形各用一个 $C_i$ 的谱测度。施加变换 $G^{1/2}T^{-1/2}$ 后，检验 $j\ne i$ 的代价为 $q\ip{C_i}{T^{-1/2}F_jT^{-1/2}}=q\ip{R_i}{F_j}$。在原坐标中用 $G^{-1/2}TG^{-1/2}$ 检验完整清单，得到下界 $q$。通用比值界迫使 $U_{p-1}$ 与 $V$ 均取等。除三个公共原子外，每个 $C_i$ 至多需要 $2(r-1)$ 个带符号的特征向量。对原坐标下对应的完整检验应用引理~\ref{lem:lift} 即可保持取等。}
+\end{proof}
+
+\pair{For example, take the two coordinate weights in rank two and their midpoint, with scales $1,1,1/2$. Then $G=I_2$ and the dual matrices are}%
+     {例如在秩二时，取两个坐标权重及其中点，尺度分别为 $1,1,1/2$。此时 $G=I_2$，三个对偶矩阵为}
+\[
+ \begin{pmatrix}1&-1/2\\-1/2&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&-1/2\\-1/2&1\end{pmatrix},\qquad
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+\pair{They give $M=\sqrt2$. Thus if each pair is feasible at multiplier one, the whole list is feasible at $1+1/\sqrt2$. The following nine-point law attains the sharp ratio for every $n$ and can be rescaled when the covariance is free. In \eqref{eq:law} use $c=3$, replace $e$ by $\sqrt2\, e_1$, set $Y=0$ and take $Z$ uniform on the two signs of the vectors}%
+     {由此得 $M=\sqrt2$。若每对在倍数一处可行，则完整清单在 $1+1/\sqrt2$ 处可行。以下九点分布对每个 $n$ 都能达到最优比值，且在协方差不受限时可以缩放。在 \eqref{eq:law} 中取 $c=3$，将 $e$ 换为 $\sqrt2\, e_1$，令 $Y=0$，$Z$ 在下列向量及其相反向量上均匀分布}
+\[
+     \sqrt{2-\sqrt2}\,(1+\sqrt2,-1),\quad
+     \sqrt{2-\sqrt2}\,(-1,1+\sqrt2),\quad
+     \sqrt{2-\sqrt2}\,(1,1).
+\]
+\pair{For $T=\sum_i(m_i/M)F_i$ these vectors and $\sqrt2\,e_1$ all have unit $T$-norm. Apply Lemma~\ref{lem:reduction} after multiplication by $T^{1/2}$ to get $V\ge1/2$. Selecting the signed pair indexed by the omitted test gives both remaining normalised variances equal to $(2-\sqrt2)/2$. Thus $U_2=(2-\sqrt2)/2$ and $V=1/2$.}%
+     {取 $T=\sum_i(m_i/M)F_i$，则上述向量与 $\sqrt2\,e_1$ 的 $T$ 范数均为一。乘以 $T^{1/2}$ 后应用引理~\ref{lem:reduction} 得 $V\ge1/2$。选择与省去检验对应的正负向量对，可令余下两个归一化方差都等于 $(2-\sqrt2)/2$。由此 $U_2=(2-\sqrt2)/2$，$V=1/2$。}
+
+\subsection{\pair{A uniform bound for nearly equal scales}%
+     {近等尺度下的一致界}}\label{sec:near}
+\pair{Even arbitrarily small differences between the scales can require one extra test. The next result quantifies the potential cost of omitting it.}%
+     {即使尺度的差异任意小，也可能需要多一个检验。下面量化省略这一项的潜在代价。}
+
+\begin{cor}[\pair{Small differences of scale}%
+     {尺度的微小差异}]\label{cor:near}
+\pair{If $\delta=1-\min_{\MM} b/\max_{\MM} b$, then}%
+     {若 $\delta=1-\min_{\MM} b/\max_{\MM} b$，则}
+\begin{equation}\label{eq:near}
+                    U_{p_r-1}\ge(1-\delta)V .
+\end{equation}
+\pair{For every fixed $r\ge2$ the coefficient of $\delta$ is sharp to first order. For each sufficiently small $\delta>0$ there exist $p_r$ strictly positive weights with scales $1$ and $1-\delta$ for which}%
+     {对每个固定的 $r\ge2$，$\delta$ 的系数在一阶意义下最优。对每个充分小的 $\delta>0$，存在 $p_r$ 个各分量严格为正的权重，尺度仅取 $1$ 和 $1-\delta$，满足}
+\begin{equation}\label{eq:nearex}
+             \rho_{p_r-1}=1-\delta+O_r(\delta^{3/2}).
+\end{equation}
+\end{cor}
+
+\begin{proof}
+\pair{The common-scale result of Section~\ref{sec:general} supplies a sublist preserving the unit-scale value $V^0$. Hence $U_{p_r-1}\ge V^0/\max b$ while $V\le V^0/\min b$.}%
+     {由第~\ref{sec:general} 节的同尺度结果，可选出一个保持单位尺度值 $V^0$ 的子清单。于是 $U_{p_r-1}\ge V^0/\max b$，且 $V\le V^0/\min b$。}
+
+\pair{For sharpness put $s=r-1$ and use the following $N=p_r-1$ unit vectors $u_i$ in $\R^s$,}%
+     {为证最优性，令 $s=r-1$，在 $\R^s$ 中取以下 $N=p_r-1$ 个单位向量 $u_i$，}
+\[
+        \pm e_j\quad(1\le j\le s),\qquad
+        (e_j+e_k)/\sqrt2\quad(1\le j<k\le s).
+\]
+\pair{The values there determine any quadratic polynomial restricted to the sphere. Vanishing at both signs of each basis vector forces the linear part to vanish and the diagonals to be the negative of the constant. The remaining points eliminate the cross terms. The only kernel is the multiple of $\norm u^2-1$, leaving dimension $N$. Thus interpolating quadratics $f_i(u)=c_i+2a_i^\top u+u^\top B_i u$ exist with $f_i(u_j)={\bf1}_{\{i=j\}}$.}%
+     {这些点的取值确定二次多项式在球面上的限制。若在每个基向量的正负两点都取零，则线性项消失，对角系数均为常数项的相反数。其余各点又使交叉项为零。核只有 $\norm u^2-1$ 的常数倍，剩下的维数为 $N$。因此存在插值二次多项式 $f_i(u)=c_i+2a_i^\top u+u^\top B_i u$，满足 $f_i(u_j)={\bf1}_{\{i=j\}}$。}
+
+\pair{Put $v_i(t)=(t,\sqrt{1-t^2}\,u_i)$ and $F_i(t)=v_i(t)v_i(t)^\top$. Choose positive $t_+,t$ so that}%
+     {令 $v_i(t)=(t,\sqrt{1-t^2}\,u_i)$，$F_i(t)=v_i(t)v_i(t)^\top$。取正的 $t_+,t$ 使}
+\[
+          t_+^2=1-\sqrt\delta,\qquad t^2=(1-\delta)t_+^2,\qquad
+          F_+=F_1(t_+).
+\]
+\pair{The $N$ matrices $F_i(t)$ are independent, with dual functionals represented by}%
+     {这 $N$ 个矩阵 $F_i(t)$ 线性无关，对偶泛函可由下列矩阵表示}
+\[
+          D_i=\begin{pmatrix}
+              c_i/t^2 & a_i^\top/(t\sqrt{1-t^2})\\
+              a_i/(t\sqrt{1-t^2}) & B_i/(1-t^2)
+          \end{pmatrix}.
+\]
+\pair{They span the hyperplane $F_{11}=t^2\tr F$. Adding $F_+$ gives a basis. Its dual is}%
+     {它们张成超平面 $F_{11}=t^2\tr F$。加上 $F_+$ 后得到一组基，其对偶基为}
+\[
+ H_+=\frac{e_1e_1^\top-t^2I_r}{t_+^2-t^2},\qquad
+ H_i=D_i-\ip{D_i}{F_+}H_+ .
+\]
+\pair{Here $-\lambda_{\min}(H_+)=(1-\delta)/\delta$ and $\lambda_{\max}(H_+)=O_r(\delta^{-1/2})$. Also $\norm{D_i}_{\rm op}=O_r(\delta^{-1/2})$ and $\ip{D_i}{F_+}={\bf1}_{\{i=1\}}+O_r(\sqrt\delta)$, since $t_+/t$ and $\sqrt{(1-t_+^2)/(1-t^2)}$ are both $1+O(\sqrt\delta)$. For $i=1$ the multiplier of $-H_+$ is positive, so only the positive eigenvalue of $H_+$ before negation can lower the minimum. For the other indices an $O_r(\sqrt\delta)$ factor multiplies the full $O_r(\delta^{-1})$ norm. Thus every old vertex contributes $O_r(\delta^{-1/2})$ to $M$, giving $M=(1-\delta)/\delta+O_r(\delta^{-1/2})$.}%
+     {这里 $-\lambda_{\min}(H_+)=(1-\delta)/\delta$，$\lambda_{\max}(H_+)=O_r(\delta^{-1/2})$。又有 $\norm{D_i}_{\rm op}=O_r(\delta^{-1/2})$ 和 $\ip{D_i}{F_+}={\bf1}_{\{i=1\}}+O_r(\sqrt\delta)$，因为 $t_+/t$ 与 $\sqrt{(1-t_+^2)/(1-t^2)}$ 都是 $1+O(\sqrt\delta)$。对 $i=1$，$-H_+$ 的系数为正，故仅有 $H_+$ 的正特征值能使最小特征值降低。对其余指标，整个 $O_r(\delta^{-1})$ 的范数乘上了 $O_r(\sqrt\delta)$ 因子。因此每个原顶点对 $M$ 的贡献为 $O_r(\delta^{-1/2})$，从而 $M=(1-\delta)/\delta+O_r(\delta^{-1/2})$。}
+
+\pair{To realise the matrices, fix an isometry $J:\R^{r-1}\to\one^\perp\subset\R^d$. For $\alpha>0$ use}%
+     {为实现这些矩阵，固定等距映射 $J:\R^{r-1}\to\one^\perp\subset\R^d$。对 $\alpha>0$ 设}
+\begin{equation}\label{eq:embed}
+ A(x_1,x')=x_1\one+\alpha^{-1}Jx',\qquad
+ w_y=\one/d+\alpha Jy,\qquad A^\top w_y=(1,y).
+\end{equation}
+\pair{For a direction $v_i(z)$ take $y=\sqrt{1-z^2}\,u_i/z$ and $b=t^2/z^2$, so that $tA^\top w_y/\sqrt b=v_i(z)$. The weights are strictly positive for small enough $\alpha$. The restriction of $tA^\top$ to their span is a bijection onto $\R^r$, hence its congruence preserves all comparisons in \eqref{eq:ratioexact}. Now \eqref{eq:deletion} gives \eqref{eq:nearex}.}%
+     {对方向 $v_i(z)$，令 $y=\sqrt{1-z^2}\,u_i/z$，$b=t^2/z^2$，则 $tA^\top w_y/\sqrt b=v_i(z)$。取充分小的 $\alpha$ 可令所有权重分量严格为正。将 $tA^\top$ 限制在权重张成空间上得到到 $\R^r$ 的双射，因此相应合同变换保持 \eqref{eq:ratioexact} 中的全部比较。代入 \eqref{eq:deletion} 即得 \eqref{eq:nearex}。}
+\end{proof}
+
+\subsection{\pair{Sharpness in Theorem~\ref{thm:tests}}%
+     {定理~\ref{thm:tests} 的最优性}}\label{sec:sharp}
+\pair{For (iii) the preceding construction gives $\rho_{p_r-1}<1$ for small $\delta$. For (ii) take only the $N$ original directions at fixed $0<t<1$, with unit scales. In transformed coordinates their average $T$ is positive definite. A convex combination omitting any vertex cannot dominate $T$, since equality of traces would force equality of matrices, contradicting independence. Compactness and \eqref{eq:ratioexact} therefore give $\rho_{N-1}<1$. Theorems~\ref{thm:ratio} and \ref{thm:hetero} preserve both strict gaps. In either example choose $r$ independent weights. Zero residual along them would force zero along the entire menu, whereas any proper subset has rank less than $r$ and admits a constant sum. This proves (i).}%
+     {对 (iii)，上述构造在 $\delta$ 很小时给出 $\rho_{p_r-1}<1$。对 (ii)，固定 $0<t<1$，只取原来的 $N$ 个方向，尺度均为一。在变换后的坐标中，它们的平均矩阵 $T$ 正定。省去任一顶点的凸组合均不可能在半正定序下不小于 $T$，否则迹相同将迫使矩阵相同，与线性无关矛盾。由紧性及 \eqref{eq:ratioexact} 得 $\rho_{N-1}<1$。定理~\ref{thm:ratio} 和~\ref{thm:hetero} 保留这两个严格间隔。在任一例子中取 $r$ 个线性无关的权重。若沿它们残差为零，整个清单的残差都将为零；而它们的任意真子集秩小于 $r$，允许常数和。这就证明了 (i)。}
+
+\begin{cor}[\pair{One benchmark for the whole menu}%
+     {整张清单使用同一基准}]\label{prop:independent}
+\pair{The sharp counts in Theorem~\ref{thm:tests} can be realised using the scales}%
+     {定理~\ref{thm:tests} 的最优检验数可由下列尺度实现}
+\begin{equation}\label{eq:benchmarkscale}
+                       b(w)=n w^\top\Sigma w
+\end{equation}
+\pair{where $\Sigma$ is the common marginal covariance. Thus all limits can be the same fraction of the respective variances under independence.}%
+     {其中 $\Sigma$ 为共同边缘协方差。因此各项限额可统一设为其独立情形下方差的同一比例。}
+\end{cor}
+\begin{proof}
+\pair{In \eqref{eq:embed} the form $t^2AA^\top$ is positive definite on the span of the weights and takes value $b$ at each one. Prescribe its restriction divided by $n$ as the covariance on that span in Theorem~\ref{thm:ratio}, extending by the identity on the orthogonal complement.}%
+     {在 \eqref{eq:embed} 中，二次型 $t^2AA^\top$ 在权重张成空间上正定，且在各权重处取值 $b$。在定理~\ref{thm:ratio} 中，将其限制除以 $n$ 作为该空间上的协方差，并在正交补上用单位阵延拓即可。}
+\end{proof}
+\pair{Under \eqref{eq:benchmarkscale} independence gives $V\le1$, so $U_s\le t$ implies $V\le\min\{1,t/\rho_s\}$ for $\rho_s>0$. Sharpness of a ratio need not imply sharpness at fixed $t$, since the observations used to prescribe covariance can be rare and large.}%
+     {在 \eqref{eq:benchmarkscale} 下，独立耦合给出 $V\le1$。因此若 $\rho_s>0$，$U_s\le t$ 推出 $V\le\min\{1,t/\rho_s\}$。由于为指定协方差而加入的观测可能极大且罕见，比值最优未必意味着固定 $t$ 时也最优。}

@@ -1,0 +1,1418 @@
+% English and Chinese manuscripts. Compile spectrum-en.tex or spectrum-zh.tex.
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=24.5mm,top=24mm,bottom=24mm,headheight=15pt,headsep=11pt,footskip=22pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,lmodern}
+\fi
+\ifzh
+ \usepackage{xeCJK}
+ \IfFontExistsTF{SimSun}{%
+   \setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}%
+   \setCJKsansfont{SimHei}\setCJKmonofont{SimSun}%
+ }{%
+   \setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}%
+   \setCJKsansfont{FandolHei-Regular.otf}\setCJKmonofont{FandolFang-Regular.otf}%
+ }
+ \linespread{1.18}
+ \long\def\twin#1#2{#2}
+\else
+ \linespread{1.04}
+ \long\def\twin#1#2{#1}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{xcolor,fancyhdr}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\definecolor{ink}{RGB}{23,54,77}
+\definecolor{accent}{RGB}{0,107,97}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={\twin{Which committee changes can one withdrawal cause under Borda?}{Borda 选举中一名落选者退出能更换多少席？}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\twin{Committee changes under Borda}{Borda 选举中一名落选者退出能更换多少席？}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{2pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{11pt plus 4pt minus 3pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.77}
+\renewcommand{\textfraction}{.10}
+\setlength{\arraycolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\renewcommand{\proofname}{\twin{Proof}{证明}}
+\renewcommand{\refname}{\twin{References}{参考文献}}
+\renewcommand{\figurename}{\twin{Figure}{图}}
+\renewcommand{\tablename}{\twin{Table}{表}}
+\newtheoremstyle{fact}{8pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{0.6em}{}
+\theoremstyle{fact}
+\newtheorem{thm}{\twin{Theorem}{定理}}
+\newtheorem{lem}[thm]{\twin{Lemma}{引理}}
+\newtheorem{prop}[thm]{\twin{Proposition}{命题}}
+\newtheorem{cor}[thm]{\twin{Corollary}{推论}}
+\newcommand{\ind}{\mathbf{1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\ints}[1]{[0,#1)}
+\newcommand{\res}[1]{\left(#1\right)\bmod 2}
+\newcommand{\mean}[1]{\overline{S}_{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\key}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\te}{\text{even}}
+\newcommand{\toodd}{\text{odd}}
+\newcommand{\UrlRef}[2]{\href{#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}\twin{Which committee changes can\\[3pt]one withdrawal cause under Borda?}{Borda 选举中一名落选者退出能更换多少席？}\par}
+
+\end{center}
+\noindent\textbf{\twin{Abstract.}{摘要}}\quad
+\twin{Suppose a single losing candidate withdraws from a multiwinner Borda election. Which pairs of committees can the same ballots elect before and after the withdrawal? We fix the numbers of candidates and voters and bound the number of candidates sharing any score. Ballots are complete and strict, and the last winner must outscore the first loser at each count. Two committees differing in $k>0$ seats are attainable precisely when the field can accommodate their union and the withdrawing candidate, and complete turnover of $k$ seats is possible with the same parameters. Continuing winners can themselves fill the auxiliary positions needed in the construction. We give explicit thresholds for all four parameters of complete turnover. The criterion is unchanged if ties are bounded only within each of the two groups changing places. With just $2k+1$ candidates, complete turnover first becomes possible at an odd electorate size. The next even size can be missing, although every larger size works. One more candidate eliminates the gap. The proof constructs complete ballots from permutation arrays.}
+{在多席 Borda 选举中，一名落选者退出前后，同一组选票可以选出哪两届委员会？本文固定候选人数、投票人数及每个分值允许的同分人数上限。每张票给出完整严格排序，两次计分时最后一名当选者都须严格领先第一名落选者。两届名单相差 $k>0$ 席时，可实现这对名单的充要条件是候选人总数能容纳两届名单的并集与退出者，且相同参数下能实现 $k$ 席委员会的全员更替。共同当选者本身就能占据构造所需的辅助位置。本文给出全员更替四个参数各自的显式阈值。即使只在换出组与换入组内部分别限制同分人数，判据仍然不变。仅有 $2k+1$ 名候选人时，全员更替的最低可行票数必为奇数。紧邻的偶数票可能缺档，再大的票数则全部可行。增加一名候选人便能消除这一缺档。证明通过排列矩阵构造完整选票。}
+
+\smallskip
+\begingroup\small\noindent\textbf{\twin{Keywords}{关键词}}\quad
+\twin{Borda count, committee elections, candidate withdrawal, score multiplicity, permutation arrays}
+{Borda 计分，多席选举，候选人退出，同分重数，排列矩阵}\par\endgroup
+
+\smallskip
+\noindent\textbf{MSC 2020}\quad 91B12, 91B14, 05A05\qquad
+\textbf{JEL}\quad D71, D72
+
+\section{\twin{Introduction and main results}{引言与主要结果}}
+\twin{Consider an election for ten seats among twenty-one candidates. Five voters can rank the candidates so that the withdrawal of a single loser replaces all ten winners, with at most nine candidates tied at any score. Seven voters can do the same. Six cannot, even if ties away from the winning cutoff are unrestricted. With a twenty-second candidate, six votes suffice. What makes the size of the field decisive for the effect of one withdrawal?}
+{二十一名候选人竞逐十个席位。五名投票者就能排出这样一组选票，使一名落选者退出后十席全换，而且每个分值至多有九人并列。七名投票者也能做到。换成六人，即使允许入选分界两侧各自任意同分，十席也无法全换。但只要再有一名候选人参选，六票就够了。候选人数为何会决定一次退出能引起多大的变化？}
+
+\twin{Under Borda, deleting a name leaves all comparisons among the survivors intact. Yet each candidate loses one point for every ballot ranking that candidate above the departing name. The same ballots determine both the initial leads and these losses. This dependence limits which committees can replace one another, even when either committee alone could win unanimously. We ask for the exact limits at prescribed election sizes.}
+{在 Borda 计分下，删去一个名字不改变其余人之间的任何两两比较。但每位候选人原先有多少张票排在退出者之前，就要损失多少分。最初的领先幅度和随后的损分由同一组票决定。即使两份名单各自都能由全票一致选出，这种联系也可能使一份名单无法接替另一份。本文刻画给定选举规模下名单更替的确切范围。}
+
+\subsection{\twin{The model and the overlap criterion}{模型与名单交集判据}}\label{sec:model}
+\twin{There are $n$ candidates, $d$ voters and $K$ seats, with $n\ge K+2$. Each ballot is a strict order of all candidates. Ballots may repeat. A candidate scores one point per name below it. The top $K$ by total score form $X$. Remove $D\notin X$ from every ballot and recompute to obtain $Y$. At each count ranks $K$ and $K+1$ must have distinct scores, and no score may occur more than $h$ times among all candidates then present. All four parameters are positive integers.}
+{设有 $n$ 名候选人、$d$ 名投票者和 $K$ 个席位，且 $n\ge K+2$。每张选票给出全体候选人的严格全序，允许重复票。每人在单票上的得分为排在其后的人数，总分前 $K$ 人组成 $X$。从每张票中删除 $D\notin X$，重新计分得到 $Y$。两次计分时第 $K$ 名均须严格领先第 $K+1$ 名，且在当次参与计分的全体候选人中，每个分值至多出现 $h$ 次。四个参数均为正整数。}
+
+\twin{The cap is global. At $h=1$ both counts must give strict total orders. At $h\ge K$ the bound is automatic within each winning committee, but a given profile can still violate it among nonwinners. Our existence criterion is unchanged if the bound is imposed only within the outgoing group and within the incoming group, separately at each count. The construction recovers the global bound, including the nonwinners.}
+{同分上限约束全体候选人。当 $h=1$ 时，两次计分都必须给出严格全序。当 $h\ge K$ 时，每届委员会内部自动满足上限，但在给定选票中，落选者的同分人数仍可能超限。若只在换出组与换入组内部分别约束两次计分的同分人数，名单对的存在性判据仍然不变。下文的构造会同时满足包括落选者在内的全局上限。}
+
+\twin{Put $k=|X\setminus Y|$. For fixed $h,n,d$, let $M(h,n,d)$ be the largest committee size admitting complete turnover, that is, disjoint winning sets, for these parameters. We take $M=0$ when no such positive size exists, in particular for $d<3$. Section~\ref{sec:inverse} gives an explicit formula. Each prescribed pair may use a different profile.}
+{记 $k=|X\setminus Y|$。固定 $h,n,d$，令 $M(h,n,d)$ 为能实现全员更替，即两届名单互不相交的最大席位数。若无正整数解则取 $M=0$，特别地，$d<3$ 时即如此。第~\ref{sec:inverse} 节给出显式公式。每一对指定名单可以使用不同的选票配置。}
+
+\begin{thm}[\twin{Prescribed overlap}{指定两届名单的交集}]\label{th:overlap}
+\twin{Fix the name $D$ to be withdrawn and any two $K$-subsets $X,Y$ of the other $n-1$ candidates. The winner sets can be exactly $X$ before and $Y$ after withdrawal if and only if $k\le M(h,n,d)$. Hence the possible numbers of replacements are exactly}
+{指定退出者 $D$，在其余 $n-1$ 人中任取两个大小为 $K$ 的集合 $X,Y$。存在一组选票使退出前后的当选名单分别为 $X$ 和 $Y$，当且仅当 $k\le M(h,n,d)$。因此可能换出的席位数恰为}
+\begin{equation}\label{eq:overlap}
+ \boxed{0,\ldots,\min\{K,\ n-1-K,\ M(h,n,d)\}.}
+\end{equation}
+\twin{In fact $X\cap Y$ may be required to hold the top $K-k$ ranks in any prescribed strict order, the same at both counts.}
+{甚至可以指定 $X\cap Y$ 在两次计分中始终占据最前 $K-k$ 名，且保持任意预定的严格次序。}
+\end{thm}
+
+\twin{Equivalently, for $1\le k\le K$ and $d\ge2\ceil{k/h}+1$, let $n_{\min}(k,h,d)$ be the candidate threshold for complete turnover of $k$ seats from \eqref{eq:N}. The exact minimum for $k$ replacements in $K$ seats is}
+{等价地，给定 $1\le k\le K$ 及 $d\ge2\ceil{k/h}+1$，记式~\eqref{eq:N} 给出的全换 $k$ 席的人数下界为 $n_{\min}(k,h,d)$。在 $K$ 席中恰换 $k$ 席所需的最少候选人数为}
+\[
+ \boxed{\max\{K+k+1,\ n_{\min}(k,h,d)\}.}
+\]
+\twin{The maximum in this formula expresses a saving in candidates. Giving every continuing winner a permanent place at the top of every ballot would use $K-k+n_{\min}(k,h,d)$ names. Instead, a continuing winner can separate a challenger from an incumbent on an individual ballot. In the following three-seat election all scores are distinct. The two continuing winners $c_1,c_2$ stand between $b$ and $a$ on the last ballot.}
+{此处取两项中的较大者，反映出共同当选者可以兼任辅助人。若在最小的全换实例上另加留任者，每票都将他们置顶，就需要 $K-k+n_{\min}(k,h,d)$ 人。事实上，留任者在个别选票上可以排在挑战者与原委员之间。下面的三席选举中，两次计分都没有同分。末票把两位共同当选者 $c_1,c_2$ 排在 $b$ 和 $a$ 之间。}
+\[
+ \begin{array}{lllll}
+ c_1&c_2&a&D&b\\
+ c_2&c_1&a&D&b\\
+ b&c_2&c_1&a&D
+ \end{array}
+ \qquad
+ \begin{array}{cccccc}
+  &c_2&c_1&a&b&D\\\hline
+ S&10&9&5&4&2\\
+ S'&7&6&2&3&-
+ \end{array}
+\]
+
+\twin{Here $a$ leads $b$ by one point at first. Deleting $D$ costs $a$ three points and $b$ only one, so $b$ replaces $a$. Since $n_{\min}(1,1,3)=5$ by Corollary~\ref{cor:min}, adding two unanimous leaders would have required seven names. Section~\ref{sec:overlap} shows how to obtain the same saving whenever the auxiliary positions are available. Reading the withdrawal backwards also characterizes entry of a candidate who loses, with $n$ counting the entrant.}
+{退出前 $a$ 领先 $b$ 一分。删去 $D$ 后，$a$ 损失三分，$b$ 只损失一分，因而由 $b$ 取代 $a$。由推论~\ref{cor:min}，$n_{\min}(1,1,3)=5$，若另加两位在每票都居前的候选人就需要七人。第~\ref{sec:overlap} 节说明如何把这种节省人数的办法推广到所有可用的辅助位置。逆向读这一退出过程，同一判据也刻画一名新加入者最终落选时可能引起的名单变化，此时 $n$ 包含新加入者。}
+
+\subsection{\twin{Complete turnover}{全员更替}}
+\twin{Theorem~\ref{th:overlap} reduces the question to disjoint winning sets. We therefore take $K=k\ge1$ and write $A$ for the outgoing and $B$ for the incoming committee. The $f$ survivors outside both sets serve as auxiliary candidates. Each committee needs at least $t$ score levels under the cap. Filling the levels nearest the cutoff first leaves $r$ names on the last level. All intervals of positions contain integers only.}
+{由定理~\ref{th:overlap}，只需求出两届名单互不相交时的可行条件。以下取 $K=k\ge1$，记换出组为 $A$，换入组为 $B$。两组以外还有 $f$ 名未退出者，称为辅助人。受同分上限约束，每组至少需要 $t$ 个得分档位。若从离分界最近的档位起逐档填满，最后一档有 $r$ 人。下文的位置区间只含整数。}
+\begin{thm}[\twin{Complete turnover}{全员更替的完整判定}]\label{th:main}
+\twin{Define}{定义}
+\[
+\begin{gathered}
+ h'=\min(h,k),\qquad t=\ceil{k/h'},\qquad r=k-(t-1)h',\\
+ m=tr,\qquad w=k-m,\qquad f=n-2k-1,\qquad p=d-2t,\\
+G_0=(2t-1)m+t-2w+\bigl(\res{m-t}\bigr),\\
+R=pk(k+f)-tk(2k+1)+(4k+2f+1)w.
+\end{gathered}
+\]
+\twin{Complete turnover is possible if and only if $f\ge0$, $p\ge1$, $f\ge G_0$ when $p=1$, and}{全员更替可行，当且仅当 $f\ge0$、$p\ge1$、在 $p=1$ 时 $f\ge G_0$，且}
+\begin{equation}\label{eq:main}
+\boxed{\displaystyle R\ge
+\begin{cases}
+0 & p(f+1)\equiv1\pmod 2,\\
+k & p(f+1)\equiv0\pmod 2,\quad f\ge1,\\
+k(2k+1) & p\equiv0\pmod2,\quad f=0.
+\end{cases}}
+\end{equation}
+\twin{The same criterion holds if the multiplicity bound is imposed separately within $A$ and within $B$ at both counts, with no restriction elsewhere.}
+{若只在两次计分中分别限制 $A$ 内部和 $B$ 内部的同分人数，其余地方均不限制，判定不变。}
+\end{thm}
+
+\twin{Thus $1\le r\le h'$, with $r=h'$ when $h'\mid k$. The weaker hypothesis in the last sentence concerns only the two groups that exchange places. In particular it does not compare an auxiliary candidate's score with the score of $D$. Necessity uses only the two internal bounds, and sufficiency gives a profile with the global bound. For $k>0$ replacements we may therefore use the effective cap $h'$. Where a construction assumes $h\le k$, we write $h$ for this effective cap.}
+{故 $1\le r\le h'$，且 $h'\mid k$ 时取 $r=h'$。定理末句的较弱假设只涉及互换位置的两组成员，尤其不限制辅助人与 $D$ 同分。必要性只用两组各自的上限，充分性则构造满足全局上限的选票。因而在恰换 $k>0$ 席的存在性判定中，可以使用有效上限 $h'$。凡构造中假设 $h\le k$，均以 $h$ 表示这一有效上限。}
+\twin{The three lines of \eqref{eq:main} distinguish how much room the scores leave for rounding. The quantity $R$ measures the slack in a bound on the mean score gaps. A congruence can require another $k$ units of slack. The much larger penalty in the last line occurs when the two committees exhaust the survivors. The sum of their scores is then fixed, which explains the missing sixth vote in the opening example.}
+{式~\eqref{eq:main} 的三行反映了整数计分对均分差的不同限制。$R$ 是均分差不等式中的余量。同余条件有时要求多留 $k$ 个单位。末行要求的余量大得多，此时两届委员恰好占尽全部未退出者，两组的总分之和随之固定。这正是开篇例子中六票缺档的原因。}
+\begin{cor}[\twin{Voter and candidate thresholds}{票数与候选人数的显式阈值}]\label{cor:min}
+\twin{The fewest voters are $d_*=2t+1$. At this electorate define}
+{最低票数为 $d_*=2t+1$。在此票数下，令}
+\[
+ N_1=(2t-1)k^2+tk-(4k+1)w,\qquad f_0=\max\left\{0,G_0,\ceil{\frac{N_1}{k+2w}}\right\}.
+\]
+\twin{The fewest candidates, including $D$, are}{计入退出者 $D$ 后的最低候选人数为}
+\begin{equation}\label{eq:minimum}
+\boxed{n_*=2k+1+f_0+\ind_{\{f_0\equiv1\pmod2,\ (k+2w)f_0-N_1<k\}}.}
+\end{equation}
+\end{cor}
+\begin{proof}
+\twin{Take $p=1$ in Theorem~\ref{th:main}. The correction costs at most one candidate because each extra name raises $R$ by $k+2w$. For large $f$ all conditions hold.}
+{在定理~\ref{th:main} 中取 $p=1$。每增加一名候选人，$R$ 增加 $k+2w$，所以校正最多需要再增加一人。$f$ 充分大时全部条件成立。}
+\end{proof}
+\twin{For $h\mid k$ we have $m=k$ and $w=0$. Then $f_0=G_0$ is even, and \eqref{eq:minimum} gives $n_*=(2t+1)k+t+1+((k-t)\bmod2)$. This recovers the minimum at the smallest electorate in \cite[Theorem~2]{previous}. When $h$ does not divide $k$, the two lower bounds in $f_0$ can compete, and the last term in \eqref{eq:minimum} can be necessary. Section~\ref{sec:checks} gives a seven-seat example.}
+{若 $h\mid k$，则 $m=k$、$w=0$。此时 $f_0=G_0$ 为偶数，式~\eqref{eq:minimum} 给出 $n_*=(2t+1)k+t+1+((k-t)\bmod2)$，恢复了文献~\cite[定理~2]{previous} 在最低票数下的最少候选人数。若 $h$ 不整除 $k$，则 $f_0$ 中的两项下界各有可能起决定作用，式~\eqref{eq:minimum} 的末项也可能不可省。第~\ref{sec:checks} 节给出一个七席例子。}
+\twin{More generally, for fixed $d\ge2t+1$ put}
+{一般地，给定 $d\ge2t+1$，令}
+\begin{equation}\label{eq:N}
+ N_p=(2t-p)k^2+tk-(4k+1)w,\qquad R=(pk+2w)f-N_p .
+\end{equation}
+\twin{Start at $f=\max(0,\ceil{N_p/(pk+2w)})$, also imposing $f\ge G_0$ for $p=1$. Increase $f$ by one precisely when \eqref{eq:main} fails. This suffices even if the first trial is $f=0$, because the new threshold is at most $k$ and $R$ increases by at least $k$. The candidate minimum is $n_{\min}(k,h,d)=2k+1+f$. Conversely, for fixed $n\ge2k+1$, put}
+{先取 $f=\max(0,\ceil{N_p/(pk+2w)})$，若 $p=1$ 再要求 $f\ge G_0$。仅在不满足式~\eqref{eq:main} 时将 $f$ 加一。即使从 $f=0$ 起步也只需加一次，因为新的余量门槛至多为 $k$，而 $R$ 至少增加 $k$。最低候选人数为 $n_{\min}(k,h,d)=2k+1+f$。反向，固定 $n\ge2k+1$，令}
+\[
+ p_0=\max\left\{1+\ind_{\{f<G_0\}},\quad
+ \ceil{\frac{tk(2k+1)-(4k+2f+1)w}{k(k+f)}}\right\}.
+\]
+\twin{The voter minimum is $2t+p_0$, increased by one if \eqref{eq:main} fails at $p_0$. With $f>0$, each extra vote raises $R$ by $k(k+f)\ge k$, so every electorate above the minimum works. With $f=0$, an even $p_0$ that fails is followed by a feasible odd value. The two parity thresholds in \eqref{eq:cuts} show that the minimum is always odd and that only the next even size can be missing. Figure~\ref{fig:sizes} illustrates this gap.}
+{最低票数为 $2t+p_0$，若 $p_0$ 不满足式~\eqref{eq:main} 则再加一。当 $f>0$ 时，每多一票，$R$ 增加 $k(k+f)\ge k$，故更大的票数全部可行。当 $f=0$ 时，若起点 $p_0$ 为偶数且未通过判定，则紧邻的下一个奇数可行。式~\eqref{eq:cuts} 的两个奇偶起点表明，最低可行票数总为奇数，且其后只有紧邻的偶数可能缺档。图~\ref{fig:sizes} 给出了例子。}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\linewidth]{sizes.pdf}
+\caption{\twin{Electorates at fixed field sizes. Large green dots mark the minimum $d$ in each column, dark dots other feasible sizes and small pale dots smaller infeasible sizes. The cross marks the missing six-voter profile at $n=21$.}
+{固定候选人数的可行票数。每列较大绿点为最低票数 $d$，深色点为其余可行规模，浅色小点为低于起点的不可行规模。叉表示 $n=21$ 时缺少的六票配置。}}
+
+\label{fig:sizes}
+\end{figure}
+
+\subsection{\twin{Related work and proof strategy}{相关工作与证明思路}}
+\twin{Fishburn~\cite{fishburn} showed that deleting a prespecified alternative can reverse the collective ranking of all survivors under monotone scoring rules, including Borda. Brandt, Matth\"aus and Saile~\cite{brandt} used integer linear programming to study minimal instances of voting paradoxes, including the single-winner subset choice paradox. Bredereck et al.~\cite{bredereck} count seats affected by an adjacent swap on one ballot. We delete one and the same name on every ballot, preserving all comparisons among survivors.}
+{Fishburn~\cite{fishburn} 证明，对包括 Borda 在内的单调计分规则，删除一名预先指定的候选人可以颠倒其余人的集体排名。Brandt、Matth\"aus 与 Saile~\cite{brandt} 用整数线性规划研究极小投票悖论，包括单赢家的子集选择悖论。Bredereck 等~\cite{bredereck} 考察一张票上交换相邻两人能改变多少席。本文在每张选票上删去同一个人，保留其余人之间的全部两两比较。}
+
+\twin{Brubach et al.~\cite[Appendix E, Propositions 5 and 6]{brubach} construct multiwinner elections in which every nonwinner is an extreme spoiler. Their two $k$-Borda constructions use incomplete preferences. Even with complete ballots, requiring one fixed profile to give complete turnover for every losing withdrawal is a different question. Theorem~\ref{th:overlap} specifies a single nonwinner $D$ and permits the profile to depend on $D,X,Y$.}
+{Brubach 等~\cite[附录 E，命题 5、6]{brubach} 构造了每位落选者都是极端扰乱者的多席选举，其中两项 $k$-Borda 构造采用不完整选票。即使限定完整选票，要求同一组选票下每位落选者各自退出都能导致全换，也有不同的量词。定理~\ref{th:overlap} 只指定一名落选者 $D$，选票配置可以依赖 $D,X,Y$。}
+
+\twin{Karpov and Karabekyan~\cite[Corollary 1]{kk} characterize the weak orders obtainable in a single Borda count with a fixed electorate of at least two voters. Separate realizations need not be compatible under deletion. With five names and six votes, for example, unanimity realizes any single strict ranking, yet Theorem~\ref{th:main} rules out complete turnover of two seats even without a tie restriction.}
+{Karpov 与 Karabekyan~\cite[推论 1]{kk} 刻画了给定至少两票时单次 Borda 计分可实现的弱序。分别可实现的排序未必能由同一组票通过删除实现。例如五人六票时，任一严格排名均可由一致投票实现，但由定理~\ref{th:main}，即使允许任意同分也不能全换两席。}
+
+\twin{With unrestricted electorate size, even two prescribed strict rankings of the survivors are easy to realize using the paired ballots behind Debord's margin theorem~\cite[Theorem 4.1]{margins}. Start with one ballot in the desired final order, with $D$ last. Let $c_i$ be the desired initial rank score of survivor $i$ minus its final rank score, using offsets from the bottom among survivors. For any subset $S$ and its complement $T$, choose orders on both and add}
+{若票数不限，利用 Debord 胜差矩阵实现定理中的配对选票方法~\cite[定理 4.1]{margins}，甚至可以指定未退出者的两个严格排名。先投一票，按目标终序排列，$D$ 居末。只在未退出者中从末位零分起算，记 $c_i$ 为未退出者 $i$ 的目标初序名次分减去终序名次分。对任一子集 $S$ 及其补集 $T$，各取一个顺序，加入}
+\[
+ (S,D,T),\qquad (\overline T,\overline S,D),
+\]
+\twin{where bars reverse orders. Relative to a uniform increment, $S$ gains one point per member and $D$ loses $|S|$. Placing $D$ immediately before the $S$ block on both ballots reverses these changes. For each $j\ge1$ apply the two operations to the nonempty sets $\{i:c_i\ge j\}$ and $\{i:c_i\le-j\}$ respectively. As $\sum_i c_i=0$, $D$ stays last. Deletion leaves opposite pairs. This uses $1+2(\max c_i-\min c_i)$ votes and gives no criterion for a prescribed smaller electorate.}
+{横线表示反序。扣除统一增分后，$S$ 中每人多一分，$D$ 少 $|S|$ 分。若两票都把 $D$ 改放在 $S$ 块之前，变化恰好反向。对每个 $j\ge1$，分别对 $\{i:c_i\ge j\}$ 与 $\{i:c_i\le-j\}$ 施行这两种操作，跳过空集。因 $\sum_i c_i=0$，$D$ 仍居末。删除后每对票互逆。这一构造用 $1+2(\max c_i-\min c_i)$ 票，无法据此判定较小的指定票数。}
+
+\twin{The closest size bounds come from \cite{previous}. Its Theorem~2 minimizes voters first and then candidates for complete turnover with $h\mid k$ and a common cap at both counts. The same lower bounds there hold under separate caps within the two groups. Its closing remark asks for the candidate minimum at the smallest electorate when $h\nmid k$, and for the voter minimum at fixed $2k+1\le n<n_*$ when $h\mid k$. Theorem~\ref{th:main} answers both questions and decides feasibility for every prescribed pair of sizes, including the possible gap above the voter minimum. Theorem~\ref{th:overlap} then gives every attainable overlap. The separate model of \cite[Theorem~1]{previous} requires all scores to be distinct initially and only the cutoff to be strict after withdrawal. That asymmetric requirement falls outside our common-cap model.}
+{与本文最接近的规模界见文献~\cite{previous}。该文定理~2 对两次计分采用相同上限且 $h\mid k$ 的全员更替问题，先最小化票数，再最小化候选人数。该文也证明了仅在两组内部分别限制同分时的相同下界。文末留下两个问题。若 $h\nmid k$，最低票数下至少需要多少候选人？若 $h\mid k$ 且固定 $2k+1\le n<n_*$，至少需要多少票？定理~\ref{th:main} 回答这两个问题，并判定给定人数和票数的组合能否实现，包括越过最低票数后仍可能出现的缺档。定理~\ref{th:overlap} 进而确定所有可达的名单交集。文献~\cite[定理~1]{previous} 另行研究初次分数互异、退出后只要求分界严格的情形，这一非对称限制超出了本文的共同上限模型。}
+
+\twin{The proof starts with a restriction on comparisons across the two groups. Section~\ref{sec:necessary} turns this restriction into a bound on their mean score gaps, then examines the integer slack near equality. At the smallest electorate each score level must also retain a fixed core of members. The remaining task is to realize these bounds with complete rankings. We prescribe score levels and construct permutation arrays whose rows have the required sums. Table~\ref{tab:map} separates the cases.}
+{证明从两组成员之间的比较次数入手。第~\ref{sec:necessary} 节先由此约束两次计分的均分差，再考察接近取等时的整数余量。票数最少时，每个分数档位还必须保留一批固定成员。要用完整排序达到这些下界，我们先指定分档，再构造具有所需行和的排列矩阵。表~\ref{tab:map} 列出各类构造。}
+\twin{Section~\ref{sec:inverse} inverts the criterion and shows that all smaller committee sizes permit complete turnover whenever a given size does. Section~\ref{sec:overlap} turns auxiliary candidates into continuing winners without disturbing the separation between the two groups. This proves Theorem~\ref{th:overlap}. Appendix~\ref{app:arithmetic} studies how often the correction in \eqref{eq:minimum} costs one extra candidate. Appendix~\ref{app:checks} reports finite checks.}
+{第~\ref{sec:inverse} 节反解判据，证明只要某一规模的委员会能全换，规模更小的也能全换。第~\ref{sec:overlap} 节在保持两组严格分隔的同时将辅助人提升为共同当选者，从而证明定理~\ref{th:overlap}。附录~\ref{app:arithmetic} 研究式~\eqref{eq:minimum} 中的校正需要多用一人的频率。附录~\ref{app:checks} 给出有限复算。}
+\begin{table}[htbp]
+\centering\small
+\caption{\twin{Construction at the first feasible electorate of each parity or the smallest feasible field. For $f,w>0$ the comparison uses $N$ and $H_{\max}$ of Section~\ref{sec:common}.}{各奇偶起点或最低人数下的构造。当 $f,w>0$ 时，分类用到第~\ref{sec:common} 节的 $N$ 与 $H_{\max}$。}}\label{tab:map}
+\begin{tabular}{@{}P{.34\linewidth}P{.48\linewidth}r@{}}
+\toprule
+\twin{Parameters}{参数范围}&\twin{Construction}{构造方法}&\twin{Section}{节}\\
+\midrule
+$f=0$ & \twin{Blocks or a mixed final ballot}{分块或混排末票} &\ref{sec:zero}\\
+$f>0,\ w=0$ &\twin{Middle vacancies and auxiliary weights}{中孔分档与辅助位置权重}&\ref{sec:div}\\
+\midrule
+\multicolumn{3}{@{}l}{\twin{For $f,w>0$ and $N<kH_{\max}$}{当 $f,w>0$ 且 $N<kH_{\max}$ 时}}\\
+$H\ge2$ &\twin{II. Shift two auxiliary positions}{情形二，调整两个辅助位置}&\ref{sec:common}\\
+$H=1$ &\twin{III. Mix the two groups}{情形三，两组混排}&\ref{sec:common}\\
+\midrule
+\multicolumn{3}{@{}l}{\twin{For $f,w>0$ and $N\ge kH_{\max}$ (Case I)}{当 $f,w>0$ 且 $N\ge kH_{\max}$ 时（情形一）}}\\
+$d\ge6$ &\twin{Four permutations and interleaving}{四列调分与组内穿插}&\ref{sec:four}--\ref{sec:blocks}\\
+$d=5,\ w\le m+1$ &\twin{Zero residual gains in \eqref{eq:costs}}{式~\eqref{eq:costs} 中的剩余增分为零}&\ref{sec:blocks}\\
+$d=5,\ w>m+1$ &\twin{Paired costs and punctured intervals}{成对费用与带空位区间}&\ref{sec:fivefill}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\twin{Necessary conditions}{必要条件}}\label{sec:necessary}
+\twin{Let $S,S'$ denote the two scores, and $L_x=S(x)-S'(x)$ the number of votes on which $x$ is above $D$. Write $\Delta=\mean{A}-\mean{B}$ and $\Delta'=\overline{S'}_B-\overline{S'}_A$. For $a\in A,b\in B$, at least one ballot ranks $b$ above $a$, so}
+{记两次得分为 $S,S'$，$L_x=S(x)-S'(x)$ 是 $x$ 领先 $D$ 的票数。令 $\Delta=\mean{A}-\mean{B}$，$\Delta'=\overline{S'}_B-\overline{S'}_A$。对 $a\in A,b\in B$，至少一张票把 $b$ 排在 $a$ 前，故}
+\begin{equation}\label{eq:pair}
+ S(a)-S(b)+S'(b)-S'(a)=L_a-L_b\le d-1 .
+\end{equation}
+\twin{The initial span between the highest $a$ and lowest $b$ is at least $2t-1$, giving $d\ge2t+1$. Each group has total distance at least $L=\sum_{i=0}^{k-1}\floor{i/h}=(k(t-1)-w)/2$ from its end nearest the cutoff. Thus both mean gaps are at least $\mu=1+2L/k=t-w/k$.}
+{初始得分最高的旧人 $a$ 和得分最低的新人 $b$ 之间至少相差 $2t-1$，故 $d\ge2t+1$。每组相对于靠近分界一端的总距离至少为 $L=\sum_{i=0}^{k-1}\floor{i/h}=(k(t-1)-w)/2$，故两次均分差都至少为 $\mu=1+2L/k=t-w/k$。}
+
+\begin{lem}\label{lem:mean}
+\[
+ (k+f)d\ \ge\ (2k+f)\Delta+(2k+f+1)\Delta'.
+\]
+\end{lem}
+\begin{proof}
+\twin{On each ballot let $x$ count members of $A$ below $D$, and $b$ members of $B$ above $D$. Then $M_0=\sum(x+b)=k(d-\Delta-\Delta')$. Each comparison won by a new member against an old one is covered by at least one of these two events, so their total $P$ satisfies $P\le kM_0$. For each auxiliary name on a ballot, let $\alpha,\beta$ count the old and new members above it. Then $\beta-\alpha\le b$ above $D$ and $\beta-\alpha\le x$ below $D$. Internal comparisons cancel in the difference of group totals. Comparisons with $D$ contribute $k(\Delta+\Delta')$. Thus}
+{逐票令 $x$ 为 $D$ 之后的 $A$ 组人数，$b$ 为 $D$ 之前的 $B$ 组人数。于是 $M_0=\sum(x+b)=k(d-\Delta-\Delta')$。每次新人领先旧人至少被这两种位置之一覆盖，故总次数 $P$ 满足 $P\le kM_0$。对每票每名辅助人，令 $\alpha,\beta$ 为排在其前的旧、新委员人数。该人在 $D$ 前时 $\beta-\alpha\le b$，在 $D$ 后时 $\beta-\alpha\le x$。两组总分相减时组内比较抵消，与 $D$ 的比较贡献 $k(\Delta+\Delta')$。于是}
+\[
+ dk^2+k\Delta'=2P+\sum(\beta-\alpha)\le(2k+f)M_0 .
+\]
+\twin{Substitution of $M_0$ proves the assertion.}{代入 $M_0$ 即得。}
+\end{proof}
+\twin{Lemma~\ref{lem:mean} already rules out six votes in the ten-seat example. After withdrawal the twenty survivors share $6\binom{20}{2}=1140$ points, an average of $57$. If the lowest winner scores at least $58$, the other group averages at most $56$. Otherwise every loser scores at most $56$. Since the groups have equal size, in either case $\Delta'\ge2$. The initial cutoff gives $\Delta\ge1$. With $f=0$ the lemma would require $60\ge20\Delta+21\Delta'\ge62$. This contradiction uses no bound on ties. In general the lemma gives}
+{仅用引理~\ref{lem:mean} 即可排除十席例子中的六票。退出后二十人共得 $6\binom{20}{2}=1140$ 分，平均 $57$ 分。若当选者最低分至少为 $58$，则另一组的均分至多为 $56$。否则每名落选者至多得 $56$ 分。由于两组人数相同，两种情形都有 $\Delta'\ge2$。初次分界又给出 $\Delta\ge1$。取 $f=0$，引理将要求 $60\ge20\Delta+21\Delta'\ge62$，矛盾。这里没有用到任何同分上限。一般地，由引理得}
+\begin{equation}\label{eq:slack}
+\begin{aligned}
+ R&=k\bigl((k+f)d-(4k+2f+1)\mu\bigr)\\
+  &\ge(2k+f)k(\Delta-\mu)+(2k+f+1)k(\Delta'-\mu)\ge0 .
+\end{aligned}
+\end{equation}
+\twin{If $f=0$ and $d$ is even, let the post-withdrawal minimum of $B$ be $z$. Write the totals of $B,A$ as $kz+L+v$ and $k(z-1)-L-u$, with $u,v\ge0$. Their sum is $dk(2k-1)$, so $v-u$ is an odd multiple of $k$. Consequently $\Delta'\ge\mu+1$ and $R\ge k(2k+1)$.}
+{若 $f=0$ 且 $d$ 偶，记退出后 $B$ 最低分为 $z$，$B,A$ 两组总分分别为 $kz+L+v$ 和 $k(z-1)-L-u$，其中 $u,v\ge0$。它们之和为 $dk(2k-1)$，故 $v-u$ 是 $k$ 的奇数倍。因此 $\Delta'\ge\mu+1$ 且 $R\ge k(2k+1)$。}
+
+\subsection{\twin{The modular obstruction}{同余阻碍}}
+\twin{Suppose $0\le R<k$. The quantities $k(\Delta-\mu)$ and $k(\Delta'-\mu)$ are nonnegative integers. Lemma~\ref{lem:mean} forces both to vanish. Thus both groups occupy consecutive levels with $h$ people per level except for $r$ at the far end. Hence $\sum x\equiv\sum b\equiv w\pmod k$ by comparing each group's two totals and using $2L\equiv-w\pmod k$. Thus $M_0=pk+2w$. For each auxiliary name on each ballot let $z$ indicate that $D$ is above it. Define}
+{设 $0\le R<k$。因 $k(\Delta-\mu)$ 和 $k(\Delta'-\mu)$ 是非负整数，引理~\ref{lem:mean} 迫使二者均为零。两组必须各占连续分档，除外端有 $r$ 人外，其余每档 $h$ 人。比较两次总分并利用 $2L\equiv-w\pmod k$ 得 $\sum x\equiv\sum b\equiv w\pmod k$，且 $M_0=pk+2w$。对每票每名辅助人，令 $z$ 指示 $D$ 是否在其之前。置}
+\[
+ P_0=kM_0-P,\qquad U=\sum(\alpha-kz+x),\qquad V=\sum(kz+b-\beta).
+\]
+\twin{All three are nonnegative. Keeping the slack in Lemma~\ref{lem:mean} gives $R=2P_0+U+V$. The initial old total is}
+{三者均非负。保留引理~\ref{lem:mean} 中的余量得 $R=2P_0+U+V$。初始旧组总分为}
+\[
+ d\binom k2+dk^2-P+dk-\sum x+\sum\alpha\equiv L\pmod k.
+\]
+\twin{The corresponding new total is $d\binom k2+P+\sum b+\sum\beta\equiv-L\pmod k$. Put $B_0=d\binom k2$. We have $M_0\equiv2w\pmod k$ and $kM_0\equiv0\pmod k$. Hence $P_0\equiv-P$, $U\equiv\sum\alpha+fw$ and $V\equiv fw-\sum\beta$ modulo $k$. Substitution gives}
+{新组相应为 $d\binom k2+P+\sum b+\sum\beta\equiv-L\pmod k$。记 $B_0=d\binom k2$。由 $M_0\equiv2w\pmod k$ 及 $kM_0\equiv0\pmod k$，模 $k$ 下有 $P_0\equiv-P$、$U\equiv\sum\alpha+fw$、$V\equiv fw-\sum\beta$。代入得}
+\[
+ P_0+U\equiv L-B_0+(f+1)w,\qquad
+ P_0+V\equiv L+B_0+(f+1)w\pmod k.
+\]
+\twin{Since $k\mid 2B_0$, both residues equal $\rho=L-B_0+(f+1)w$ modulo $k$.}
+{因 $k\mid 2B_0$，两式均模 $k$ 同余于 $\rho=L-B_0+(f+1)w$。}
+\twin{The two nonnegative quantities on the left sum to less than $k$, hence are equal. In particular $R-2\rho=k(pf+2pk-4t-p+1+4w)$ is divisible by $2k$. This requires $p(f+1)$ odd.}
+{左侧两个非负量的和小于 $k$，故二者必相等。于是 $R-2\rho=k(pf+2pk-4t-p+1+4w)$ 被 $2k$ 整除，要求 $p(f+1)$ 为奇数。}
+
+\subsection{\twin{The fixed core at the minimum electorate}{最低票数下的固定核心}}
+\twin{For $p=1$, equality at the extremes in \eqref{eq:pair} forces the initial levels to be the consecutive integers $c,\ldots,c+2t-1$. If $L_b=0$ for $b\in B$, then $S(D)\ge S(b)+d=S'(b)+d>S'(a)+d\ge S(a)$ for every $a\in A$, a contradiction. The highest old and lowest new members thus have losses $d,1$ and post-withdrawal scores $c-2,c-1$. Every old member started at or above $c+t$ and loses at most $d$ points. Every new member started at or below $c+t-1$ and loses at least one. The strict final cutoff therefore puts the old scores in $[c-t-1,c-2]$ and the new scores in $[c-1,c+t-2]$. Each interval contains exactly $t$ integers, all needed to accommodate the group. Number each group's levels from $0$ to $t-1$ in increasing order. Old members can only move up and new members only down.}
+{当 $p=1$ 时，式~\eqref{eq:pair} 在端点取等，初始两组占据连续整数 $c,\ldots,c+2t-1$。若 $b\in B$ 的损分 $L_b=0$，则对每个 $a\in A$ 均有 $S(D)\ge S(b)+d=S'(b)+d>S'(a)+d\ge S(a)$，矛盾。初始最高旧人和最低新人因此分别损失 $d,1$ 分，退出后得 $c-2,c-1$。旧人起初至少得 $c+t$ 分，至多损失 $d$ 分。新人起初至多得 $c+t-1$ 分，至少损失一分。结合退出后的严格分界，旧人得分落在 $[c-t-1,c-2]$，新人得分落在 $[c-1,c+t-2]$。两个区间各含恰好 $t$ 个整数，每组都必须占全这些档位。组内各档从低到高依次编号为 $0$ 至 $t-1$，旧人只能上移，新人只能下移。}
+\twin{At least $k-ih$ old members start at level $i$ or higher, while at most $(t-1-i)h$ finish strictly higher. At least $r$ stay at $i$ throughout. The analogous statement holds for $B$. Choose $r$ stationary names per level in each group to obtain cores $A_0,B_0$ of size $m$ with losses $d,1$.}
+{旧组初始在第 $i$ 档及以上的至少有 $k-ih$ 人，退出后严格高于该档的至多 $(t-1-i)h$ 人，故每档至少有 $r$ 人始终处于第 $i$ 档。对 $B$ 同理。每档各取 $r$ 名不动者，形成大小为 $m$ 的核心 $A_0,B_0$，分别损失 $d,1$ 分。}
+
+\twin{Restrict to the two cores and $D$. Every new core member must beat every old core member on its only ballot above $D$. Each ballot therefore reads $(B_v^+,A_0,D,B_v^-)$ with $\sum b_v=m$, where $b_v=|B_v^+|$. Its old-minus-new mean gap is $m+1-(2m+1)b_v/m$. Restoring one name decreases this by at most $b_v/m$ on that ballot and by at most one in total. The full-profile core gap is $t$. Thus}
+{只看两核心与 $D$。每位核心新人只有一次排在 $D$ 前，该票还必须领先全部核心旧人。各票形如 $(B_v^+,A_0,D,B_v^-)$，$b_v=|B_v^+|$，$\sum b_v=m$。该票上旧核心对新核心均分差为 $m+1-(2m+1)b_v/m$。放回一人每票至多使差值减少 $b_v/m$，合计至多减少 1。完整配置的两核心均分差为 $t$，故}
+\[
+ 2w+f\ge d(m+1)-2m-1-t=(2t-1)m+t.
+\]
+\twin{Equality precludes splitting $A_0$ on any ballot, since that would strictly reduce the saving. Its mean score is then congruent to $d(m-1)/2$ modulo one, but also to $(t-1)/2$. Therefore $f\ge G_0$. This proves necessity.}
+{若取等，任何票上都不能切开 $A_0$，否则减少量达不到上限。核心旧人的均分模 1 既为 $d(m-1)/2$ 又为 $(t-1)/2$，故 $f\ge G_0$。必要性证毕。}
+
+\section{\twin{Permutation arrays}{排列工具}}
+\twin{We now prove sufficiency. Write ballots from best to worst. A position or offset within a list counts the entries to its right. A column permuting $\ints{a}$ orders $a$ names by decreasing offset. A neutral pair of columns sums to $a-1$ in every row. We can also pad a whole election in either of two ways. Adding a name at the bottom of every ballot gives it zero and raises each other score by $d$ at both counts. Adding a ballot and its reverse raises scores uniformly, by $n-1$ initially and by $n-2$ after withdrawal.}
+{以下证明充分性。选票从左到右按偏好递减书写，内部偏移指列表中排在自己右侧的人数。将 $\ints{a}$ 的一列排列按偏移降序读出即可为 $a$ 人排序。每行之和为 $a-1$ 的两列称为互补列对。整场选举可用两种方式扩充。每票末尾增加同一人，新人独得零分，原有候选人前后均增加 $d$ 分。增加一票及其反序，原先所有人同增 $n-1$ 分，退出后未退出者同增 $n-2$ 分。}
+
+\begin{lem}[\twin{Consecutive levels}{连续分档}]\label{lem:levels}
+\twin{Let $a=jl$ with $j,l\ge1$ and $D_0\ge3$. Set $\epsilon=(D_0(a-1)-j+1)\bmod 2$. Using $D_0$ permutations of $\ints a$, the row sums can be made equal to}
+{设 $a=jl$，$j,l\ge1$，$D_0\ge3$，$\epsilon=(D_0(a-1)-j+1)\bmod 2$。可用 $D_0$ 个 $\ints a$ 的排列，使行和为}
+\begin{equation}\label{eq:levels}
+ \frac{D_0(a-1)}2+z-\frac{j-1}2+\epsilon(1/2-B),\qquad 0\le z<j ,
+\end{equation}
+\twin{with each $z$ occurring $l$ times. Here $B$ indicates the upper half of a designated column if $\epsilon=1$, in which case $a$ is even. Only three columns for odd $D_0$ or two for even $D_0$ need be used, with neutral pairs for the rest. When $D_0$ is odd and $\epsilon=1$, leaving offset $a/2$ vacant in the designated column changes the error term to $1/2$ in every row.}
+{每个 $z$ 恰有 $l$ 行。若 $\epsilon=1$，则 $a$ 偶，$B$ 指示指定列的偏移是否在较高的一半。$D_0$ 奇时只需三列，$D_0$ 偶时只需两列，其余用互补列对。当 $D_0$ 奇且 $\epsilon=1$ 时，若在指定列空出偏移 $a/2$，所有行的误差项都变成 $1/2$。}
+\end{lem}
+\begin{proof}
+\twin{For even $D_0$ and odd $j$, partition into blocks of length $j$ in opposite block orders. Use internal offsets $i,(i+\floor{j/2})\bmod j$. Their sums run through $j$ consecutive integers. For even $j$ use blocks of length $j/2$ in opposite block orders, with the same offset $i$ in both columns. The centered sums are $2i-j/2+1$. Taking $z=2i+B$ yields \eqref{eq:levels}.}
+{若 $D_0$ 偶而 $j$ 奇，分块长度为 $j$，两列块序互逆，内部偏移为 $i,(i+\floor{j/2})\bmod j$，两者之和取遍连续 $j$ 个整数。若 $j$ 偶，分块长度为 $j/2$，块序仍互逆，两列同用内部偏移 $i$。中心化行和为 $2i-j/2+1$，令 $z=2i+B$ 即得式~\eqref{eq:levels}。}
+
+\twin{For odd $D_0$ we give the three-column construction of \cite[Lemma~6]{previous}. For odd order $2v+1$ a Kotzig array~\cite{kotzig} can be written as}
+{若 $D_0$ 奇，沿用文献~\cite[引理~6]{previous} 的三列构造。奇数阶 $2v+1$ 的 Kotzig 数组~\cite{kotzig} 可写成}
+\[
+ (i,y,z_0),\qquad y=(i+v)\bmod(2v+1),\qquad z_0=3v-i-y .
+\]
+\twin{The third column lists the evens and then the odds in decreasing order. If $l=2v+1$, expand each triple to $(ji+z,jy+z,jz_0+j-1-z)$ for $z\in\ints j$.}
+{第三列先列偶数再列奇数，各自递减。若 $l=2v+1$，把每个三元组按 $z\in\ints j$ 展开成 $(ji+z,jy+z,jz_0+j-1-z)$ 即可。}
+
+\twin{Let $l=2v$ and $Q=\ceil{j/2}$. For $u\in\ints j$ write $u+Q=bj+u'$ with $0\le u'<j$. Form $l$ pairs $(x,y)$ per residue and put $a_0=v+y-x-b$. Normally $x$ runs through $\ints{2v}$ and $y$ reverses each of its two halves. Then $a_0$ visits every odd index twice if $b=0$ and every even index twice if $b=1$. When $\epsilon=1$ and $u'=0$, instead take the above Kotzig array of order $2v+1$, drop the row $i=0$, and use $(x,y)=(z_0,2v-y_{\rm old})$. This gives $a_0=i-1$ and omits $v$ in the second coordinate.}
+{设 $l=2v$、$Q=\ceil{j/2}$。对 $u\in\ints j$ 写 $u+Q=bj+u'$，其中 $0\le u'<j$。每个余数配 $l$ 对 $(x,y)$，置 $a_0=v+y-x-b$。通常令 $x$ 取遍 $\ints{2v}$，$y$ 分别反转前后两半。于是 $b=0$ 时 $a_0$ 对每个奇下标取两次，$b=1$ 时对每个偶下标取两次。若 $\epsilon=1$ 且 $u'=0$，改取上面的 $2v+1$ 阶数组，删去 $i=0$ 行，用 $(x,y)=(z_0,2v-y_{\rm old})$。此时 $a_0=i-1$，第二个坐标空出 $v$。}
+
+\twin{Among ordinary residues both carries occur $\floor{j/2}$ times, so each $a_0$ occurs $j$ times. Number these occurrences by $z\in\ints j$ and take}
+{普通余数的两种进位各有 $\floor{j/2}$ 次，故每个 $a_0$ 恰出现 $j$ 次。以 $z\in\ints j$ 编号，取}
+\[
+ (ja_0+z,\ jx+u,\ a-1+\epsilon-jy-u').
+\]
+\twin{The first two columns are permutations, and the third has precisely the asserted range with the possible middle vacancy. The sum is $(3a-j-2+\epsilon)/2+z$. Compressing the vacancy proves the lemma.}
+{前两列为排列，第三列的范围正是所需的可能带中孔的集合。行和为 $(3a-j-2+\epsilon)/2+z$。压缩中孔即得结论。}
+\end{proof}
+
+\begin{lem}[\twin{A transfer pair}{两列调分}]\label{lem:paircols}
+\twin{On $k$ rows let $T,H$ be sets and $c$ a row. Two permutations of $\ints k$ realize deviations from $k-1$ equal to $k\ind_T-|T|$. We may also add $\ind_H-|H|\ind_{\{c\}}$ if $c\in T$ or $T\cap H=\varnothing$.}
+{在 $k$ 行中取集合 $T,H$ 和一行 $c$。两列 $\ints k$ 的排列可使行和相对 $k-1$ 的偏差为 $k\ind_T-|T|$。若 $c\in T$ 或 $T\cap H=\varnothing$，还可再加 $\ind_H-|H|\ind_{\{c\}}$。}
+\end{lem}
+\begin{proof}
+\twin{Assign the highest $|T|$ offsets of the first column to $T$. When the extra adjustment is desired, arrange the two blocks so that $H\setminus\{c\}$ lies immediately below $c$. If $c\in T$, place its designated companions in $T$ at the bottom of that block, with $c$ just above them, and the others at the top of the lower block. Otherwise all the required rows are in the lower block. Now for each first offset $x$ assign $k-1-((x+|T|)\bmod k)$ in the second column. This gives the basic deviations. For the adjustment move $c$ down past its companions in the first column alone.}
+{把第一列最高的 $|T|$ 个偏移给 $T$。若需附加调整，先在两区块内安排次序，使 $H\setminus\{c\}$ 紧邻 $c$ 下方。若 $c\in T$，将属于 $T$ 的指定行排在该块底部，$c$ 紧靠其上，把低区的指定行排在低区顶部。否则所需各行全在低区。此时再对第一列的每个偏移 $x$，在第二列赋值 $k-1-((x+|T|)\bmod k)$，得到基本偏差。若需调整，最后仅在第一列中令 $c$ 下降越过这些行。}
+\end{proof}
+
+\section{\twin{Two committees and the withdrawing candidate}{恰好两届委员和一名退出者}}\label{sec:zero}
+\twin{When $f=0$, every survivor belongs to one of the two committees. By adjoining a ballot and its reverse we can increase $d$ by two, so only the first feasible value of each parity needs a construction. The first possible odd and even values of $d$ in the test are respectively}
+{当 $f=0$ 时，每名未退出者都属于两届委员中的一组。添加一张票及其反序可将 $d$ 增加二，因此只需分别构造奇数票与偶数票的起点。判定条件给出的票数 $d$ 的奇数、偶数起点分别为}
+\begin{equation}\label{eq:cuts}
+\begin{split}
+ D_o&=\begin{cases}
+ 4t-3& k\ge4m+t,\\
+ 4t-1& k<4m+t\le3k,\\
+ 4t+1& 3k<4m+t,
+ \end{cases}
+\qquad
+ D_e=\begin{cases}
+ 4t& 2k\ge4m+t+1,\\
+ 4t+2& 2k<4m+t+1,\ w>0,\\
+ 4t+4& w=0 .
+ \end{cases}
+\end{split}
+\end{equation}
+\twin{Indeed, the odd threshold is $d\ge 4t-4+(4m+t)/k-w/k^2$. For even $d$ add $2+1/k$. Rounding uses $0\le w/k<1$ and $4w\ge t+1$ if $w>0$. The only case $p=1$ here has $t=2$ and $w\ge3m+2$, so $G_0\le0$. Thus $D_e-D_o$ is 1 or 3. In the latter case $D_o+1$ is the unique missing size above the minimum, because a reverse pair adds two votes. In this and subsequent sections assume $h\le k$.}
+{事实上，奇数下界为 $d\ge 4t-4+(4m+t)/k-w/k^2$，$d$ 为偶数时再加 $2+1/k$。取整时用到 $0\le w/k<1$ 以及 $w>0$ 时 $4w\ge t+1$。这里出现 $p=1$ 只可能是 $t=2$ 且 $w\ge3m+2$，此时 $G_0\le0$。由此 $D_e-D_o$ 只能是 1 或 3。相差 3 时，由于增加一对反序票可补两票，高于起点的票数中恰好只有 $D_o+1$ 缺档。以下设 $h\le k$。}
+
+\key{\twin{The case $D_o=4t+1$.}{奇数起点 $D_o=4t+1$}}
+\twin{Use $2t$ ballots $(A,D,B)$ and $2t$ ballots $(B,A,D)$. Partition $\ints k$ into blocks of length $t$ with a possibly shorter last block. In the final ballot write $D$ at the bottom, then, working upwards, list the old and then the new members of each block. In a block starting at $b$ of length $l$, the offsets of pair $i\in\ints l$ are $1+2b+i,1+2b+l+i$. In two earlier ballots give each group internal offsets $k-b-l+i,k-1-b-i$. These are permutations. The other internal columns form neutral pairs. The two chosen columns plus the last offsets give $2k-l+i,2k+i$. The earlier ballots have a fixed old advantage $2t$ from outside the groups. Both cutoffs are therefore strict by one point, as the loss difference is $2t$. At most one member per block occupies a level, and $\ceil{k/t}\le h$. Candidate $D$ scores $2tk$, strictly below both groups.}
+{用 $2t$ 张 $(A,D,B)$ 和 $2t$ 张 $(B,A,D)$。把 $\ints k$ 切成长度为 $t$ 的块，末块可短。末票底部写 $D$，再从下往上逐块写旧人、新人。首下标为 $b$、长度为 $l$ 的块内，第 $i\in\ints l$ 对的偏移为 $1+2b+i,1+2b+l+i$。从前面的票中取两张，两组内部都用排列 $k-b-l+i,k-1-b-i$。其余内部列配成互补对。两列加末票偏移为 $2k-l+i,2k+i$。前面各票组外比较给旧人固定优势 $2t$，损分差也为 $2t$，故前后两次分界都相差一分。每档每块至多一人，且 $\ceil{k/t}\le h$。退出者 $D$ 得 $2tk$ 分，低于两组。}
+
+\subsection{\twin{A common score calculation}{其余起点的统一计分}}
+\twin{For the two smaller odd starting points set $\varepsilon=0$, and for the even starting point set $\varepsilon=1$. Write $a=2t+\varepsilon$ and $P=d-a$. Split $A=A_0\cup I$, $B=B_0\cup J$ into cores of size $m$ and outer sets of size $w$. Use}
+{对较小的两个奇数起点取 $\varepsilon=0$，偶数起点取 $\varepsilon=1$。令 $a=2t+\varepsilon$、$P=d-a$。写 $A=A_0\cup I$、$B=B_0\cup J$，核心大小为 $m$，外围大小为 $w$。选票如下}
+\[
+ \underbrace{(A,D,B)}_{a-2\ \twin{\text{copies}}{\text{张}}},\quad
+ U=(J,A,D,B_0),\quad L=(A_0,D,B,I),\quad
+ \underbrace{(B,A,D)}_{P-1\ \twin{\text{copies}}{\text{张}}},\quad (Z,D).
+\]
+\twin{The list $Z$ mixes the two groups freely. Use one table of $k$ rows and $d$ columns for each group. For the old committee the entries are offsets within $A$, except that the last column counts all offsets in $Z$. Column $L$ must give $I$ the lowest $w$ offsets. For $B$ use the same conventions with $I$ replaced by $J$, but read ordinary offsets in reverse and interchange columns $U,L$. Read its last entry as the complement of the actual offset about $2k-1$. The two tables can otherwise be constructed independently.}
+{$Z$ 可混排两组。两组各用一张 $k$ 行 $d$ 列的表。旧表填 $A$ 内部偏移，末列改填完整的 $Z$ 偏移。$L$ 列的最低 $w$ 个偏移必须给 $I$。新表为 $B$ 填写，用 $J$ 替代 $I$，将普通偏移反序读出并交换 $U,L$ 列。末列填实际偏移关于 $2k-1$ 的补数。其余部分两表可独立设计。}
+
+\twin{For a row sum $V$ put $S^*=V+(a-1)k+m+d-(k+1)\ind_I$. Counting names below the row in each ballot gives $S^*$ for the old score and $2kd+P-S^*$ for the new score, evaluated on its own table. In either table require}
+{对行和 $V$ 置 $S^*=V+(a-1)k+m+d-(k+1)\ind_I$。逐票数后方人数，旧人得 $S^*$，新人用自己的表得 $2kd+P-S^*$。两张表都要求}
+\begin{equation}\label{eq:levelgoal}
+ V=C+(k+1)\ind_I+z,\qquad z\in
+ \begin{cases}
+ \ints t & \twin{\text{$r$ times each in the core}}{\text{核心每档 $r$ 人}},\\
+ \ints{t-1} & \twin{\text{$h-r$ times each outside}}{\text{外围每档 $h-r$ 人}} .
+ \end{cases}
+\end{equation}
+\twin{The required number of comparisons in $Z$ won by old members against new members is}
+{$Z$ 中旧人领先新人的比较次数取为}
+\begin{equation}\label{eq:mix}
+ s=\frac{(4w-(2a-d)k-t-\varepsilon)k+w}{2}.
+\end{equation}
+\twin{The numerator is even since $t(k-r)$ is even. The inequalities in \eqref{eq:cuts} give $0\le s<k^2$. Each last column then sums to $\binom k2+s$, so the two constants $C$ coincide. New members win $k(Pk+2w)-s$ cross comparisons. Hence}
+{因 $t(k-r)$ 为偶数，分子为偶数。由式~\eqref{eq:cuts} 得 $0\le s<k^2$。两表末列的列和均为 $\binom k2+s$，故常数 $C$ 相同。新人共赢得 $k(Pk+2w)-s$ 次跨组比较。因此}
+\[
+ \Delta=(d-2P)k-4w+2s/k+a-2w/k=t-w/k .
+\]
+\twin{The mean of $z$ is $(\mu-1)/2$. Thus $\min S(A)=kd+(P+1)/2=\max S(B)+1$ and $\min S(B)>S(D)=ak$. Losses on $A_0,I,B_0,J$ are respectively $d,d-1,P,P+1$. Outer rows move up by one in each virtual table. The cutoff after deletion is $1+\varepsilon$, and no score has multiplicity above $h$.}
+{$z$ 的均值为 $(\mu-1)/2$，故 $\min S(A)=kd+(P+1)/2=\max S(B)+1$，且 $\min S(B)>S(D)=ak$。$A_0,I,B_0,J$ 分别损失 $d,d-1,P,P+1$ 分。两张虚拟表的外围行均上移一档。退出后分界差为 $1+\varepsilon$，同分人数不超过 $h$。}
+
+\subsection{\twin{Splitting the mixed column}{分割混排列}}\label{sec:mix}
+\twin{Number rows by $i\in\ints k$, assigning names later. Write $s=\lambda k+b$ with $0\le b<k$, and put}
+{用 $i\in\ints k$ 编号，稍后再填人名。写 $s=\lambda k+b$、$0\le b<k$，置}
+\[
+ H_b=[k-b,k),\qquad W=[k-\lambda,k),\qquad c=k-\lambda-1 .
+\]
+\twin{The two last columns are}
+{两张表的末列分别取}
+\begin{equation}\label{eq:last}
+ X_i=i+\lambda+\ind_{H_b}(i),\qquad
+ Y_i=i+k\ind_W(i)+b\ind_{\{c\}}(i).
+\end{equation}
+\twin{The first list consists of the interval from $\lambda$ through $\lambda+k$ with $\lambda+k-b$ omitted. The complements of the second fill the remaining positions. Use Lemma~\ref{lem:paircols} with $T=I$ on both sides. On the new side use a further pair with $T=\ints k\setminus W$ and the extra adjustment for $H_b,c$. Its sum plus $Y$ equals $X+k-1$. Up to constants this leaves $z+\ind_I$ to be produced using a few columns including $X$.}
+{第一列取遍从 $\lambda$ 到 $\lambda+k$ 的整数，唯独空出 $\lambda+k-b$。第二列的补数恰填余位。两侧都用引理~\ref{lem:paircols} 取 $T=I$。新表再取 $T=\ints k\setminus W$ 的一对，附加 $H_b,c$ 的调整。这一对加 $Y$ 等于 $X+k-1$。略去常数后，只需用包含 $X$ 的几列给出 $z+\ind_I$。}
+
+\twin{If $d$ is odd, take the three columns of Lemma~\ref{lem:levels} for $j=1,l=k$, ordering rows by the designated column, which after compression is $i$. Replace it by $X_i$. If $d$ is even use $k-1-i,X_i$ instead. The sum in either case is constant plus a bit on a set $G$. For even $d$ or odd $k$ we have $G=H_b$. For odd $d$ and even $k$ the bit comes from $\ind_{H_b}-\ind_{[k/2,k)}$ up to a constant. Thus $G=\ints{k/2}\cup H_b$ when $b<k/2$, and $G=[k-b,k/2)$ otherwise. From \eqref{eq:mix},}
+{若 $d$ 奇，取引理~\ref{lem:levels} 中 $j=1,l=k$ 的三列，按指定列递增编号，压缩后该列是 $i$。把它换成 $X_i$。若 $d$ 偶则用两列 $k-1-i,X_i$。总和均为常数加一个集合 $G$ 的指示量。$d$ 偶或 $k$ 奇时 $G=H_b$。$d$ 奇且 $k$ 偶时，指示量来自 $\ind_{H_b}-\ind_{[k/2,k)}$ 加常数。故 $b<k/2$ 时 $G=\ints{k/2}\cup H_b$，否则 $G=[k-b,k/2)$。由式~\eqref{eq:mix} 得}
+\begin{equation}\label{eq:flag}
+ 2b\equiv w+k(p+1-t-pk)\pmod{2k},\qquad
+ |G|=\begin{cases}
+ w/2&t\equiv1\pmod 2,\\
+ (k+w)/2&t\equiv0\pmod 2 .
+ \end{cases}
+\end{equation}
+\twin{For odd $t$ put all high rows into $I$ and fill it to size $w$. For even $t$ choose $I$ from the high rows. Add two columns in opposite block orders, with $I$ below the core in $L$. Within each part use the even two-column construction of Lemma~\ref{lem:levels}, with $j=t,t-1$ respectively for the core and the outside. For odd $j$ the bit is constant on that part. For even $j$ assign the upper half of the designated column to the high rows, which are exactly half the part. This cancels the variable error in \eqref{eq:levels}. The mean bit outside exceeds the core mean by $1/2$, as required by $z+\ind_I$. Empty parts are ignored. This uses seven and nine columns on the two sides for odd $d$, or six and eight for even $d$. Pad with neutral pairs.}
+{$t$ 奇时把全部高行放入 $I$ 再补足 $w$ 行，$t$ 偶时从高行中选出 $I$。再用块序互逆的两列，$L$ 列将 $I$ 放在核心之下。核心、外围分别以 $j=t,t-1$ 应用引理~\ref{lem:levels} 的偶数两列构造。$j$ 奇时本组标记相同，$j$ 偶时高行恰占本组一半，把指定列的上半偏移给它们，抵消式~\eqref{eq:levels} 中的可变误差。外围的标记均值比核心高 $1/2$，正好符合 $z+\ind_I$。空组略去。$d$ 奇时两侧用七列和九列，$d$ 偶时用六列和八列。其余以互补列对补齐。}
+\subsection{\twin{Seven and five votes}{七票与五票}}\label{sec:five}
+\twin{To save two columns on the new side it suffices to have $W\subseteq I$ and either $c\in I$ or $H_b\subseteq W$. Indeed use one pair with $T=I\setminus W$ and the extra adjustment of Lemma~\ref{lem:paircols}. Adding it to $Y$ gives exactly $X+k-1+k\ind_I-w$.}
+{若 $W\subseteq I$，且 $c\in I$ 或 $H_b\subseteq W$，则新表可省两列。只用一对 $T=I\setminus W$ 的排列，附加引理~\ref{lem:paircols} 的调整。它与 $Y$ 之和恰为 $X+k-1+k\ind_I-w$。}
+
+\key{\twin{Seven votes.}{七票}}
+\twin{Here $t=2$. Strengthen the cap to $h'=k-r'$ where $r'=\floor{(3k-2)/8}\ge r$. Use $r'$ in place of $r$ and recompute $w=k-2r'$. Write $x=3k-8r'-2\in\ints8$. Then $4w=k+2+x$, $\lambda=\floor{x/2}$ and $2b=w+(x\bmod2)k$. Except when $k=8$, $\lambda<w$ and $\lambda\le b$. For the first inequality use $x<k+2$ for $k\ge6$ and check $k=4,5$ directly. For the second, odd $k$ is immediate. For even $k$ it suffices that $3x\le k+2$, leaving $k=4,6,8,10,12,14$ with $x=2,0,6,4,2,0$ respectively. Since $H_b\subseteq G$, the required rows can be selected in $I$, including $c$ if $b>\lambda$.}
+{此时 $t=2$。将上限收紧到 $h'=k-r'$，其中 $r'=\floor{(3k-2)/8}\ge r$。以 $r'$ 替代 $r$，重新计算 $w=k-2r'$。写 $x=3k-8r'-2\in\ints8$，则 $4w=k+2+x$、$\lambda=\floor{x/2}$、$2b=w+(x\bmod2)k$。除 $k=8$ 外，有 $\lambda<w$、$\lambda\le b$。第一式在 $k\ge6$ 时用 $x<k+2$，$k=4,5$ 直接代入。第二式在 $k$ 奇时显然。若 $k$ 偶，只需 $3x\le k+2$，余下 $k=4,6,8,10,12,14$ 分别有 $x=2,0,6,4,2,0$。因 $H_b\subseteq G$，可按要求选取 $I$，在 $b>\lambda$ 时包含 $c$。}
+
+\twin{When $k=8$ take $I=\{0,3,6,7\}$ on the new side, exchange entries 3 and 5 of $Y$ (zero-based), and use the pair below. Its sum with the modified $Y$ is $X+7+8\ind_I-4$.}
+{当 $k=8$ 时，新表取 $I=\{0,3,6,7\}$。互换 $Y$ 的第 3、5 行（从 0 起），用下列一对。它和改后的 $Y$ 之和为 $X+7+8\ind_I-4$。}
+\[
+ (7,0,1,2,4,5,3,6),\qquad(7,6,5,2,0,3,4,1).
+\]
+
+\key{\twin{Five votes.}{五票}}
+\twin{Here $t=2$ and $k\ge8r+2$. Put $q=\floor{k/2}$, so $\lambda=q-4r-1$ and $b=k-r$ for odd $k$, $b=q-r$ for even $k$. We must make the triple containing $X$ supply the prescribed column $L$ as well. Let $x_i$ be that column and $y_i$ the other ordinary column. Use}
+{此时 $t=2$、$k\ge8r+2$。令 $q=\floor{k/2}$，则 $\lambda=q-4r-1$，$k$ 奇时 $b=k-r$，$k$ 偶时 $b=q-r$。必须让含 $X$ 的三列同时给出受限列 $L$。记该列为 $x_i$，另一普通列为 $y_i$，取}
+\[
+\begin{array}{ll}
+ k=2q+1 & y_i=(i+q)\bmod k,\quad x_i=3q-i-y_i,\\[2pt]
+ k=2q & a_i=i+\ind_{[q,k)}(i),\quad v_i=(a_i+q+1)\bmod(k+1),\\
+       & x_i=3q-a_i-v_i,\quad y_i=v_i-1 .
+\end{array}
+\]
+\twin{For odd $k$, $x$ lists descending evens then descending odds. For even $k$ it lists descending odds then descending evens, and $v$ omits zero. Thus both columns are permutations. Set $I=\{i:x_i<w\}$. The core consists of the first $r$ rows of each run. The sum $x_i+y_i+X_i$ takes two adjacent values, the lower one exactly on $\ints r$ for odd $k$ or $[q,q+r)$ for even $k$. This yields $z+\ind_I$ up to a constant. As $q\ge4r+1$, $W\cup\{c\}\subseteq I$. The single transfer pair on each side now completes \eqref{eq:levelgoal}.}
+{若 $k$ 奇，$x$ 先列递减偶数、再列递减奇数。若 $k$ 偶，顺序相反，且 $v$ 恰好漏掉零。两列均为排列。取 $I=\{i:x_i<w\}$，核心为两段各自最前的 $r$ 行。$x_i+y_i+X_i$ 只取相邻两值，低值行在 $k$ 奇时恰为 $\ints r$，在 $k$ 偶时恰为 $[q,q+r)$。这就给出了 $z+\ind_I$ 加常数。因 $q\ge4r+1$，有 $W\cup\{c\}\subseteq I$。两侧各用一对调分列即完成式~\eqref{eq:levelgoal}。}
+
+\begin{cor}
+\twin{For $h<k$, simultaneous achievement of $n=2k+1$ and $d=2t+1$ is equivalent to $8h\ge7k+2$. In this case $d=5$.}
+{对 $h<k$，同时达到 $n=2k+1$ 与 $d=2t+1$ 的充要条件是 $8h\ge7k+2$，此时 $d=5$。}
+\end{cor}
+\begin{proof}
+\twin{Only $t=2$ can give $D_o=2t+1$ in \eqref{eq:cuts}. Its condition is $k\ge8(k-h)+2$, which itself forces $t=2$ for $h<k$.}
+{式~\eqref{eq:cuts} 中只有 $t=2$ 可能使 $D_o=2t+1$。相应条件为 $k\ge8(k-h)+2$，在 $h<k$ 时又足以推出 $t=2$。}
+\end{proof}
+\section{\twin{Auxiliary candidates and divisible caps}{辅助人与整除情形}}\label{sec:div}
+\twin{Fix a feasible pair of sizes according to the test, with $f>0$. If $d$ reaches the starting point of its own parity in \eqref{eq:cuts}, use Section~\ref{sec:zero} and pad. Otherwise reduce $f$ to the smallest positive integer passing the test for this $d$. We will append names after the construction. We have $1\le p\le2t$ except possibly $p=2t+2$ when $w=0$. Put}
+{给定通过判定的规模，设 $f>0$。若 $d$ 已达到式~\eqref{eq:cuts} 中同奇偶性的起点，就用第~\ref{sec:zero} 节的选票扩充。否则把 $f$ 缩至该 $d$ 下满足判定的最小正整数，构造后再补足人数。此时 $1\le p\le2t$，唯一可能的例外是 $w=0$ 时 $p=2t+2$。令}
+\begin{equation}\label{eq:sigma}
+ \sigma=(p(f+1)+1)\bmod 2,\qquad N=N_p,\qquad R=(pk+2w)f-N\ge\sigma k .
+\end{equation}
+
+\subsection{\twin{Divisible caps}{整除情形}}
+\twin{Suppose $w=0$ and $1\le p\le2t$. Let $H=t(2k+1)-pk$ and $\eta=(p(k-1)-t+1)\bmod2$. Then $H\ge t$ and $pf-H\ge\eta$. Indeed $R=k(pf-H)$, and at equality $pf=H$ we have $\sigma=\eta$. In each committee realize $t$ levels of $h$ names with internal sums}
+{设 $w=0$、$1\le p\le2t$。置 $H=t(2k+1)-pk$、$\eta=(p(k-1)-t+1)\bmod2$。则 $H\ge t$ 且 $pf-H\ge\eta$。这是因为 $R=k(pf-H)$，而 $pf=H$ 时 $\sigma=\eta$。每组内部做出 $t$ 档，每档 $h$ 人，行和为}
+\[
+ \frac{d(k-1)+\eta}2+z-\frac{t-1}2,\qquad z\in\ints t .
+\]
+\twin{Use Lemma~\ref{lem:levels} with one middle vacancy if $\eta=1$. For even $d$ and even $t$ this means taking an additional neutral pair and leaving offset $k/2$ vacant in its first column, giving one extra point exactly to the rows with $B=1$ in \eqref{eq:levels}.}
+{应用引理~\ref{lem:levels}，$\eta=1$ 时留一个中孔。若 $d$ 和 $t$ 均偶，就用额外一对互补列，在其中第一列空出偏移 $k/2$，恰好给式~\eqref{eq:levels} 中 $B=1$ 的各行多加一分。}
+
+\twin{Fix an ordered list $F$ of $f$ auxiliary candidates. Use $2t$ ballots $(A,D,B,F)$, reversing $F$ in the first $p$. Start the other $p$ ballots with $(B,A,D)$ and insert $F$ in order before $D$. Fill the two vacancies if present, one in each group. Place $H-\eta$ entries between groups and all others below $A$. The capacity inequality $pf\ge H+\eta$ suffices, since we may place the vacancies in distinct ballots for $p\ge2$. For $p=1$ there is room in its one ballot.}
+{固定 $f$ 人的辅助列表 $F$。用 $2t$ 张 $(A,D,B,F)$，其中前 $p$ 张将 $F$ 反序。另 $p$ 张以 $(B,A,D)$ 为底稿，在 $D$ 之前依次插入 $F$。若有中孔，先填两组各一个中孔。另放 $H-\eta$ 个位置在两组之间，其余放在 $A$ 之下。$p\ge2$ 时可分票放两个中孔，$p=1$ 时同一票足够，因此容量条件 $pf\ge H+\eta$ 足够。}
+
+\twin{Each middle placement reduces the mean gap by $1/2$, giving $\Delta=2t(k+1)-pk-H=t$. The two losses are $d,p$, so $\Delta'=t$. The scores of the remaining candidates satisfy}
+{每个中点使均分差减少 $1/2$，故 $\Delta=2t(k+1)-pk-H=t$。两组损分为 $d,p$，于是 $\Delta'=t$。其余得分满足}
+\[
+\begin{aligned}
+ S(D)&=2t(k+f),\\
+ \min S(B)-S(D)&=t+pf-H+p+\tfrac{d(k-1)-\eta-(t-1)}2\ \ge t+p,\\
+ S(F_i)&=2t(f-1)+p-(2t-p)i+kz_i,\qquad 0\le i<f .
+\end{aligned}
+\]
+\twin{Here $z_i$ sums the weights $3/2,1,1/2,0$ for the middle of $B$, between groups, the middle of $A$, and below $A$. The weights are nonincreasing with $i$ and sum over $i$ to $H$. If $p<2t$, all auxiliary scores are distinct and below $S(D)$ by at least $(2t-p)(k+1)-k/2>0$, since $z_i\le p+1/2$. If $p=2t$, minimality gives $f=1$ and $z_0=t$, again strictly below $D$ in score. Each auxiliary loses $p$ points. These bounds put them below both groups at both counts. The remaining case $p=2t+2$ follows by adding a reverse pair to $p=2t,f=1$.}
+{其中 $z_i$ 逐票累加权重，位于 $B$ 中点、组间、$A$ 中点、$A$ 下方时分别记 $3/2,1,1/2,0$。权重随 $i$ 非增，且对 $i$ 求和为 $H$。若 $p<2t$，所有辅助人得分互异，由 $z_i\le p+1/2$ 知比 $S(D)$ 至少低 $(2t-p)(k+1)-k/2>0$ 分。若 $p=2t$，最小性给出 $f=1$，此时 $z_0=t$，得分仍严格低于 $D$。每人损失 $p$ 分，故两次都在两组以下。剩下 $p=2t+2$ 时，在 $p=2t,f=1$ 的构造上增加一对反序票。}
+\section{\twin{A common construction with auxiliary candidates}{有辅助人时的统一构造}}\label{sec:common}
+\twin{It remains to handle $w>0$, so $t,h\ge2$. Keep \eqref{eq:sigma} and the reduced $f$. For odd $p$ we have $N>0$, since otherwise $d$ already reaches $D_o$. When $p=1$ put $Q=N/(k+2w)$, $g=(2t-1)m+t-2w$ and $e=(m-t)\bmod2$. Then}
+{只剩 $w>0$，故 $t,h\ge2$。沿用式~\eqref{eq:sigma} 与缩小后的 $f$。$p$ 奇时必有 $N>0$，否则 $d$ 已达到 $D_o$。若 $p=1$，置 $Q=N/(k+2w)$、$g=(2t-1)m+t-2w$、$e=(m-t)\bmod2$，则}
+\begin{equation}\label{eq:q}
+ Q-g=\frac{dw(w-m-1)}{m+3w}.
+\end{equation}
+\twin{If $w\le m+1$ then $g>0$, $Q\le g$, and $f=g+e$ is even and satisfies the test. If $w>m+1$ then $Q-g>d/4>1$, so the core condition follows from the mean bound.}
+{若 $w\le m+1$，则 $g>0$、$Q\le g$，且 $f=g+e$ 为偶数，满足判定。若 $w>m+1$，则 $Q-g>d/4>1$，故核心限制自动由均分下界推出。}
+
+\subsection{\twin{Ballots and parameters}{选票与参数}}
+\twin{Let $F$ be an ordered list of the $f$ auxiliary candidates. Table~\ref{tab:ballots} specifies the ballot types before their internal orders are chosen. Put $q=\min(p,\floor{(d-3)/2})$. The list $T$ interleaves $I$ and $F$. Its mirror $\bar T$ reverses that order and replaces $I$ with corresponding members of $J$. In each $E$ ballot the prefix $F_1$ and suffix $F_2$ concatenate to $F$. Distribute the total prefix length $H$ by filling one ballot at a time.}
+{令 $F$ 为 $f$ 名辅助人的有序列表。表~\ref{tab:ballots} 列出尚未指定内部次序的各类选票。置 $q=\min(p,\floor{(d-3)/2})$。列表 $T$ 混排 $I$ 与 $F$，镜像 $\bar T$ 将其反转，并将 $I$ 中的成员替换为 $J$ 中的对应者。每张 $E$ 票中的前段 $F_1$ 与后段 $F_2$ 合起来为 $F$。前段长度之和为 $H$，按票逐张填满。}
+\begin{table}[htbp]
+\centering\small
+\caption{\twin{Ballot types for $f,w>0$, before the changes in Cases II and III. Lists run from best to worst.}{当 $f,w>0$ 时，在情形二、三作局部调整之前的票型。每行从左到右偏好递减。}}\label{tab:ballots}
+\begin{tabular}{@{}llP{.49\linewidth}@{}}
+\toprule
+\twin{Copies}{票数}&\twin{Order}{次序}&\twin{Role}{作用}\\
+\midrule
+$2t-2$ & $(A,D,B,F)$ & \twin{Reverse $F$ on $q$ of these regular ballots.}{普通票，其中 $q$ 张将 $F$ 反序。}\\
+$1$ & $U=(\bar T,A,D,B_0)$ & \twin{The new outer set lies above $D$.}{新组外围在 $D$ 之前。}\\
+$1$ & $L=(A_0,D,B,T)$ & \twin{The old outer set lies below $D$.}{旧组外围在 $D$ 之后。}\\
+$p$ & $E=(B,F_1,A,F_2,D)$ & \twin{The prefix separates the two groups.}{辅助人前段隔开两组。}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\twin{Write $h_i$ for the number of auxiliary names below $i\in I$ in $T$, and take $h_i=0$ in the core. For any prescribed $0\le s\le wf$ set $s=vw+l$ with $0\le l<w$. Give the top $l$ members of $I$ exactly $v+1$ names below them and the others $v$, keeping $F$ in order. Then $\sum h_i=s$. Put}
+{记 $h_i$ 为 $T$ 中排在 $i\in I$ 后面的辅助人数，核心行取 $h_i=0$。任给 $0\le s\le wf$，写 $s=vw+l$、$0\le l<w$。保持 $F$ 的次序，让 $I$ 最前 $l$ 人后面恰有 $v+1$ 名辅助人，其余人后面各有 $v$ 名。于是 $\sum h_i=s$。置}
+\[
+ H_{\max}=pf-\sigma,\qquad H\equiv p+1\pmod2,\qquad c=(Hk-N)/2 .
+\]
+\twin{The parity condition is satisfied by $H_{\max}$ and makes $c$ integral since $t(k-r)$ is even.}
+{$H_{\max}$ 满足所需奇偶性，且因 $t(k-r)$ 偶，该条件保证 $c$ 为整数。}
+
+\key{\twin{Case I. Internal interleaving.}{情形一，组内穿插}}
+\twin{If $N\ge kH_{\max}$ take $H=H_{\max}$ and $s=wf+c=(R-\sigma k)/2\in[0,wf]$. Use the lists as stated.}
+{若 $N\ge kH_{\max}$，取 $H=H_{\max}$、$s=wf+c=(R-\sigma k)/2\in[0,wf]$。直接使用上述选票。}
+
+\twin{All $p=1$ instances here belong to Case I. For $w\le m+1$ we have $\sigma=0$, $f=g+e$ and $N-kH_{\max}=w((2t-3)k-1)-ek\ge0$ (if $e=1$, $t\ge3$). For $w>m+1$, at $H=H_{\max}$ minimality gives $R(f-1)<(1-\sigma)k$ and $s<w+(1-\sigma)k$, where $R(f-1)$ denotes \eqref{eq:N} with one fewer name. Thus $s\le wf$ whenever $f$ is odd or $f\ge4$, since $w>m$. For $t\ge3$ we have $k\ge9$ and $Q>k/3$, so $f\ge4$. For $t=2$,}
+{这里 $p=1$ 全属情形一。若 $w\le m+1$，则 $\sigma=0$、$f=g+e$ 且 $N-kH_{\max}=w((2t-3)k-1)-ek\ge0$（$e=1$ 时 $t\ge3$）。若 $w>m+1$，先取 $H=H_{\max}$，最小性给出 $R(f-1)<(1-\sigma)k$，从而 $s<w+(1-\sigma)k$，其中 $R(f-1)$ 为式~\eqref{eq:N} 中辅助人数减一后的值。因 $w>m$，当 $f$ 奇或 $f\ge4$ 时均有 $s\le wf$。若 $t\ge3$，则 $k\ge9$、$Q>k/3$，故 $f\ge4$。若 $t=2$，则}
+\begin{equation}\label{eq:Nfive}
+ N=(m+w)(3m-w)+2m+w>0,\qquad w\le3m+1 .
+\end{equation}
+\twin{At $w=3m,3m+1$ one has $f=1$ by substitution. Therefore $f=2$ requires $w\le3m-1$, giving $N\ge k+2m+w>2k$ and $s<2w$.}
+{在 $w=3m,3m+1$ 时代入可得 $f=1$。故 $f=2$ 时必有 $w\le3m-1$，由 $N\ge k+2m+w>2k$ 得 $s<2w$。}
+
+\twin{If $N<kH_{\max}$, choose the smallest positive $H$ of the required parity with $Hk>N$ and set $s=wf$. Necessarily $H\le H_{\max}$ and $p\ge2$.}
+{若 $N<kH_{\max}$，选满足所需奇偶性及 $Hk>N$ 的最小正整数 $H$，取 $s=wf$。必有 $H\le H_{\max}$ 且 $p\ge2$。}
+
+\key{\twin{Case II. Shifting two auxiliary positions.}{情形二，调整两个辅助位置}}
+\twin{If $H\ge2$, then $0<c<k$. Indeed $(H-2)k\le N$ by minimality or $N>0$ for odd $p$, and equality is impossible since $N\equiv-w\pmod k$. When $f\ge2$, the first $E$ ballot has at least two prefix members because we fill the prefixes in order. On that ballot move the last member of $F_1$ just past the first $c$ members of $A$, and the first member of $F_1$ just before the last $c$ members of $B$. If $f=1$, do this on separate ballots, interchanging their virtual $B$ orders. This awards one point to the specified old members and takes one point from the corresponding new members.}
+{若 $H\ge2$，则 $0<c<k$。由最小性或 $p$ 奇时 $N>0$ 得 $(H-2)k\le N$，又因 $N\equiv-w\pmod k$ 不可能取等。当 $f\ge2$ 时，因各票前段依次填满，第一张 $E$ 票的前段至少有两人。在该票中将 $F_1$ 的末人放在 $A$ 最前 $c$ 人之后，将 $F_1$ 的首人放在 $B$ 最后 $c$ 人之前。若 $f=1$，分两票进行，并交换这两票的虚拟 $B$ 次序。指定的旧人各加一分，相应新人各减一分。}
+
+\key{\twin{Case III. Mixing the two groups.}{情形三，两组混排}}
+\twin{If $H=1$ then $p$ is even, $N<k$ and $f=1$ by minimality. Keep one $E$ ballot with the auxiliary between groups. On the other $E$ ballots the auxiliary lies below both groups. Produce $c$ comparisons in which old members beat new ones on these ballots. Since $p\le2t$,}
+{若 $H=1$，则 $p$ 偶，$N<k$，且由最小性 $f=1$。保留一张 $E$ 票的组间位置。其余 $E$ 票的辅助人均放在两组之后，在这些票中增加 $c$ 次旧人领先新人的比较。由 $p\le2t$ 得}
+\[
+ 0<2c=k-N\le (1-t)k+(4k+1)(k-1)<4k^2 .
+\]
+\twin{For $p=2$ subtract at least $2k^2$ from the upper bound, so $c<k^2$. If $c\ge k^2$ we thus have $p\ge4$, and we exchange the whole groups on one ballot, leaving $c-k^2$ comparisons. On a separate ballot mix the groups as in \eqref{eq:last} for the remaining number.}
+{$p=2$ 时上界还可减去至少 $2k^2$，故 $c<k^2$。若 $c\ge k^2$，则 $p\ge4$，在一张票上整块交换两组，还剩 $c-k^2$ 次。另取一张票，按式~\eqref{eq:last} 混排所余次数。}
+
+\subsection{\twin{Scoring both committees}{两组的计分核对}}
+\twin{Use the two tables of Section~\ref{sec:zero}, interchanging $U,L$ and reversing orders on the new side. Pair the outer names in the order of the two virtual $L$ columns. This ensures that $\bar T$ realizes the required order of $J$, even when the tables differ. In Case II add 1 to the $c$ highest offsets of the affected virtual column in each table. In Case III use full mixed offsets and complements, adding $k$ to every row in both tables for any whole-group exchange. Write $V_i$ for the resulting row sum. The target in either table is}
+{沿用第~\ref{sec:zero} 节两张表，在新表中对调 $U,L$ 并反序，按两表虚拟 $L$ 列的次序将外围成员配对。即使两张表不同，$\bar T$ 也能给出所需的 $J$ 次序。情形二对两表中相应虚拟列最高的 $c$ 个偏移各加 1。情形三用混排的完整偏移及补数，若有整块交换则两表各行均再加 $k$。记所得行和为 $V_i$，两张表的目标都是}
+\begin{equation}\label{eq:goal}
+ V_i+h_i=C+(k+f+1)\ind_I(i)+z_i
+\end{equation}
+\twin{with level counts as in \eqref{eq:levelgoal}. Both tables have the same column totals after the adjustments, and the same $\sum h_i$, so $C$ agrees. Counting the other names below an old member gives}
+{档位人数同式~\eqref{eq:levelgoal}。调整后两表的列总和相同，$\sum h_i$ 相同，故 $C$ 也相同。逐票计算旧人之后的其他候选人，得到}
+\[
+ S^*_i=V_i+h_i-(k+f+1)\ind_I(i)+(2t-1)k+m+d+(2t-1)f+pf-H .
+\]
+\twin{The new score equals $2kd+p+(4t-2)f+2pf-H-S^*_i$ evaluated on its own table. Indeed the complementary sums before the adjustments are $2k+2f$ per regular ballot, $4k+2f$ for $U,L$ together and $2k+1+2f-|F_1|$ per $E$ ballot. Each modification gives opposite changes in the two score formulas.}
+{新人在本表计算，得分为 $2kd+p+(4t-2)f+2pf-H-S^*_i$。事实上，修改前的互补和为每张普通票 $2k+2f$，$U,L$ 合计 $4k+2f$，每张 $E$ 票 $2k+1+2f-|F_1|$。各项修改在两张表的计分式中符号相反。}
+
+\twin{Put $c_+=\max(c,0)$. In all cases $2(s+c_+)=2wf+Hk-N$. Before the modifications there are $k(pk+2w)$ cross comparisons won by new members. The auxiliary contribution $\sum(\beta-\alpha)$ of Lemma~\ref{lem:mean} is $2wf-2s+Hk$. Case II reduces that term by $2c$ and Case III reduces the comparison count by $c$. Hence}
+{令 $c_+=\max(c,0)$，则三种情形均有 $2(s+c_+)=2wf+Hk-N$。修改前新人赢得 $k(pk+2w)$ 次跨组比较，引理~\ref{lem:mean} 中辅助人贡献的 $\sum(\beta-\alpha)$ 为 $2wf-2s+Hk$。情形二将该项减去 $2c$，情形三将比较次数减去 $c$。故}
+\[
+ k\Delta=dk^2-2k(pk+2w)+2tk-2w-2wf+2s-Hk+2c_+=tk-w .
+\]
+\twin{Equation~\eqref{eq:goal} therefore gives an initial cutoff gap of one. The losses $d,d-1,p,p+1$ give a final gap of one, with each outer level shifted by one. Both counts obey the cap.}
+{所以式~\eqref{eq:goal} 给出一分的初始分界差。损分 $d,d-1,p,p+1$ 令外围档位各移一档，退出后分界差仍为一分。两次都满足重数上限。}
+\subsection{\twin{The other candidates}{其他候选人}}
+\twin{Let $B_*=\min S(B)$. The preceding calculation gives}
+{记 $B_*=\min S(B)$。由上面的计分式得}
+\[
+ S(D)=2tk+(2t-1)f,\qquad
+ B_*-S(D)=p(k+f)-H/2+(p+1)/2-t>0 .
+\]
+\twin{An auxiliary name scores $2k+f$ on $U,L$ together and loses $p+1$ on deletion. Its initial score, for index $i$ starting at zero, is}
+{每名辅助人在 $U,L$ 共得 $2k+f$ 分，退出时损失 $p+1$ 分。按从零起的下标 $i$，其初始得分为}
+\[
+ S(F_i)=2k+f+p+(2t-2+p-q)(f-1)-(2t-2+p-2q)i+kZ_i .
+\]
+\twin{Here $Z_i$ counts the occurrences in $F_1$, adding $c/k$ for the move into $B$ and subtracting $c/k$ for that into $A$ in Case II. Since the two moves are at opposite ends of a prefix, or cancel when $f=1$, $Z_i$ is nonincreasing and $kZ_i\le pk+k-1$. As $2q\le d-3$, the auxiliary scores strictly decrease. Only one may tie $D$, allowed since $h\ge2$. Now $p/2\le q\le p\le2t$ and $H\le pf$ imply}
+{$Z_i$ 统计处在 $F_1$ 中的次数，情形二移入 $B$ 时加 $c/k$，移入 $A$ 时减 $c/k$。因两个动作在同一前段的两端，或在 $f=1$ 时抵消，故 $Z_i$ 非增且 $kZ_i\le pk+k-1$。由 $2q\le d-3$，辅助人得分严格递减，至多一人和 $D$ 同分，因 $h\ge2$ 而允许。由 $p/2\le q\le p\le2t$ 及 $H\le pf$ 得}
+\[
+ B_*-\max_i S(F_i)\ \ge\ (2t-3)k+qf-H/2+t-\tfrac12+p/2-q>t-1 .
+\]
+\twin{Since $\min S'(A)=B_*-t-p$, the auxiliary names stay below both committees.}
+{因 $\min S'(A)=B_*-t-p$，退出后辅助人仍然低于两组。}
+
+\subsection{\twin{Completing Cases II and III}{情形二和三的排列表}}
+\twin{The key distinction is whether the score adjustment can be supplied by moving an auxiliary name. In Case II we have two such positions. In Case III only one is available, and exchanges between the groups supply the adjustment.}
+{两个分支的区别在于，能否通过移动辅助人给指定行调分。情形二有两个可用的辅助位置。情形三只有一个，须借助两组之间的次序交换调分。}
+\twin{Here $h_i=f\ind_I(i)$, so \eqref{eq:goal} reduces to \eqref{eq:levelgoal}. For $b=c\bmod k$, $2b\equiv w+k(p+1-t-pk)\pmod{2k}$ by the choice of $H$. Thus \eqref{eq:flag} applies. In Case II the column $i+\ind_{H_b}(i)$ is provided directly by the two moves, one on each side. Use the pair for $T=I$, the bit construction and the two level columns of Section~\ref{sec:mix}. No pair for the complement of $W$ is needed. This takes seven columns for odd $d$ or six for even $d$, both available.}
+{这里 $h_i=f\ind_I(i)$，故式~\eqref{eq:goal} 化成式~\eqref{eq:levelgoal}。取 $b=c\bmod k$，由 $H$ 的选法有 $2b\equiv w+k(p+1-t-pk)\pmod{2k}$，可直接用式~\eqref{eq:flag}。情形二中的两个移动直接在两侧各给出一列 $i+\ind_{H_b}(i)$。应用第~\ref{sec:mix} 节中 $T=I$ 的一对排列、生成高低标记的列和两列分档即可，无需给 $W$ 的补集调分。$d$ 奇时用七列，$d$ 偶时用六列，票数都足够。}
+
+\twin{In Case III apply the full mixed construction with $s$ in \eqref{eq:last} replaced by $c\bmod k^2$. It takes six and eight columns. If $d=6$ then $t=p=2$, and $N<k$ implies $w>m$. In the notation of \eqref{eq:last},}
+{情形三应用完整混排，将式~\eqref{eq:last} 所用的 $s$ 换为 $c\bmod k^2$。两侧分别需六列和八列。若 $d=6$，则 $t=p=2$，由 $N<k$ 得 $w>m$。按式~\eqref{eq:last} 的记号，}
+\[
+ \lambda=2w-k-1=w-m-1<w,\qquad b=(k+w)/2>\lambda .
+\]
+\twin{All of $W$ and the row just below it lie in $G=H_b$, so they can be included in $I$. The merged pair of Section~\ref{sec:five} saves the two missing columns.}
+{$W$ 及其紧下方的一行都在 $G=H_b$ 中，可全部选入 $I$。第~\ref{sec:five} 节合并调分列的方法恰好省下两列。}
+\section{\twin{Concentrating a balanced sum with four permutations}{四列排列的调分定理}}\label{sec:four}
+\twin{Case I leaves a prescribed total of crossings to distribute among rows. Gains as equal as possible suit the score levels, but placing the crossings on one ballot calls for whole blocks and at most one partial block. The next result converts one distribution into the other using four permutation columns. We use it for $d\ge6$. The two-column special case asks for the multiset of differences of two permutations, a question related to permutation X-rays~\cite{xray}. Here $n$ denotes the number of rows.}
+{情形一还需把给定总数的穿插分配到各行。为了得到所需分档，各行的增分要尽量均匀。若想把穿插集中在一张票上，则宜让若干行越过整块，至多一行越过部分成员。下一定理用四列排列完成这两种分配之间的转换，供 $d\ge6$ 时使用。两列情形属于两排列之差的多重集问题，与排列的 X 射线有关~\cite{xray}。本节 $n$ 指行数。}
+
+\begin{thm}\label{th:four}
+\twin{Let $n\ge M\ge1$ and $0\le S\le nM$ be integers. Let $b_i$ be $n$ integers with sum $S$ differing by at most one. There exist four permutations of $\ints n$ and marks $T_i$ such that}
+{给定整数 $n\ge M\ge1$、$0\le S\le nM$。设 $b_i$ 是总和为 $S$，两两相差至多一的 $n$ 个整数。存在四个 $\ints n$ 的排列及标记 $T_i$，使}
+\begin{equation}\label{eq:four}
+ \sum_{j=1}^4\pi_j(i)=2(n-1)+b_i-T_i .
+\end{equation}
+\twin{The nonzero marks consist of $\floor{S/M}$ copies of $M$ and the remainder $S\bmod M$ if nonzero. The pairing of marks with costs $b_i$ is part of the construction. Four columns are best possible in general.}
+{非零标记恰为 $\floor{S/M}$ 个 $M$ 和可能的一个非零余数 $S\bmod M$。标记与费用 $b_i$ 的配对由构造决定。一般情形下四列最优。}
+\end{thm}
+
+\begin{proof}
+\twin{Group each of the at most two costs into batches of $M$, with a shorter batch for any remainder. Put $q=\floor{n/M}$. First suppose there are at most $2q$ batches. Use $q$ disjoint intervals of length $M$ in $\ints n$, placing at most two batches in each and the two shorter ones together if both occur. A cost will be an edge $x\to y$ with $y-x=b_i-T_i$. We arrange equal in- and out-degrees at each point, at most two. Work in local coordinates modulo $M$.}
+{将至多两种费用分别每 $M$ 个分成一批，余下不足一批的也单独成批。令 $q=\floor{n/M}$。先设总批数不超过 $2q$。在 $\ints n$ 中取 $q$ 个互不相交的长度 $M$ 的区间，每区至多放两批，若有两批未满则放在同一区。每个费用对应一条边 $x\to y$，要求 $y-x=b_i-T_i$，各点入度与出度相等且均至多为二。以下在各区间内使用模 $M$ 的局部坐标。}
+
+\twin{A full batch of cost $b$ uses the translation $x\mapsto x+b\bmod M$. For a shorter batch divide its length by the period $M/\gcd(M,b)$. The quotient counts full orbits, the remainder gives the length of one short path. Concatenate the at most two short paths. Their total displacement is $l=S\bmod M$ modulo $M$. If $l=0$, start at zero and the path is closed. This includes the empty path. If $l>0$, let $a$ be the last step and start at $x_0=\max(0,a-l)$. The last endpoint before modification is $x_0+l<M$, which is at least $a$. The last step therefore did not wrap. Redirect it to $x_0$, giving exactly the mark $l$.}
+{费用为 $b$ 的整批取平移 $x\mapsto x+b\bmod M$。短批的长度除以平移周期 $M/\gcd(M,b)$，商指定完整轨道数，余数给出一条短链的长度。将至多两条短链依次连接，首尾位移模 $M$ 为 $l=S\bmod M$。若 $l=0$，从零起步即闭合，允许空链。若 $l>0$，记末步费用为 $a$，取起点 $x_0=\max(0,a-l)$。修改前末端为 $x_0+l<M$，且不小于 $a$，故末步没有越界。令末步改回 $x_0$，其标记恰为 $l$。}
+
+\twin{Within each cost the path uses distinct sources in a single orbit. Choose its full orbits outside that orbit, possible since the short batch has length less than $M$. The degree bound follows. Add loops to bring all degrees to two. Splitting each vertex into a source and a target yields a 2-regular bipartite multigraph. Alternate colors around each even cycle to obtain two perfect matchings. Each color supplies a pair of columns, putting $y,n-1-x$ on the edge $x\to y$. Give each original edge its own row, with an added loop of the opposite color on that row. There are exactly enough such loops since there are $n$ original edges and $n$ edges of each color. This proves \eqref{eq:four} in the first case.}
+{每种费用的短链起点在同一轨道上互异。因短批长度小于 $M$，完整轨道可在该轨道之外选足，故满足度数要求。补自环使各点入度、出度均为二。将各点拆成出发与到达两份，得到二正则二分多重图。沿偶圈交替染色，得到两组完美匹配。每色给出一对排列，边 $x\to y$ 对应 $y,n-1-x$。每条原边独占一行，同一行另配异色的补入自环。因原边共 $n$ 条，每种颜色也恰有 $n$ 条边，所需自环数正好。第一种情形下式~\eqref{eq:four} 得证。}
+
+\key{\twin{One interval and three batches.}{一个区间、三批费用}}
+\twin{There are at most $\ceil{n/M}+1$ batches. More than $2q$ is possible only for $n=M+x$ with $0<x<M$, one cost occurring more than $M$ times and the other present. Replacing costs and marks by $M-b_i,M-T_i$ and complementing all four permutations preserves the assertion. Thus we may assume $M+x-y$ costs $b$ and $y$ costs $b+1$, where $0<y<x$ and $b<M$.}
+{总批数至多 $\ceil{n/M}+1$。超过 $2q$ 只可能是 $n=M+x$、$0<x<M$，一种费用出现超过 $M$ 次，另一种也出现。把费用和标记换成 $M-b_i,M-T_i$ 并将四列取补，结论不变。故可设有 $M+x-y$ 个 $b$ 和 $y$ 个 $b+1$，其中 $0<y<x$ 且 $b<M$。}
+
+\twin{Begin with all costs equal to $b$. Use a full translation on the first $M$ rows in the first pair, in the interval $[x,n)$. On the other $x$ rows the pair is neutral, with offsets $\ints x$ freely assignable in its first column. On these $x$ rows use the single short batch construction in the second pair, completing it neutrally on the first $M$ rows. Write $r=bx\bmod M$. Among the $x$ rows choose a row $z$ with mark $r$. If $r=0$ some mark there is zero since $b<M$.}
+{先令全部费用为 $b$。第一对列在前 $M$ 行用区间 $[x,n)$ 的整组平移。其余 $x$ 行该列对互补，第一列的 $\ints x$ 偏移可自由分配。对这 $x$ 行在第二列对使用单一短批构造，其余位置在前 $M$ 行互补填入。令 $r=bx\bmod M$。在 $x$ 行中选标记为 $r$ 的行 $z$。若 $r=0$，由 $b<M$ 知一定有零标记。}
+
+\twin{In the free first column we can lower one row by $j$ and raise $j$ others by one by rotating a consecutive interval of length $j+1$. If $r+y\le M$, lower $z$ by $y$ and change its mark to $r+y$. The $y$ raised rows get cost $b+1$.}
+{在自由的第一列中轮转一段长度 $j+1$ 的连续偏移，可使一行下降 $j$、另 $j$ 行各升一位。若 $r+y\le M$，让 $z$ 下降 $y$，把其标记改成 $r+y$，上升的 $y$ 行费用改成 $b+1$。}
+
+\twin{If $r+y>M$, set $l=r+y-M$. There is another row $z'$ of mark zero, for otherwise $bx\ge M(x-1)+r$ gives $r\le M-x$, a contradiction. On disjoint intervals lower $z$ by $M-r$ and $z'$ by $l-1$. Change their marks to $M,l$. Give cost $b+1$ to the $y-1$ raised rows and to $z'$ itself, whose deviation changes by $1-l$. The two intervals together have length $y+1\le x$. This proves existence. Optimality follows from the next proposition.}
+{若 $r+y>M$，令 $l=r+y-M$。必有另一行 $z'$ 标记为零，否则 $bx\ge M(x-1)+r$ 推出 $r\le M-x$，矛盾。在两段不相交的区间内，使 $z$ 下降 $M-r$，$z'$ 下降 $l-1$，把标记改成 $M,l$。将上升的 $y-1$ 行以及 $z'$ 自身的费用改成 $b+1$，后者的偏差正好改变 $1-l$。两段总长 $y+1\le x$。存在性证毕，最优性由下一个命题给出。}
+\end{proof}
+
+\begin{prop}\label{prop:two}
+\twin{For equal costs $b_i=b$, two columns with center $n-1$ suffice in \eqref{eq:four} if and only if, with $x=n\bmod M$,}
+{若 $b_i=b$，则式~\eqref{eq:four} 可改用两列和中心值 $n-1$，当且仅当令 $x=n\bmod M$ 后有}
+\[
+ \min\{x,M-x,b,M-b\}\le1 .
+\]
+\end{prop}
+\begin{proof}
+\twin{Complement one column to express the deviations as a difference of permutations. Modulo $M$ one permutation is the translate of the other by $b$ except at most once. In $\ints n$ the extra copies of residues lie on the cyclic interval $\ints x$. Translating that interval moves exactly $\min\{x,M-x,b,M-b\}$ of its points outside it, and a single exception corrects at most one.}
+{取一列的补数，偏差可写为两个排列之差。模 $M$ 看，除至多一行外，一列是另一列平移 $b$。在 $\ints n$ 中，多出现一次的余数恰位于圆周区间 $\ints x$。平移这段区间，恰有 $\min\{x,M-x,b,M-b\}$ 个点移到原区间外，而一次例外至多修正一个。}
+
+\twin{Conversely use translation by $b$ on each full block. On the remaining $x$ rows use the identity for $x=1$ or $b\in\{0,M\}$, and a cyclic step $+1$ or $-1$ for $b=1$ or $M-1$. In the remaining case $x=M-1$, delete the last point of a full translation and redirect $M-1-b$ to $b-1$. The new difference is $2b-M=b-(M-b)$, with the correct remainder mark.}
+{反向在各整块都做平移 $b$。剩余的 $x$ 行中，若 $x=1$ 或 $b\in\{0,M\}$，用恒等排列。若 $b=1$ 或 $M-1$，用步长为 $+1$ 或 $-1$ 的循环。余下 $x=M-1$ 时，从整块平移中删去末点，让 $M-1-b$ 改指向 $b-1$。新差值为 $2b-M=b-(M-b)$，余数标记正确。}
+
+\twin{Take $n=10,M=8,b=2$. Two columns fail this test. An odd number of columns has half-integral center, so cannot have the prescribed integral deviations. Four are necessary.}
+{取 $n=10,M=8,b=2$，两列判定不成立。奇数列的中心值为半整数，无法有指定的整数偏差，故至少需要四列。}
+\end{proof}
+\section{\twin{Internal interleaving}{组内穿插}}\label{sec:blocks}
+\twin{We first reduce Case I for all $d$, using identical virtual tables on both sides. This already settles one five-voter branch. The other requires Section~\ref{sec:fivefill}. Put}
+{先对情形一的所有票数 $d$ 作共同归约，两侧使用相同虚拟表。其中一个五票分支可直接完成，另一个留到第~\ref{sec:fivefill} 节。置}
+\begin{equation}\label{eq:alpha}
+ 2\alpha=pf-(2t-p)k-t+dw-\sigma,\qquad
+ 2\beta=(d-4)k-1-2f-2\alpha .
+\end{equation}
+\twin{Then $m\alpha-w\beta=s$ and $0\le\alpha<(d-4)w/2$. For the upper bound use $2k\alpha=w((d-4)k-1-2f)+2s$ and $s\le wf$. For the lower bound at $p=1$ use $2\alpha=f-g-\sigma$ and the fact that $g+e$ is even. For $p\ge2$, putting $g_p=(2t-p)k+t-dw$ gives}
+{则 $m\alpha-w\beta=s$ 且 $0\le\alpha<(d-4)w/2$。上界由 $2k\alpha=w((d-4)k-1-2f)+2s$ 及 $s\le wf$ 得到。下界在 $p=1$ 时用 $2\alpha=f-g-\sigma$ 及 $g+e$ 为偶数。若 $p\ge2$，令 $g_p=(2t-p)k+t-dw$，则}
+\[
+ pN-g_p(pk+2w)=dw((p-2)k+2w-1)>0,
+\]
+\twin{so $pf\ge pN/(pk+2w)>g_p$ and $2\alpha=pf-g_p-\sigma\ge0$.}
+{故 $pf\ge pN/(pk+2w)>g_p$，从而 $2\alpha=pf-g_p-\sigma\ge0$。}
+
+\twin{On all ballots except $L$ start with $I$ above $A_0$. For each core member let $P_i$ be its sum of offsets within the core and $g_i$ its total number of wins over outer members off $L$. For each outer member let $Q_i$ be its sum of offsets within $I$ and $c_i$ the corresponding number of losses to core members off $L$. The full offset sums are $P_i+w+g_i$ and $Q_i+(d-1)m-c_i$. Substitution in \eqref{eq:goal} gives the sufficient targets}
+{除 $L$ 外各票先把 $I$ 放在 $A_0$ 前。记核心成员在核心内偏移之和为 $P_i$，除 $L$ 以外累计领先的外围人次为 $g_i$。外围成员在 $I$ 内偏移之和为 $Q_i$，在 $L$ 以外被核心领先的人次为 $c_i$。完整偏移和分别为 $P_i+w+g_i$ 及 $Q_i+(d-1)m-c_i$。代入式~\eqref{eq:goal}，只需达到}
+\begin{equation}\label{eq:target}
+\begin{aligned}
+ P_i+g_i&=d(m-1)/2+\alpha+z_i-(t-1)/2,\\
+ Q_i-c_i+h_i&=d(w-1)/2-\beta+z_i-(t-2)/2 .
+\end{aligned}
+\end{equation}
+
+\twin{Write $\alpha=zw+A_*$ with $z=\floor{\alpha/w}$ and $0\le A_*<w$. Fully exchange the blocks on $z$ ballots off $L$, leaving the first regular ballot available. This adds $zw,zm$ to $g_i,c_i$ respectively. Apply Lemma~\ref{lem:levels} to the two parts with $j=t,t-1$ and $D_0=d$. The error bits are}
+{写 $\alpha=zw+A_*$，其中 $z=\floor{\alpha/w}$、$0\le A_*<w$。在 $L$ 之外的 $z$ 票整块交换，保留第一张普通票可用。这使 $g_i,c_i$ 分别增加 $zw,zm$。对两部分分别以 $j=t,t-1$ 及 $D_0=d$ 应用引理~\ref{lem:levels}。误差参数为}
+\[
+ e=(2\alpha)\bmod2=(d(m-1)-t+1)\bmod2,\qquad
+ \delta=(2\beta)\bmod2=(d(w-1)-t+2)\bmod2 .
+\]
+\twin{Use $L$ for the designated outer column. The remaining gains in the core and costs outside, including any compensation through permutation columns, must be}
+{外围指定列放在 $L$。考虑排列列提供的补偿后，尚需的核心增分与外围费用分别为}
+\begin{equation}\label{eq:costs}
+ a_i=A_*+e(B_i-1/2),\qquad
+ b_i=\beta-zm+h_i+\delta(1/2-B_i).
+\end{equation}
+\twin{Each bit $B_i$ is read in its own part. Both totals are $mA_*$. The gains are equal or differ by one in equal numbers. Outer costs also differ by at most one, since the upper half and top $l$ rows of $L$ are nested. Thus $0\le a_i\le w$ and $0\le b_i\le m$. If $A_*=0$ all vanish and we are done. For five votes and $0<w\le m+1$, we have $t=2,p=1,m=2r$, so $e=0$, $f=g$ and $\sigma=0$. Hence $\alpha=A_*=0$ and the level columns suffice.}
+{各 $B_i$ 在本组内读取。两侧总和均为 $mA_*$。核心增分全相同或为相邻两值各半。因 $L$ 的上半组与最高 $l$ 人互相包含，外围费用也至多相差一。故 $0\le a_i\le w$、$0\le b_i\le m$。若 $A_*=0$ 则全为零，构造完成。五票且 $0<w\le m+1$ 时，$t=2,p=1,m=2r$，故 $e=0$、$f=g$、$\sigma=0$。于是 $\alpha=A_*=0$，只用分档列即可。}
+
+\twin{Table~\ref{tab:budget} records which part must accommodate the correction columns. The smaller part needs only the prescribed order of crossings. We treat only $A_*>0$ in the remaining branches.}
+{表~\ref{tab:budget} 列出各分支中容纳修正列的那一组。较小的一组只需按指定次序完成穿插。以下各分支只考虑 $A_*>0$。}
+\begin{table}[htbp]
+\centering\small
+\caption{\twin{Column requirements in Case I for $d\ge6$. The three summands count level, correction and separate ordering columns in the indicated part, choosing the core in a tie. A zero means that the level columns also order the crossings.}
+{情形一在 $d\ge6$ 时所需的列数。三项依次为相应组的分档列、修正列和额外排序列。两组同大时选核心。末项为零表示分档列兼顾穿插次序。}}\label{tab:budget}
+\begin{tabular}{@{}P{.41\linewidth}P{.14\linewidth}P{.30\linewidth}@{}}
+\toprule
+\twin{Parameters}{参数范围}&\twin{Part}{组别}&\twin{Columns sufficient}{足够的列数}\\
+\midrule
+$m\ge w,\ d=6$ & \twin{Core}{核心} & $2+4+0$\\
+$m\ge w,\ d=7,\ e=0$ & \twin{Core}{核心} & $3+4+0$\\
+$m\ge w,\ d=7,\ e=1$ & \twin{Core}{核心} & $3+2+2$\\
+$w>m,\ d=7$ & \twin{Outer}{外围} & $3+4+0$\\
+$d\ge8$ \twin{even}{为偶数} & \twin{Larger}{较大组} & $2+4+2$\\
+$d\ge9$ \twin{odd}{为奇数} & \twin{Larger}{较大组} & $3+4+2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\twin{A core at least as large as the outer set}{核心不小于外围}}
+\twin{Suppose $m\ge w$. Use Theorem~\ref{th:four} with $n=m,M=w$ and costs $a_i$. Replacing two neutral pairs by its four columns gives deviations $a_i-T_i$. In the first ballot put each core member above precisely $T_i$ outer members, ordering the core by nondecreasing marks as its offsets increase. This supplies the missing $T_i$. Each outer row is passed by as many core members as there are full marks, and the lowest $mA_*\bmod w$ rows are passed once more. This is precisely the multiset of $b_i$. Put the more costly rows lowest using a neutral pair independent of the outer level columns.}
+{设 $m\ge w$。定理~\ref{th:four} 取 $n=m,M=w$，费用为 $a_i$。用其四列替换两对互补列，给出偏差 $a_i-T_i$。首票中按核心内部偏移递增顺序将标记排成非降，使每名核心成员恰领先 $T_i$ 名外围成员，补足所需的 $T_i$。每名外围成员被整标记人数超过，另有最低的 $mA_*\bmod w$ 人再被超过一次。这个多重集恰为 $b_i$。用独立于外围分档列的一对互补列将高费用者放在最低位置。}
+
+\twin{When $e=0$ the gains are equal, so we can match the marks freely to the order of one core level column used in the first ballot. For $e=1$ match rows by gain and use a separate neutral pair to order the marks. This takes at most eight columns for even $d$ or nine for odd $d$. At $d=6$ we have $t=2$. The two level columns are then neutral. Assign the high level to the half with higher gain. Its extra gain of one alone creates the level difference, so this neutral pair can order the marks freely. At $d=7,t=2$ we have $e=0$.}
+{若 $e=0$，增分相同，可自由匹配标记与分档行，令首票直接使用一列核心分档排列。若 $e=1$，按增分匹配行，另用一对互补列安排标记顺序。$d$ 偶时最多需八列，$d$ 奇时最多需九列。$d=6$ 时 $t=2$，两列分档本身互补。将增分较高的一半定成高档，仅靠增分之差就能给出一分的档差，故这对互补列仍可按标记自由排序。$d=7,t=2$ 时 $e=0$。}
+
+\twin{The remaining short case is $d=7,t=3,p=1,e=1$, where $\alpha=1/2$. Here $m$ is even and half the gains are one, the rest zero. Only two correction columns are needed. Divide the unit-gain rows into blocks of length $w$ with a possibly shorter last block. Give each block a consecutive interval of offsets. A cyclic step of one within a block of length $j$, paired with the complement of the identity, has deviation $1$ except at its last row, where it is $1-j$. Leave the zero rows neutral. These are exactly the required marks, using two columns plus three for levels and two for ordering.}
+{余下票数不足的情形为 $d=7,t=3,p=1,e=1$，此时 $\alpha=1/2$。$m$ 偶，一半增分为一，其余为零。只需两列修正。把增分为一的行按长度 $w$ 分块，末块可短。每块分配连续偏移区间。在长为 $j$ 的块内循环加一，配上恒等排列的补数，偏差除末行为 $1-j$ 外均为 $1$。零行保持互补。这恰好给出所需标记，共用两列修正、三列分档和两列排序。}
+
+\subsection{\twin{A larger outer set}{外围大于核心}}
+\twin{Suppose $w>m$. For $p\ge2$ this case requires $t\ge3$, as $t=2$ would give $N\le(2k+2-4w)k-w<0$ in Case I. We postpone $d=5$ to Section~\ref{sec:fivefill}. Put the lowest $\floor{A_*}$ outer members below the entire core in the first ballot. If $e=1$ place the next one in the middle of the core. Using the designated core column on this ballot supplies $a_i$ exactly. Outer crossing costs $T_i$ are $0,m$ with a single additional $m/2$ if needed.}
+{设 $w>m$。若 $p\ge2$，在情形一中必有 $t\ge3$，否则 $t=2$ 使 $N\le(2k+2-4w)k-w<0$。将 $d=5$ 留至第~\ref{sec:fivefill} 节。首票将最低的 $\floor{A_*}$ 名外围成员放到整个核心下方。若 $e=1$，再将紧邻的一人放到核心正中。该票使用核心指定列，于是核心恰好得到 $a_i$。外围穿插费用 $T_i$ 为 $0,m$，必要时还有一项 $m/2$。}
+
+\twin{Apply Theorem~\ref{th:four} to $n=w,M=m$ with costs $b_i$ and complement the columns. This supplies $T_i-b_i$. Match by cost with the level rows and order the marks in a separate neutral pair containing the first ballot. This takes eight columns for even $d$ and nine for odd $d$. All unused columns here and above occur in neutral pairs.}
+{定理~\ref{th:four} 取 $n=w,M=m$，费用 $b_i$，将四列取补即得 $T_i-b_i$。按费用与分档行匹配，用含首票的另一对互补列安排标记。$d$ 偶时需八列，$d$ 奇时需九列。这里和上文剩余列均用互补对。}
+
+\key{\twin{Seven votes with a larger outer set.}{七票且外围较大}}
+\twin{Now $t=3,p=1,w=2q,\delta=0$. We must combine the level and ordering operations in just three columns. For the first and $L$ ballots use $i,(i+q)\bmod w$. Pair $i,i+q$ for $0\le i<q$. In the third column assign $2(q-1-i),2(q-1-i)+1$ to the pair in either order. The triple sums to $3q-2+B_i$, with one bit of each kind in every pair.}
+{此时 $t=3,p=1,w=2q,\delta=0$。分档与标记次序必须合用三列。首票与 $L$ 票分别用 $i,(i+q)\bmod w$。对 $0\le i<q$ 将 $i,i+q$ 配对。第三列给该对分配 $2(q-1-i),2(q-1-i)+1$，次序任选。三列和为 $3q-2+B_i$，每对恰有一高一低。}
+
+\twin{Let $H_i$ indicate the highest $l$ positions on $L$. Label the correction rows by $K_i=b_i-(\beta+v-zm)$. Both $H$ and $K$ have $l$ ones. We may permute correction rows freely within each mark class. The final label in \eqref{eq:target} is $B_i+H_i-K_i$.}
+{令 $H_i$ 指示 $L$ 的最高 $l$ 个位置。给修正行贴标 $K_i=b_i-(\beta+v-zm)$。$H$ 与 $K$ 均有 $l$ 个 1。可在相同标记内任意重排修正行。式~\eqref{eq:target} 中的最终档位为 $B_i+H_i-K_i$。}
+
+\twin{Place the less common value of $K$ (choose 1 on ties) in distinct pairs, respecting the first-column marks. Without a half mark in this minority, put its full marks at the lowest end and its zeros at the highest end. Their total is at most $q$, so no two are paired. If the minority includes a half mark, fix it at $a=\floor{A_*}$. For $a<q$ put minority full marks at the lowest end and minority zeros in the upper halves of unused pairs. For $a\ge q$ reverse the two ends and the roles of zero and full. Fill remaining slots by mark.}
+{将 $K$ 的少数类（相等时选 1）放入互异行对，并保持第一列的标记顺序。若少数类不含半标记，把其中的整标记放在最低端，零标记放在最高端。总数至多 $q$，故互不成对。若少数类含半标记，将它固定在 $a=\floor{A_*}$。若 $a<q$，把少数类整标记放在最低端，零标记放到未占行对的上半边。若 $a\ge q$，互换两端以及零、整标记的角色。余下位置按标记填完。}
+
+\twin{For $l\le q$, both $H$ and $K$ have at most one 1 per pair. For $l>q$ both have at most one 0 per pair. The two rows can therefore never demand the same forced bit $B_i$ to make $B_i+H_i-K_i\in\{0,1\}$. Choose the bits accordingly. The sum is $q$, as required.}
+{若 $l\le q$，每对中 $H$ 与 $K$ 各至多一个 1。若 $l>q$，各至多一个 0。因此要使 $B_i+H_i-K_i\in\{0,1\}$，同对两行绝不会同时被迫取相同的 $B_i$。逐对选位即可，总和为所需的 $q$。}
+\section{\twin{Five votes with auxiliary candidates}{有辅助人时的五票构造}}\label{sec:fivefill}
+\twin{It remains to handle $d=5,\ t=2,\ p=1,\ w>m+1$ in Case I. Here $m=2r$ and $\alpha=a$ is an integer with $0\le2a<w$ by \eqref{eq:alpha} and the bound following it. The difficulty is that we have only two regular ballots and three other columns. We will obtain the necessary costs on the two regular ballots simultaneously with the crossing order.}
+{只剩情形一中 $d=5,\ t=2,\ p=1,\ w>m+1$。此时 $m=2r$，由式~\eqref{eq:alpha} 及其后的界，$\alpha=a$ 为整数且 $0\le2a<w$。难点在于只有两张普通票和另外三列。我们将使两张普通票在安排穿插次序的同时给出所需费用。}
+
+\subsection{\twin{Paired costs}{成对费用}}
+\twin{On the two regular ballots reverse the internal orders of both the core and the outer set. One can give every core member $a$ wins over outer members while realizing any multiset of outer costs of the form}
+{在两张普通票上，核心内部次序互逆，外围内部次序也互逆。可令每位核心成员合计领先外围 $a$ 人次，同时实现任意下列形式的外围费用多重集}
+\begin{equation}\label{eq:pairs}
+ (x_i,m-x_i)\quad(0\le i<a,\ 0\le x_i\le m),\qquad w-2a\ \twin{\text{zeros}}{\text{个零}} .
+\end{equation}
+\twin{Indeed sort the chosen first entries $x_i$ in nonincreasing order. Give the member at core offset $j$ on ballot one exactly $P_j=\#\{i:x_i\ge m-j\}$ wins there and $a-P_j$ on ballot two. Both requirements are nondecreasing in the relevant ballot's offsets. The member at outer offset $i$ on ballot one loses to $X_i=\#\{j:P_j>i\}$ core members there, where $X_i=x_i$ for $0\le i<a$, $X_i=0$ for $i\ge a$, and $X_i=m$ for $i<0$. Its total cost is $X_i+m-X_{i-(w-a)}$, as required. Outer names can now be assigned by cost. The other three columns of the core use Lemma~\ref{lem:levels} with $j=2,l=r$.}
+{将各对首项 $x_i$ 按非增排列。首票核心内部偏移为 $j$ 的成员在该票取得 $P_j=\#\{i:x_i\ge m-j\}$ 次领先，第二票取得 $a-P_j$ 次。两种要求都随当票核心内部偏移非降。首票外围偏移为 $i$ 的成员在该票被 $X_i=\#\{j:P_j>i\}$ 位核心成员领先。其中 $0\le i<a$ 时 $X_i=x_i$，$i\ge a$ 时 $X_i=0$，$i<0$ 时 $X_i=m$。两票合计费用为 $X_i+m-X_{i-(w-a)}$，正好满足要求。外围姓名可按费用分配。核心其余三列用引理~\ref{lem:levels} 的 $j=2,l=r$ 情形。}
+
+\twin{Recall $s=vw+l$ and $\delta=(w-1)\bmod2$. Define}
+{回顾 $s=vw+l$、$\delta=(w-1)\bmod2$。定义}
+\[
+ B=\beta+\delta/2+v=\floor{ma/w+\delta/2},\qquad
+ W=w+\delta,\qquad H=w+B-l .
+\]
+\twin{Here $B$ is an integer parameter, and $H$ now denotes a missing position. We have $0\le B\le m/2$ and $W-B\ge m$. In fact $f<Q+2$ by the single correction step, so \eqref{eq:q} gives}
+{本节 $B$ 为整数参数，$H$ 改指一个空位。有 $0\le B\le m/2$ 且 $W-B\ge m$。事实上，一步校正给出 $f<Q+2$，故由式~\eqref{eq:q} 得}
+\[
+ \frac{ma}{w}<\frac{5m(w-m-1)}{2(m+3w)}+\frac mw
+ \le\frac58(w-m-1)+1,
+\]
+\twin{and hence $B\le w-m$. Use the triple of Lemma~\ref{lem:levels} for $j=1$ on $w$ outer rows, keeping the possible vacancy. Use the first two columns on $U,E$. The third column has entries in the set $X$ below. We seek a bijection from $X$ to $Y$.}
+{从而 $B\le w-m$。在 $w$ 个外围行上用引理~\ref{lem:levels} 的 $j=1$ 三列，保留可能的中孔。前两列用于 $U,E$，第三列取值为下面的集合 $X$。要求从 $X$ 到 $Y$ 的双射。}
+\[
+\begin{aligned}
+ C&=\begin{cases}w+B&w\ \twin{\text{odd}}{\text{奇}},\\ w/2&w\ \twin{\text{even}}{\text{偶}},\end{cases}
+& X&=\ints W\setminus\{C\},&
+ Y&=[B,B+w+1)\setminus\{H\}.
+\end{aligned}
+\]
+\twin{For an entry $x\mapsto y$, use the increasing rank of $y$ in $Y$ starting at zero as the actual offset on $L$. Then $y$ equals this offset plus $B$ and the indicator of the top $l$ rows. Since the uncompressed triple sums to $(3(w-1)+\delta)/2$, equation \eqref{eq:target} requires exactly the crossing cost $y-x$. Moreover}
+{对 $x\mapsto y$，用 $y$ 在 $Y$ 中从零起的升序编号作为实际 $L$ 偏移。于是 $y$ 等于该偏移加 $B$ 再加最高 $l$ 行的指示量。未压缩三列的行和为 $(3(w-1)+\delta)/2$，故式~\eqref{eq:target} 恰要求穿插费用为 $y-x$。另有}
+\begin{equation}\label{eq:sumjump}
+ \sum_{y\in Y}y-\sum_{x\in X}x=BW+C-H=ma .
+\end{equation}
+
+\subsection{\twin{A bijection between punctured intervals}{两个带空位区间的双射}}
+\begin{lem}\label{lem:jumps}
+\twin{With the preceding parameters a bijection $X\to Y$ exists whose differences have form \eqref{eq:pairs}.}
+{在上述参数下，存在双射 $X\to Y$，差值多重集具有式~\eqref{eq:pairs} 的形式。}
+\end{lem}
+\begin{proof}
+\twin{We first match endpoints modulo $m$, then use the resulting cycles to route paths between the actual integer endpoints. The distinction matters because relabeling an ordinary arc can change both of its actual endpoints.}
+{先在模 $m$ 的余数上匹配端点，再利用所得的环连接整数区间中的实际端点。区分这两套坐标很重要，因为重新标记普通弧会同时改变它的两个实际端点。}
+
+\twin{In the signed difference $\ind_X-\ind_Y$, the starts are $j$ and the ends are $W+j$ for $0\le j<B$, with one additional start $H$ and one end $C$. Opposite signs at equal positions cancel. On residues, translation by $W$ has period $P=m/\gcd(m,W)$. Put $b=B\bmod P$. We use $B$ ordinary arcs $q\to q+W$ and possibly the special arc $H\to C$. By \eqref{eq:sumjump}, $C+bW\equiv H\pmod m$. Table~\ref{tab:cycles} lists the four possibilities.}
+{在带符号的差 $\ind_X-\ind_Y$ 中，对每个 $0\le j<B$ 有起点 $j$、终点 $W+j$，另有起点 $H$、终点 $C$。相同位置的正负贡献抵消。在余数上，平移 $W$ 的周期为 $P=m/\gcd(m,W)$。令 $b=B\bmod P$。取 $B$ 条普通弧 $q\to q+W$，可能另加特殊弧 $H\to C$。由式~\eqref{eq:sumjump}，有 $C+bW\equiv H\pmod m$。表~\ref{tab:cycles} 列出四种可能。}
+
+\begin{table}[htbp]
+\centering\small
+\caption{\twin{Residue cycles in Lemma~\ref{lem:jumps}. Full orbits are taken disjointly.}{引理~\ref{lem:jumps} 的余数环。所有整轨道互不相交。}}\label{tab:cycles}
+\begin{tabular}{@{}lP{.25\linewidth}P{.59\linewidth}@{}}
+\toprule
+ &\twin{Condition}{条件}&\twin{Choice of arcs}{选弧方式}\\
+\midrule
+1 & $b>0$ & \twin{Start at $C$, take $b$ ordinary arcs and close with the special arc. Fill the balance on other full orbits.}{从 $C$ 起走 $b$ 条普通弧，由特殊弧闭合。其余弧取自其他整轨道。}\\
+2 & $b=0,\ H<C$ & \twin{The special arc forms a loop. Use other full orbits for the ordinary arcs.}{特殊弧自成一圈，普通弧取自其他整轨道。}\\
+3 & $H=C$ & \twin{Omit the special arc. Use full orbits, avoiding that of $C$ when $w$ is even.}{略去特殊弧。普通弧取整轨道，$w$ 偶时避开 $C$ 所在的轨道。}\\
+4 & $b=0,\ H>C$ & \twin{Omit the special arc. Include the full orbit of $C$ and cut one path below.}{略去特殊弧。选整轨道时包含 $C$ 的轨道，下文将截断一条路径。}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\twin{When $H=C$, the congruence forces $b=0$ since $0\le b<P$. In row 4, \eqref{eq:sumjump} gives $B>0$. There are $m/P$ orbits. As $B<m$, at most $m/P-1$ full orbits are needed, leaving space for the partial orbit or excluded residue in rows 1--3. Every selected residue has one incoming and one outgoing arc.}
+{当 $H=C$ 时，由同余式及 $0\le b<P$ 可知 $b=0$。表中第 4 行由式~\eqref{eq:sumjump} 知 $B>0$。轨道共 $m/P$ 个。因 $B<m$，所需的整轨道至多有 $m/P-1$ 个，所以第 1 至 3 行均有空间留给部分轨道或需要避开的余数。每个选中余数恰有一条入弧和一条出弧。}
+
+\twin{Assign the labels $0,\ldots,B-1$ bijectively to the ordinary arcs, forcing $j=q$ whenever an ordinary arc starts at a residue $q<B$. These assignments do not conflict, as the starting residues are distinct. Give that arc actual endpoints $j,W+j$. The special arc, if present, has actual endpoints $H,C$.}
+{把标签 $0,\ldots,B-1$ 双射到普通弧。若普通弧的起始余数 $q<B$，则强制给它标签 $j=q$。各起始余数互异，这些指定彼此兼容。普通弧的实际端点为 $j,W+j$，若有特殊弧，其实际端点为 $H,C$。}
+
+\key{\twin{Turning residues into paths.}{将余数变为路径}}
+\twin{At each selected residue $q$, join the actual start $x$ of its outgoing arc to the actual end $y$ of its incoming arc, visiting in increasing order all strictly intermediate integers congruent to $q$ modulo $m$. Use no step if $x=y$. Ordinary starts are below $B$, ordinary ends at least $W$, and $C\ge B$. If $x=H\ge W$ and the special arc is present, $j=H-W\in\ints B$. Here the incoming arc must be ordinary, since a special loop would require $0<C-H\le B<m$ to be divisible by $m$. Its starting residue is $j$ and its forced label is $j$, so $y=H$. In all other cases $x\le y$ follows directly from the four choices.}
+{在每个选中余数 $q$ 上，把出弧的实际起点 $x$ 连到入弧的实际终点 $y$，按递增次序经过两者之间所有模 $m$ 余 $q$ 的整数。$x=y$ 时不产生步。普通起点小于 $B$，普通终点不小于 $W$，且 $C\ge B$。若存在特殊弧且 $x=H\ge W$，则 $j=H-W\in\ints B$。此处入弧必为普通弧，因为若特殊弧自成环，便要求 $0<C-H\le B<m$ 被 $m$ 整除。入弧必从余数 $j$ 出发，故标签也为 $j$，于是 $y=H$。其余情形由上述选法直接得 $x\le y$。}
+
+\twin{Every internal point lies in $[B,W)$. A point below $B$ would be its own forced start. A point $W+j$ with $0\le j<B$ would force the incoming ordinary arc to end there, by the same labeling rule. If the incoming arc is special, $C$ is either below $W$ or $W+B$, whose residue differs from those of $W+j$ for $j<B$. Internal points of distinct paths have distinct residues. When present, $C,H$ are endpoints in their own residue paths and cannot occur internally. In row 3 of Table~\ref{tab:cycles} an even $w$ leaves the common hole untouched.}
+{内部点全在 $[B,W)$ 内。低于 $B$ 的点会被强制作为自身的起点。形如 $W+j$（$0\le j<B$）的点会由同一标签规则强制成为该处普通入弧的终点。若入弧为特殊弧，$C$ 或小于 $W$，或为 $W+B$，后者与所有 $j<B$ 的 $W+j$ 余数不同。不同路径的内部点余数不同。若有特殊弧，$C,H$ 均是自身余数路径的端点，不能再是内部点。表~\ref{tab:cycles} 第 3 行中 $w$ 偶时避开了共同空位。}
+
+\twin{In row 4 of Table~\ref{tab:cycles} the path for $C\equiv H$ passes through both points. Indeed $C=w/2\in[B,W)$ and its path starts below $B$. If $H\ge W$ the forced label makes $H$ the endpoint. Delete the steps from $C$ to $H$, all of length $m$. This leaves an end at $C$ and a start at $H$, cancelling an end at $H$ if needed. The surviving steps have exactly the signed endpoints prescribed above. Each step maps its start to its end. Internal points are used once on each side. Pair all remaining common points to themselves.}
+{表~\ref{tab:cycles} 第 4 行中，$C\equiv H$ 所在的路径经过两点。事实上 $C=w/2\in[B,W)$，路径从低于 $B$ 的位置出发。若 $H\ge W$，强制标签使 $H$ 正好是终点。删去从 $C$ 到 $H$ 的全部整步，它们长度均为 $m$。于是留下终点 $C$、起点 $H$，若 $H$ 原是终点则正好抵消。保留各步的带符号端点恰如所需。每一步让起点映到终点，内部点两侧各用一次，余下公共点逐一配给自身。}
+
+\key{\twin{Pairing lengths.}{配对步长}}
+\twin{All positive lengths are at most $m$. An ordinary start and an ordinary end are at least $W-B+1>m$ apart. A special endpoint already has the path residue. Thus a substep shorter than $m$ can only be an initial or terminal fragment. For the ordinary arc $q\to q+W$ labeled $j$, the initial fragment on the departing path and terminal fragment on the arriving path have lengths congruent to $q-j$ and $j-q$ modulo $m$. Whenever nonzero these form a complementary pair. Special arcs contribute no fragments. Pair each full step with a zero. Since the sum is $ma$ and $2a\le w$, there are enough zeros, with exactly $w-2a$ left over.}
+{所有正步长都不超过 $m$。任一普通起点与任一普通终点相距至少 $W-B+1>m$。特殊端点自身已具有该路径的余数。因此短于 $m$ 的步只能是首尾残段。对标签为 $j$ 的普通弧 $q\to q+W$，出发处的首段与到达处的尾段长度模 $m$ 分别为 $q-j$ 和 $j-q$。若非零，它们恰为互补的一对。特殊弧不贡献残段。每个整步配一个零。由总和 $ma$ 及 $2a\le w$，零一定足够且余下恰有 $w-2a$ 个。}
+\end{proof}
+
+\key{\twin{A path that must be cut.}{必须截断的一条路径}}
+\twin{For $k=48,h=41,d=5$ the construction gives $f=4$, $m=14$, $w=34$, $a=14$ and $l=9$. Thus $(B,W,C,H)=(6,35,17,31)$ and $P=2$. Take the three residue cycles $(0,7),(1,8),(3,10)$, assigning labels $(0,4),(1,5),(3,2)$ to the outgoing arcs in that order. At residue $3$ the outgoing label is $3$, but the incoming label is $2$, so the actual endpoint is $35+2=37$. The paths for residues $3$ and $10$ are}
+{取 $k=48,h=41,d=5$，构造给出 $f=4$、$m=14$、$w=34$、$a=14$ 和 $l=9$。于是 $(B,W,C,H)=(6,35,17,31)$ 且 $P=2$。选三个余数环 $(0,7),(1,8),(3,10)$，依次给各自的出弧分配标签 $(0,4),(1,5),(3,2)$。在余数 $3$ 处，出弧标签为 $3$，入弧标签却是 $2$，故实际终点为 $35+2=37$。余数 $3$ 和 $10$ 对应的两条路径为}
+\[
+\begin{aligned}
+ q=3  &\qquad 3\longrightarrow17\longrightarrow31\longrightarrow37,\\
+ q=10 &\qquad 2\longrightarrow10\longrightarrow24\longrightarrow38.
+\end{aligned}
+\]
+\twin{The step $17\to31$ would start outside $X$ and end outside $Y$. Cutting it leaves $17$ as an end and $31$ as a start. The two short steps $31\to37$ and $2\to10$ have complementary lengths $6$ and $8$.}
+{其中 $17\to31$ 的起点不在 $X$ 中，终点也不在 $Y$ 中。截去这一步，恰好留下终点 $17$ 与起点 $31$。两个短段 $31\to37$、$2\to10$ 长度分别为 $6$ 和 $8$，两者互补。}
+
+\twin{Combining Lemma~\ref{lem:jumps} with \eqref{eq:pairs} proves \eqref{eq:target} for five votes. This completes Case I and the proof of Theorem~\ref{th:main}.}
+{将引理~\ref{lem:jumps} 与式~\eqref{eq:pairs} 的穿插合并，就得到五票时的式~\eqref{eq:target}。情形一及定理~\ref{th:main} 至此全部证毕。}
+\section{\twin{Inverting the classification}{反解席位与同分上限}}\label{sec:inverse}
+\twin{The remaining two parameters also have direct formulas. Assume $n,d\ge3$ throughout this section. Put}
+{其余两个参数也有直接公式。本节假设 $n,d\ge3$。令}
+\[
+\begin{gathered}
+ q=\floor{(d-1)/2},\quad
+ J=\max\left(0,\floor{\frac{2\floor{(n-1)/2}-q}{dq}}\right),\quad
+ L=2n-1,\quad \sigma=(dn+1)\bmod2,\\
+ C=\begin{cases}n&2k+1=n,\ d\equiv0\pmod2,\\ \sigma&\twin{\text{otherwise}}{\text{其余情形}}.\end{cases}
+\end{gathered}
+\]
+\twin{Theorem~\ref{th:main} is equivalent to}
+{定理~\ref{th:main} 等价于}
+\begin{equation}\label{eq:alt}
+\begin{gathered}
+ 2k+1\le n,\qquad k\le qh,\qquad
+ k\le(q-1)h+J\quad\twin{\text{for odd }d}{\text{当 }d\text{ 奇时}},\\
+ L\mu(k,h)\le d(n-k-1)-C,\\
+ \mu(k,h)=t-w/k=2t-1-\frac{t(t-1)h}{k}
+ =\max_{i\ge1}\left(2i-1-\frac{i(i-1)h}{k}\right).
+\end{gathered}
+\end{equation}
+\twin{Indeed $R/k=d(n-k-1)-L\mu$ and $p(f+1)\equiv dn\pmod2$. For odd $d$ with $t=q$, the condition $f\ge G_0$ becomes $dq(k-(q-1)h)+q\le2\floor{(n-1)/2}$ by rounding $(2t+1)m+t-2k$ up to an even integer. For $t<q$ the extra seat constraint holds automatically. The final maximum is over integers, and the difference of consecutive terms is $2-2ih/k$.}
+{事实上 $R/k=d(n-k-1)-L\mu$ 且 $p(f+1)\equiv dn\pmod2$。若 $d$ 奇且 $t=q$，将 $(2t+1)m+t-2k$ 向上取到偶数，即知 $f\ge G_0$ 等价于 $dq(k-(q-1)h)+q\le2\floor{(n-1)/2}$。若 $t<q$，附加席位约束自动成立。最后的最大值对整数取，相邻项之差为 $2-2ih/k$。}
+
+\begin{cor}[\twin{Smallest multiplicity cap}{最小同分上限}]
+\twin{Fix $k,n,d$ with $2k+1\le n$. Put $B=(d(n-k-1)-C)/L$. If $B<1$, or $d=3$ and $k>J$, no cap suffices. Otherwise put $j=\max(2,\ceil B)$. The smallest cap is}
+{固定 $k,n,d$ 且 $2k+1\le n$。置 $B=(d(n-k-1)-C)/L$。若 $B<1$，或 $d=3$ 且 $k>J$，则无论同分上限多宽都不可行。否则令 $j=\max(2,\ceil B)$，最小上限为}
+\[
+ h_{\min}=\max\left\{\ceil{\frac kq},\
+ \ceil{\frac{k(2j-1-B)}{j(j-1)}},\
+ \ceil{\frac{k-J}{q-1}}\right\},
+\]
+\twin{where the last term is used only for odd $d\ge5$.}
+{其中末项只在奇数 $d\ge5$ 时使用。}
+\end{cor}
+\begin{proof}
+\twin{For every integer $i\ge2$, \eqref{eq:alt} requires $h\ge k(2i-1-B)/(i(i-1))$. The change from $i$ to $i+1$ has the sign of $B-i$. Thus $j$ gives the strongest bound. The other terms enforce the seat constraints.}
+{由式~\eqref{eq:alt}，每个整数 $i\ge2$ 都要求 $h\ge k(2i-1-B)/(i(i-1))$。将 $i$ 增至 $i+1$ 的差与 $B-i$ 同号，故所选 $j$ 给出最强限制。其余项来自席位约束。}
+\end{proof}
+
+\begin{cor}[\twin{Largest committee with complete turnover}{可全员更替的最大席位数}]
+\twin{Fix $h,n,d$. Put $U=d(n-1)-\sigma,\ j=\floor{U/(L+dh)}+1$ and $a=U-L(2j-1)$. Start with}
+{固定 $h,n,d$。令 $U=d(n-1)-\sigma,\ j=\floor{U/(L+dh)}+1$ 及 $a=U-L(2j-1)$。先取}
+\[
+ M=\min\left\{\floor{\frac{n-1}2},\ qh,\
+ \floor{\frac{a+\sqrt{a^2+4dLj(j-1)h}}{2d}}\right\}.
+\]
+\twin{For odd $d$ also take the minimum with $(q-1)h+J$. For even $d$ subtract one exactly when $2M+1=n$ and $L\mu(M,h)>d(n-M-1)-n$. The feasible committee sizes are precisely $1,\ldots,M$, an empty set for $M=0$.}
+{奇数 $d$ 还需与 $(q-1)h+J$ 取最小值。偶数 $d$ 仅当 $2M+1=n$ 且 $L\mu(M,h)>d(n-M-1)-n$ 时减一。可行席位恰为 $1,\ldots,M$，$M=0$ 表示无解。}
+\end{cor}
+\begin{proof}
+\twin{First take $C=\sigma$. Extend $\mu(x,h)$ to real $x>0$ by the maximum in \eqref{eq:alt}. The continuous function $dx+L\mu(x,h)$ increases strictly and equals $i(L+dh)$ at $x=ih$. For $U>L$ its intersection with $U$ thus lies in $[(j-1)h,jh]$. Substituting the active expression gives $dx^2-ax-Lj(j-1)h\le0$. If $U\le L$ there is no positive solution and the formula gives zero. Restoring $C$ can only remove the very last size $k=(n-1)/2$.}
+{暂取 $C=\sigma$。按式~\eqref{eq:alt} 的最大值将 $\mu(x,h)$ 延拓到实数 $x>0$。连续函数 $dx+L\mu(x,h)$ 严格递增，在 $x=ih$ 处等于 $i(L+dh)$。当 $U>L$ 时，与 $U$ 的交点位于 $[(j-1)h,jh]$。代入该段表达式得到 $dx^2-ax-Lj(j-1)h\le0$。若 $U\le L$，则无正解，公式给出零。恢复 $C$ 只可能排除最右端的 $k=(n-1)/2$。}
+\end{proof}
+
+\subsection{\twin{What happens when a seat is added?}{增加一个席位的影响}}
+\begin{prop}\label{prop:seat}
+\twin{At fixed $h,d$, increasing the committee size by one raises the minimum number of candidates by at least two whenever the larger size is feasible. At the minimum electorate for each size, for fixed $h$ and $1\le r\le h$,}
+{固定 $h,d$ 时，只要较大规模可行，增加一个席位就使最少候选人数至少多两人。若每种规模都先取最低票数，则对固定的 $h$ 与 $1\le r\le h$ 有}
+\begin{equation}\label{eq:asym}
+ \lim_{a\to\infty}\frac{n_*(ah+r,h)}{(ah+r)^2}
+ =\max\left\{\frac{2r}{h^2},\frac{2}{3h-2r}\right\}.
+\end{equation}
+\twin{In particular, for $h\ge2$,}
+{特别地，若 $h\ge2$，}
+\[
+ \lim_{a\to\infty}\frac{n_*(ah,h)}{n_*(ah+1,h)}=3-\frac2h .
+\]
+\end{prop}
+\begin{proof}
+\twin{For the first claim keep $f$ fixed and decrease $k$ by one. The voter bound is preserved. The core constraint either disappears or weakens since $G_0$ is nondecreasing within a fixed $t$. For $f\ge1$ the mean requirement is}
+{证明第一条时保持 $f$ 不变，将 $k$ 减一。票数约束仍成立，核心限制或消失或减弱，因为在固定 $t$ 内 $G_0$ 非降。若 $f\ge1$，均分约束为}
+\[
+ d\ge 2\mu+\frac{(2k+1)\mu+\sigma}{k+f}.
+\]
+\twin{Here $\sigma$ is unchanged, $\mu$ is nondecreasing in $k$, and the right side for fixed $\mu$ is nondecreasing since $(2f-1)\mu\ge\sigma$. For $f=0$ the starting points are 5 and 8 throughout $k\le h$. For $k\ge h$, writing $b=\floor{k/h}$, one has $\mu(k+1,h)-\mu(k,h)=(2b+1-\mu(k,h))/(k+1)\ge b/(k+1)$. Thus even the larger threshold before rounding $(4+1/k)\mu+2+1/k$ increases, since $4b>(\mu+1)/k$. The odd threshold also increases. Rounding to the required parity preserves weak monotonicity.}
+{这里 $\sigma$ 不变，$\mu$ 随 $k$ 非降。对固定 $\mu$，右端也因 $(2f-1)\mu\ge\sigma$ 而非降。若 $f=0$，在 $k\le h$ 时两起点恒为 5 和 8。若 $k\ge h$，令 $b=\floor{k/h}$，则 $\mu(k+1,h)-\mu(k,h)=(2b+1-\mu(k,h))/(k+1)\ge b/(k+1)$。因 $4b>(\mu+1)/k$，连较大的取整前下界 $(4+1/k)\mu+2+1/k$ 也递增，奇数下界同样递增。按奇偶要求取整后，两起点均非降。}
+
+\twin{For \eqref{eq:asym}, $t/k\to1/h$ and $m/k\to r/h$. Divide the two bounds in \eqref{eq:minimum} by $k^2$. Rounding contributes a vanishing term. Taking $r=h$ and $r=1$ gives the ratio.}
+{对式~\eqref{eq:asym}，有 $t/k\to1/h$、$m/k\to r/h$。将式~\eqref{eq:minimum} 的两项下界分别除以 $k^2$，取整影响趋于零。取 $r=h$ 和 $r=1$ 即得比值。}
+\end{proof}
+\twin{For instance with $h=10$, the voter-first minima for $100$ and $101$ seats are $(21,2111)$ and $(23,840)$ in the order $(d,n)$. If both use $23$ votes, the respective candidate minima are $771$ and $840$.}
+{例如 $h=10$，$100$ 席和 $101$ 席按票数优先的极小规模 $(d,n)$ 分别为 $(21,2111)$ 与 $(23,840)$。若同用 $23$ 票，最少候选人数分别为 $771$ 和 $840$。}
+\twin{Figure~\ref{fig:seats} compares the two minima.}{图~\ref{fig:seats} 比较了这两种极小值。}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{seats.pdf}
+\caption{\twin{Minimum field size for $h=10$. Green dots use the fewest voters at each $k$. Open circles use 23 votes throughout. From $k=101$ to $110$ both choices require 23 votes and the two series coincide.}
+{同分人数上限为 $h=10$ 时的最少候选人数。绿色实点对各 $k$ 取最低票数，空心圆固定用 23 票。从 $k=101$ 至 $110$ 席的最低票数都是 23，两条曲线在该段重合。}}
+
+\label{fig:seats}
+\end{figure}
+
+\section{\twin{Promoting the continuing winners}{将共同当选者提升到最前}}\label{sec:overlap}
+\twin{For $K$ seats with $k$ replacements, simply dropping the common winners from the ballots could alter the score gaps. We keep them in the field. In proving necessity we count them among the auxiliary candidates. In proving sufficiency we promote selected auxiliaries on enough ballots to win both elections. In this section $M=M(h,n,d)$ again denotes the maximum feasible size for complete turnover. Section~\ref{sec:inverse} shows that all smaller positive sizes are feasible as well.}
+{要在 $K$ 席中更换 $k$ 席，若先在各票上删去共同当选者，两组分差可能随之改变。这里保留他们的位置。证明必要性时，将他们计入辅助人。证明充分性时，则选出若干辅助人，在足够多的票上提升其位置，令其两次都当选。以下 $M=M(h,n,d)$ 仍表示能全员更替的最大席位数。由第~\ref{sec:inverse} 节，所有更小的正席位数也可行。}
+
+\begin{proof}[\twin{Proof of Theorem~\ref{th:overlap}}{定理~\ref{th:overlap} 的证明}]
+\twin{Write $A=X\setminus Y,\ B=Y\setminus X$. For $k=|A|>0$ the necessity proof of Theorem~\ref{th:main} applies to these two groups without change. It only uses their internal caps, their strict separation in each direction, and the initial defeat of $D$ by each member of $A$. Every other survivor, including a common winner, counts as an auxiliary name. Thus $k\le M$. Counting names gives $n\ge K+k+1$.}
+{令 $A=X\setminus Y,\ B=Y\setminus X$。当 $k=|A|>0$ 时，定理~\ref{th:main} 的必要性证明原样适用于这两组。该证明只用到两组各自的同分上限、前后相反的严格分界，以及 $D$ 起初输给 $A$ 每一人。包括共同当选者在内，其余未退出者均视为辅助人。故 $k\le M$。按人数计另有 $n\ge K+k+1$。}
+
+\twin{For sufficiency $k=0$ is immediate by unanimous ballots. Otherwise start at $n_0=n_{\min}(k,h,d)$ with $f=n_0-2k-1$. It suffices to promote any number $s\le f$ of the auxiliary candidates to the top at both counts. Here $s$ counts promotions, independently of the interleaving parameter in Section~\ref{sec:common}. Choose $s=\min(K-k,f)$. Put any still needed common winners first on all ballots, and any remaining names last in a fixed order. These extensions preserve all previous score differences and give the added names distinct scores strictly outside the previous range. A reverse pair may be added last if required. Relabeling then gives the prescribed sets and order.}
+{充分性方面，$k=0$ 用全体一致的选票即可。否则先取 $n_0=n_{\min}(k,h,d)$，令 $f=n_0-2k-1$。只需证明任选数量 $s\le f$，均可让相应数量的辅助人两次都排在最前。本节的 $s$ 表示提升人数，与第~\ref{sec:common} 节的混排参数无关。取 $s=\min(K-k,f)$，若仍缺共同当选者就按固定次序添加在每票最前，再把其余人按固定次序加在每票末尾。原有分差不变，新增者的分数各自互异，严格位于原有分数段之外。若需反序票对可最后添加。再重命名即得指定名单和次序。}
+
+\twin{If $w=0$ and $p=2t+2$, work first with $p=2t$ and $f=1$ as in Section~\ref{sec:div}. Throughout the promotion calculation $p,d$ refer to this reduced profile in that case. Restore the reverse pair only after promotion.}
+{当 $w=0$ 且 $p=2t+2$ 时，先按第~\ref{sec:div} 节归约到 $p=2t$ 和 $f=1$。这一情形在以下提升计算中使用归约后的 $p,d$，提升完成后再补入反序票对。}
+
+\twin{If $s=0$, no promotion is needed. Assume $1\le s\le f$. In the constructions of Sections~\ref{sec:div} and~\ref{sec:common}, let $a$ count the regular ballots and let $q$ count those on which $F$ is reversed. Then}
+{若 $s=0$ 则无须提升。以下设 $1\le s\le f$。在第~\ref{sec:div}、\ref{sec:common} 节的构造中，记普通票数为 $a$，其中辅助列表 $F$ 反序的票数为 $q$。于是}
+\[
+ (a,q)=
+ \begin{cases}
+ (2t,p) & w=0,\\
+ (2t-2,\min\{p,\floor{(d-3)/2}\}) & w>0 .
+ \end{cases}
+\]
+\twin{On each regular ballot move $F_0,\ldots,F_{s-1}$ to the front as a block, preserving their order on that ballot. Each of them passes $2k+1$ names and, on each reversed ballot, another $f-s$ names. Thus the change $\Delta S$ before withdrawal and the change $\Delta L$ in the number of ballots above $D$ are}
+{在每张普通票中，将 $F_0,\ldots,F_{s-1}$ 整体移到最前，保持它们在该票上的相对次序。每位获提升者越过 $2k+1$ 人，在反序票上另越过 $f-s$ 人。因此，退出前总分的变化 $\Delta S$ 及领先 $D$ 的票数变化 $\Delta L$ 分别为}
+\[
+ \begin{array}{cccc}
+ & A,B & F_i\ (i<s) & F_i\ (i\ge s)\\\hline
+ \Delta S&-as & a(2k+1)+q(f-s)&-qs\\
+ \Delta L&0 & a & 0 .
+ \end{array}
+\]
+\twin{Candidate $D$ also loses $as$ points in the initial count. Each unpromoted $F_i$ gains $(a-q)s$ relative to either group at each count. Its original deficit to $F_0$ is at least $(a+p-2q)i\ge(a-q)s$, since $i\ge s$ and $p\ge q$. It therefore stays below both groups. For $w=0$ the same argument keeps it below $D$ initially. For $w>0$ at most one such name can tie $D$, which is allowed because $h\ge2$. The order within either part of $F$ remains strict.}
+{退出者 $D$ 在初次计分中也少得 $as$ 分。未提升的 $F_i$ 在两次计分中相对两组各追近 $(a-q)s$ 分。由于 $i\ge s$ 且 $p\ge q$，它原先落后 $F_0$ 至少 $(a+p-2q)i\ge(a-q)s$ 分，所以它仍低于两组。若 $w=0$，同样的论证还保证它起初仍低于 $D$。若 $w>0$，至多一名未提升者与 $D$ 同分，因 $h\ge2$ 而允许。辅助名单 $F$ 的两段各自仍保持严格次序。}
+
+\twin{There is one additional move, indicated by $u=1$ for $w>0,\ p=2t$ and $u=0$ otherwise. In that case $N=tk-(4k+1)w<0$ since $w\ge t-1$. Thus $f=s=H=1$ in Case III. On one $E$ ballot where the sole auxiliary lies below both groups, put it first. This increases its score by $2k$ and decreases both groups' scores by one at both counts. It leaves $D$ below both groups by the bound on $B_*-S(D)$ in Section~\ref{sec:common}.}
+{仅在 $w>0,\ p=2t$ 时另作一步，记此情形 $u=1$，其余取 $u=0$。此时因 $w\ge t-1$ 有 $N=tk-(4k+1)w<0$，故属于情形三，$f=s=H=1$。任选一张唯一辅助人排在两组之后的 $E$ 票，把它移到最前。两次计分中它均多得 $2k$ 分，两组各人均少一分。由第~\ref{sec:common} 节 $B_*-S(D)$ 的公式，$D$ 仍低于两组。}
+
+\twin{Let $G$ be the margin of $F_{s-1}$ over the highest new member after withdrawal. Before withdrawal the highest old member leads the highest new member by $t$. The latter score maximum drops by $p$ on deletion, since a core member at that level loses exactly $p$ and no new member loses less. Each promoted candidate loses $p+a$ for $w=0$ and $p+1+a$ otherwise. Thus the margin of $F_{s-1}$ over the highest old member before withdrawal is $G+t$ or $G+t-1$, respectively. It remains to prove $G>0$.}
+{令 $G$ 为退出后 $F_{s-1}$ 领先新组最高分的分差。退出前，旧组最高分比新组最高分高 $t$ 分。删除时新组最高分下降 $p$ 分，因为该档有核心成员恰损失 $p$ 分，且其他新人的损分都不小于此值。每名获提升者的损分在 $w=0$ 时为 $p+a$，否则为 $p+1+a$。故退出前 $F_{s-1}$ 相对旧组最高分的优势分别为 $G+t$ 或 $G+t-1$。只需证明 $G>0$。}
+
+\key{\twin{Divisible case.}{整除情形}}
+\twin{Substituting $i=s-1$ in Section~\ref{sec:div} gives}
+{在第~\ref{sec:div} 节中代入 $i=s-1$，得}
+\[
+ G=\tfrac32(2t-p)k+\tfrac12(t-p+1+\eta)+kz_{s-1}.
+\]
+\twin{For $p<2t$ this is positive as $k\ge t$ and $z_{s-1}\ge0$. At $p=2t$ use $z_0=t$.}
+{若 $p<2t$，由 $k\ge t$ 和 $z_{s-1}\ge0$ 即得正值。若 $p=2t$，用 $z_0=t$ 即可。}
+
+\key{\twin{Nondivisible case.}{非整除情形}}
+\twin{Here $a=2t-2$ and $k\ge2t-1$. Substitution in Section~\ref{sec:common} gives}
+{此时 $a=2t-2$ 且 $k\ge2t-1$。代入第~\ref{sec:common} 节计分式得}
+\begin{equation}\label{eq:high}
+ G=(a-p+Z_{s-1}+2u)k+\frac{H-p-1}{2}-(p-q)(s-1)+us .
+\end{equation}
+\twin{For $p<a$ we have $q=p$ and $Z_{s-1}\ge0$, so $G\ge k-(p+1)/2>0$. For $p=a+2$ we have $u=1$, $Z_0=1$, giving $G=k-t+1>0$.}
+{若 $p<a$，有 $q=p$ 且 $Z_{s-1}\ge0$，故 $G\ge k-(p+1)/2>0$。若 $p=a+2$，则 $u=1$、$Z_0=1$，给出 $G=k-t+1>0$。}
+
+\twin{Only $p=a,a+1$ remain. In both cases $q=p-1$. For $f=1$ we have $Z_0=H$. At $p=a$ the prefix count is at least one, and at $p=a+1$ it is a positive even integer. Indeed in the latter case $N>0$, since otherwise $f=0$ would work for this odd $p$. Substitution gives $G\ge k-p/2>0$ in both cases.}
+{只剩 $p=a,a+1$，两种情形均有 $q=p-1$。若 $f=1$，则 $Z_0=H$。当 $p=a$ 时，前段总长至少为一。当 $p=a+1$ 时，前段总长为正偶数。这是因为后者必有 $N>0$，否则 $p$ 为奇数时 $f=0$ 即可。两种情形代入均有 $G\ge k-p/2>0$。}
+
+\twin{Suppose $f\ge2$. The minimality of the field size now matters. We claim}
+{以下设 $f\ge2$。这时须用到人数的最小性。先证}
+\[
+ H\ge p(f-1)+1.
+\]
+\twin{This is immediate for $H=pf-\sigma$. Otherwise $Hk>N$. At $f-1$ the core constraint is absent because $p\ge2$, so the failed test is the slack condition. Its threshold is at most $k$. Hence}
+{当 $H=pf-\sigma$ 时结论显然。否则 $Hk>N$。将辅助人数减到 $f-1$ 时，由于 $p\ge2$，没有核心限制，未能通过的只能是余量判定，其门槛至多为 $k$。于是}
+\[
+ Hk>N>(pk+2w)(f-1)-k,\qquad H\ge p(f-1).
+\]
+\twin{Equality in the last bound, together with $H\equiv p+1\pmod2$, would make $pf$ odd. At $f-1$ the threshold would then be zero, forcing $N>(pk+2w)(f-1)\ge Hk$, a contradiction.}
+{若末式取等，由 $H\equiv p+1\pmod2$ 得 $pf$ 奇。此时 $f-1$ 人对应的门槛为零，因而有 $N>(pk+2w)(f-1)\ge Hk$，矛盾。}
+
+\twin{Since $s\le f$, the remainder in \eqref{eq:high} satisfies}
+{由于 $s\le f$，式~\eqref{eq:high} 中第一项之后的余项满足}
+\[
+ \frac{H-p-1}{2}-(s-1)\ \ge\ \frac{(p-2)(f-2)}2-1\ \ge\ -1 .
+\]
+\twin{Filling prefixes one ballot at a time and using $H\ge p(f-1)+1$ gives}
+{前段按票逐张填满，结合 $H\ge p(f-1)+1$ 得}
+\[
+ Z_{s-1}\ge Z_{f-1}\ge \floor{H/f}-\gamma
+ \ge \ceil{p/2}-\gamma ,
+\]
+\twin{where $\gamma=c/k<1$ in Case II and zero otherwise. Indeed $H/f\ge p-(p-1)/f\ge(p+1)/2$. When $t\ge3$, both $p=a$ and $p=a+1$ give $a-p+\ceil{p/2}=t-1\ge2$. Hence $G\ge(2-\gamma)k-1>0$.}
+{其中情形二取 $\gamma=c/k<1$，其余取零。事实上 $H/f\ge p-(p-1)/f\ge(p+1)/2$。若 $t\ge3$，不论 $p=a$ 还是 $p=a+1$，均有 $a-p+\ceil{p/2}=t-1\ge2$，故 $G\ge(2-\gamma)k-1>0$。}
+
+\twin{At $t=2$ we have only $G\ge(1-\gamma)k-1$. The sole possible failure is therefore Case II with $c=k-1$. But $2c\equiv w\pmod k$ would force $w=k-2$, $m=2$ and $N=-pk^2+9k+2$. If $p=3,k\ge3$ or $p=2,k\ge4$, then $N\le(p-1)k+2w$, so one auxiliary already suffices. At the remaining point $p=2,k=3$ we find $N=11$, $f=2$ and $kH_{\max}=9$. This point belongs to Case I. All possibilities for a nonpositive margin have been excluded.}
+{当 $t=2$ 时，只有 $G\ge(1-\gamma)k-1$。因此只有情形二且 $c=k-1$ 时才可能失败。此时 $2c\equiv w\pmod k$ 迫使 $w=k-2$、$m=2$ 及 $N=-pk^2+9k+2$。若 $p=3,k\ge3$ 或 $p=2,k\ge4$，则有 $N\le(p-1)k+2w$，一名辅助人已经足够。最后一点 $p=2,k=3$ 给出 $N=11$、$f=2$ 及 $kH_{\max}=9$，属于情形一。分差不为正的可能性至此全部排除。}
+\end{proof}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\key{\twin{Counting the attainable committees.}{可达名单的计数}}
+\twin{Fix $D$ and the initial committee $X$. For each feasible $i$, the $i$ outgoing and $i$ incoming names can be chosen independently. By Theorem~\ref{th:overlap} the number of attainable final committees as the profile varies is}
+{固定退出者 $D$ 和首届名单 $X$，让选票配置变化。对每个可行的 $i$，分别选出换出的 $i$ 人和换入的 $i$ 人，由定理~\ref{th:overlap} 得到可达的最终名单数为}
+\[
+ \sum_{i=0}^{\min(K,n-1-K,M)}
+ \binom Ki\binom{n-1-K}{i}.
+\]
+\twin{For fixed $k<K$ and $n\ge K+k+1$, every electorate at or above the first feasible one allows exactly $k$ replacements. This is immediate for $k=0$. Otherwise $f=n-2k-1\ge1$, which rules out an even gap by Theorem~\ref{th:main}. The missing electorate in the introduction therefore requires complete turnover.}
+{固定 $k<K$ 及 $n\ge K+k+1$，从首个可行票数起，所有更大的整数票数都能实现恰换 $k$ 席。若 $k=0$ 则显然，否则 $f=n-2k-1\ge1$，定理~\ref{th:main} 已排除偶数票缺口。因此，引言中的票数缺档只会出现在全员更替时。}
+\end{minipage}\par
+\twin{For example, take $K=20$, $h=1$ and nine complete ballots. With 40 candidates one withdrawal can change exactly zero, one, two or three seats. With 41 candidates four changes become possible. Full turnover of four seats requires 41 names. All 16 common winners can be drawn from the 32 auxiliary names.}
+{例如总席位 $K=20$，上限 $h=1$，共九张完整选票。40 名候选人时，一人退出可以恰好更换零、一、二或三席。41 人时可以更换四席。全换四席本身需要 41 人，原有的 32 名辅助人中可以直接取出 16 人连续两届当选。}
+\twin{Figure~\ref{fig:overlap} varies $K$ with 41 candidates and 41 ballots.}{图~\ref{fig:overlap} 固定 41 人和 41 票，展示了 $K$ 变化时的可行范围。}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.82\linewidth]{overlap.pdf}
+\caption{\twin{Feasible replacements $k$ in $K$ seats with $n=d=41$ and distinct scores. The maximum is 13 for 13 to 27 seats. Symmetry about $K=20$ follows from \eqref{eq:overlap}. Each dot allows a separate profile.}
+{每个点表示在 $K$ 席中恰换 $k$ 席可行。当 $n=d=41$ 且无同分时，13 至 27 席的委员会最多都能换 13 席。关于 $K=20$ 的对称性来自式~\eqref{eq:overlap}。各点可分别使用不同选票。}}
+
+\label{fig:overlap}
+\end{figure}
+\newpage
+\section{\twin{Boundary examples and conclusions}{临界实例与结论}}\label{sec:checks}
+\twin{Each ballot lists old members \texttt{a}, newcomers \texttt{b}, auxiliaries \texttt{f} and the loser \texttt{D} from best to worst.}
+{以下每行一票，从左到右偏好递减。小写字母 \texttt{a}、\texttt{b}、\texttt{f} 分别表示旧人、新人和辅助人。只删除 \texttt{D}。}
+
+\key{\twin{Why one more candidate is necessary.}{同余限制多要求一人的例子}}
+\twin{Take $k=7,h=6$. Here $t=2,m=2,w=5$ and $N_1=16$. At five votes the uncorrected lower bound gives $f_0=1$, but $R=17-16=1<7$. Thus $n=16$ fails and the first possible size is $n=17$.}
+{取 $k=7,h=6$，则 $t=2,m=2,w=5$、$N_1=16$。五票时未校正的下界给出 $f_0=1$，但 $R=17-16=1<7$，故 $n=16$ 不足，最低人数为 $n=17$。}
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}l@{}}
+a2 a3 a4 a1 a0 a5 a6 D b6 b5 b0 b1 b4 b3 b2 f0 f1 \\
+a6 a5 a4 a3 a2 a0 a1 D b1 b0 b2 b3 b4 b5 b6 f1 f0 \\
+f1 b4 f0 b3 b6 b2 b5 a6 a5 a4 a3 a2 a1 a0 D b1 b0 \\
+a0 a1 D b0 b1 b2 b3 b4 b5 b6 a5 a2 a6 a3 f0 a4 f1 \\
+b0 b1 b5 b6 b2 b3 b4 f0 f1 a4 a3 a2 a6 a5 a1 a0 D
+\end{tabular}
+\end{center}
+\twin{The lowest old score and highest new score are $43,42$. After deletion the lowest new and highest old scores are $40,39$.}
+{初始旧组最低分、新组最高分为 $43,42$。退出后新组最低分、旧组最高分为 $40,39$。}
+
+\key{\twin{A missing electorate.}{票数的缺档}}
+\twin{Take $k=10,h=9$, so $m=2,w=8$. With 21 names, $D_o=5$ and $D_e=8$. The following profile achieves five votes. A reverse pair gives seven. At six votes $R=108<210$, so the stronger even bound rules out that size.}
+{取 $k=10,h=9$，则 $m=2,w=8$。21 人时 $D_o=5$、$D_e=8$。以下五票可行，增加一对反序票就有七票。六票时 $R=108<210$，违反无辅助人的偶数加强下界。}
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}l@{}}
+a9 a8 a7 a6 a5 a4 a3 a2 a1 a0 D b0 b1 b9 b6 b7 b8 b2 b3 b4 b5 \\
+a2 a3 a4 a5 a6 a7 a8 a9 a0 a1 D b1 b0 b5 b4 b3 b2 b9 b8 b7 b6 \\
+b9 b5 b8 b4 b7 b3 b6 b2 a5 a4 a3 a2 a0 a9 a8 a7 a6 a1 D b1 b0 \\
+a0 a1 D b1 b6 b7 b8 b9 b0 b2 b3 b4 b5 a2 a6 a3 a7 a4 a8 a5 a9 \\
+b0 b2 b3 b4 b5 b1 b6 b7 b8 a9 a8 a7 a6 b9 a1 a5 a4 a3 a2 a0 D
+\end{tabular}
+\end{center}
+\twin{Initially $A$ scores 51 nine times and 52 once, while $B$ scores 50 nine times and 49 once. After deletion $B$ scores 48 nine times and 49 once, while $A$ scores 47 nine times and 46 once. With 22 names, six votes work as follows.}
+{初始 $A$ 有九人 51 分、一人 52 分，$B$ 有九人 50 分、一人 49 分。退出后 $B$ 有九人 48 分、一人 49 分，$A$ 有九人 47 分、一人 46 分。22 人时六票可按下列方式实现。}
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}l@{}}
+a2 a3 a4 a5 a6 a7 a8 a9 a0 a1 D b1 b0 b9 b8 b7 b6 b5 b4 b3 b2 f0 \\
+a0 a2 a3 a4 a5 a6 a7 a8 a9 a1 D b9 b8 b7 b6 b5 b4 b1 b3 b2 b0 f0 \\
+f0 b2 b3 b4 b5 b6 b7 b8 b9 a9 a8 a7 a6 a5 a4 a3 a2 a1 a0 D b0 b1 \\
+a1 a0 D b0 b4 b1 b5 b6 b7 b8 b9 b2 b3 a9 a8 a7 a6 a5 a4 a3 a2 f0 \\
+b0 b2 b3 b1 a1 a9 a8 a7 a6 a5 a4 a3 a2 b4 a0 b5 b6 b7 b8 b9 f0 D \\
+b9 b8 b7 b6 b5 b1 b0 b4 b3 b2 f0 a2 a3 a4 a5 a6 a7 a8 a9 a0 a1 D
+\end{tabular}
+\end{center}
+\twin{The two cutoffs are $66,65$ and $62,61$. After deletion \texttt{f0} scores $30$ points, leaving $1260-30=1230$ for the two groups. The totals of $A$ and $B$ are $609$ and $621$. Thus $\Delta'=1.2$, below the two-point gap forced by six votes with only twenty-one names.}
+{两次分界两侧的得分分别为 $66,65$ 和 $62,61$。退出后，辅助人 \texttt{f0} 得 $30$ 分，留给两组的共有 $1260-30=1230$ 分。$A$ 组得 $609$ 分，$B$ 组得 $621$ 分，故 $\Delta'=1.2$。仅有二十一人时，六票会迫使这一均分差至少为两分。}
+
+\key{\twin{What one withdrawal can change.}{一次退出能改变什么}}
+\twin{Return to six votes, twenty-one candidates and the cap of nine. How close can one come to replacing all ten winners? For $k=9$ we have $t=1$, $w=0$, $p=4$, $f=2$ and $R=225\ge9$. Theorem~\ref{th:main} therefore permits complete turnover of nine seats. Fix the initial committee and the departing loser. By Theorem~\ref{th:overlap}, every ten-member subset of the survivors except the complement of the initial committee can result. This gives $\binom{20}{10}-1=184\,755$ possible final committees as the ballots vary.}
+{回到二十一人、六票、同分上限为九的选举。既然十席不能全换，最多能换几席？取 $k=9$，则 $t=1$、$w=0$、$p=4$、$f=2$ 且 $R=225\ge9$。由定理~\ref{th:main}，九席可以全换。固定最初的委员会和退出的落选者，由定理~\ref{th:overlap}，未退出者中任取十人，只有原委员会的补集无法成为新一届名单。随选票组合而变，可实现的名单共有 $\binom{20}{10}-1=184\,755$ 份。}
+
+\twin{The extra candidate in the seven-seat example supplies the slack required by a congruence. In the ten-seat example the extra candidate allows the two groups' combined score to vary. A continuing winner can play this second role, explaining why a gap in electorate sizes requires complete turnover. The count above measures the range of outcomes. It gives neither their probabilities nor the number of withdrawals that cause turnover in one fixed profile.}
+{七席例子中，多一人恰能补足同余条件所要求的余量。十席例子中，多一人使两组总分之和不再固定。留任者也能起到后一种作用，这就解释了为什么只有全员更替才可能出现票数缺档。上面的计数刻画了可达结果的范围，并未给出它们各自的概率，也不说明同一组选票中有多少人各自退出能引发更替。}
+
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\section{\twin{Frequency of the one-candidate correction}{同余校正多用一人的频率}}\label{app:arithmetic}
+\twin{At the minimum electorate $d=2t+1$, the final indicator in \eqref{eq:minimum} asks for one more candidate than the mean and core bounds alone. We count the parameter pairs that require this correction under two different sampling schemes. Neither count is used to establish the committee classification.}
+{最低票数 $d=2t+1$ 下，式~\eqref{eq:minimum} 中最后一项有时要求在均分下界与核心下界之外多加一人。以下在两种不同的取样方式下统计需要校正的参数对。委员会更替的分类证明不依赖这两项计数。}
+
+\subsection{\twin{How often is the extra candidate necessary?}{同余条件多要求一人的频率}}
+
+\begin{thm}\label{th:density}
+\twin{Fix $k$ and count all caps $h=1,\ldots,k$ equally. Let $C_k$ count the caps for which the indicator in \eqref{eq:minimum} is one. Then}
+{固定 $k$，将上限 $h=1,\ldots,k$ 各计一次。记式~\eqref{eq:minimum} 中最后的指示量为 1 的上限个数为 $C_k$。则}
+\begin{equation}\label{eq:caprate}
+ \boxed{\displaystyle C_k=\frac{k}{8}\log\frac{15}{8}+O(k^{4/5}).}
+\end{equation}
+\twin{The limiting fractions for $w\le m+1$, for $w>m+1$ with $N_1\le0$, and for $w>m+1$ with $N_1>0$ are $1/2,1/8,3/8$ respectively. Only the last class contributes to $C_k$.}
+{三类情形 $w\le m+1$、$w>m+1$ 且 $N_1\le0$、$w>m+1$ 且 $N_1>0$ 的极限占比分别为 $1/2,1/8,3/8$。只有第三类对 $C_k$ 有贡献。}
+\end{thm}
+\begin{proof}
+\twin{Fix $t\ge2$ and restrict $h$ to $k/t\le h<k/(t-1)$. Write}
+{固定 $t\ge2$，将 $h$ 限制在 $k/t\le h<k/(t-1)$。置}
+\[
+ y=w/k=t(t-1)h/k-(t-1),\quad Q=N_1/(k+2w),\qquad
+ F_k(h)=Q/2=\frac{(2t+1)(2k+1)}{4(1+2y)}-\frac{4k+1}{4} .
+\]
+\twin{The mesh of $y$ in $[0,1)$ is $t(t-1)/k$. By \eqref{eq:q}, $f_0$ is even for $w\le m+1$, and otherwise $f_0=\max(0,\ceil Q)$. In the third class the correction requires $\ceil Q$ odd and $\ceil Q-Q<1/(1+2y)$. In terms of the fractional part this is exactly}
+{在 $[0,1)$ 中 $y$ 的步长为 $t(t-1)/k$。由式~\eqref{eq:q}，若 $w\le m+1$ 则 $f_0$ 为偶数，否则 $f_0=\max(0,\ceil Q)$。在第三类中，需要校正当且仅当 $\ceil Q$ 为奇数且 $\ceil Q-Q<1/(1+2y)$。写成小数部分即为}
+\[
+ \frac{y}{1+2y}<\{F_k(h)\}\le\frac12 .
+\]
+\twin{To keep both endpoint conventions exact, set $U=1/2-F_k(h)$ and $V=y/(1+2y)-F_k(h)$. The indicator on this class is $\floor U-\floor V$. It counts the integers in $(V,U]$. For instance, at $(k,h)=(7,6)$ we have $5/17<8/17\le1/2$, so the extra candidate is necessary.}
+{为精确保留两个端点，令 $U=1/2-F_k(h)$、$V=y/(1+2y)-F_k(h)$。第三类中的指示量恰是 $(V,U]$ 内的整数个数 $\floor U-\floor V$。例如 $(k,h)=(7,6)$ 时有 $5/17<8/17\le1/2$，确实需要多加一人。}
+
+\twin{Let $b_2=3/4$ and $b_t=1$ for $t\ge3$. Within each block the third class is an interval of integers $h$. Its $y$-range differs from $(1/2,b_t)$ by at most an absolute constant number of mesh points. Indeed $2w>k+1$ moves the lower endpoint by $1/(2k)$, and $N_1/k^2=2t-1-4y+(t-y)/k$ changes the upper endpoint only for $t=2$, by $O(1/k)$. A block has limiting weight $1/(t(t-1))$. The block $t=2$ and all blocks $t\ge3$ each carry half the mass, since the fraction with $t>T$ is at most $1/T$ and $h=k$ contributes one point. This gives the three stated proportions.}
+{令 $b_2=3/4$，当 $t\ge3$ 时令 $b_t=1$。每块内第三类对应连续的整数 $h$，其 $y$ 范围与 $(1/2,b_t)$ 至多相差绝对常数个网格点。事实上 $2w>k+1$ 将下端点平移 $1/(2k)$，而 $N_1/k^2=2t-1-4y+(t-y)/k$ 仅在 $t=2$ 时将上端点移动 $O(1/k)$。各块的极限权重为 $1/(t(t-1))$。因 $t>T$ 的占比至多为 $1/T$，且 $h=k$ 仅占一点，$t=2$ 与全部 $t\ge3$ 的块各占一半。由区间长度即得上述三类比例。}
+
+\twin{For a uniform error bound take $T=\floor{k^{1/5}}$ and $2\le t\le T$. Let $I_t$ be the third-class interval in the block, of size $O(k/t^2)$. For either phase $W=U,V$, differentiation with respect to real $h$ gives}
+{为一致控制误差，取 $T=\floor{k^{1/5}}$ 及 $2\le t\le T$。记块内第三类的区间为 $I_t$，长度为 $O(k/t^2)$。对任一相位 $W=U,V$，把 $h$ 视为实变量求导得}
+\[
+ |W''(h)|=\frac{8A_W}{(1+2y)^3}\left(\frac{t(t-1)}{k}\right)^2
+ \asymp\frac{t^5}{k},\qquad
+ A_U=\frac{(2t+1)(2k+1)}4,\quad A_V=A_U+\frac12 .
+\]
+\twin{The constants are absolute. For $e(x)=\exp(2\pi\mathrm{i}x)$ and $j\ge1$, the second derivative test of van der Corput~\cite[II]{vdc} gives}
+{上述比较常数均为绝对常数。记 $e(x)=\exp(2\pi\mathrm{i}x)$。对 $j\ge1$ 使用 van der Corput 二阶导数估计~\cite[II]{vdc}，得到}
+\[
+ \left|\sum_{h\in I_t}e(jW(h))\right|
+ \ll |I_t|\sqrt{jt^5/k}+\sqrt{k/(jt^5)}
+ \ll \sqrt{ktj}+\sqrt{k/(jt^5)}.
+\]
+\twin{Integrating the discrepancy for the intervals $[0,x)$ over $0\le x\le1$ bounds the centered fractional-part sum, since $\int_0^1\ind_{\{u<x\}}\,dx=1-u$ for $0\le u<1$. Apply the Erd\H{o}s--Tur\'an inequality~\cite[Appendix F]{et} with $H=\floor{(k/t^5)^{1/3}}\ge1$ to obtain}
+{将区间 $[0,x)$ 的计数偏差对 $0\le x\le1$ 积分即可控制中心化的小数部分和，因为对 $0\le u<1$ 有 $\int_0^1\ind_{\{u<x\}}\,dx=1-u$。在 Erd\H{o}s--Tur\'an 不等式~\cite[附录 F]{et} 中取 $H=\floor{(k/t^5)^{1/3}}\ge1$，得到}
+\[
+\begin{aligned}
+ \left|\sum_{h\in I_t}(\{W(h)\}-1/2)\right|
+ &\ll \frac{k}{t^2H}+\sum_{j=1}^H\frac{\sqrt{ktj}+\sqrt{k/(jt^5)}}j\\
+ &\ll k^{2/3}t^{-1/3}+\sqrt{k/t^5}.
+\end{aligned}
+\]
+\twin{Since $\sum_{j\le H}j^{-1/2}\ll\sqrt H$ and $\sum_{j\ge1}j^{-3/2}<\infty$, the displayed bound holds uniformly in $t$. Subtracting the two floor sums leaves the monotone main term $U-V=1/(2(1+2y))$. Replacing its sum by a mesh integral costs $O(1)$ per block, including the endpoint changes. Both tails beyond $T$ cost $O(k/T)$. Thus}
+{因 $\sum_{j\le H}j^{-1/2}\ll\sqrt H$ 且 $\sum_{j\ge1}j^{-3/2}<\infty$，上界对 $t$ 一致。两取整和相减，主项为单调函数 $U-V=1/(2(1+2y))$。将主项换成网格积分，连同端点调整，每块误差为 $O(1)$。实际计数和积分在 $T$ 以后的尾部均为 $O(k/T)$。因此}
+\[
+ C_k=k\sum_{t\ge2}\frac{1}{t(t-1)}\int_{1/2}^{b_t}\frac{dy}{2(1+2y)}
+ +O\left(k^{2/3}T^{2/3}+\sqrt k+T+k/T\right).
+\]
+\twin{The series equals $(\log(5/4)+\log(3/2))/8$, and the error is $O(k^{4/5})$.}
+{级数等于 $(\log(5/4)+\log(3/2))/8$，误差为 $O(k^{4/5})$。}
+\end{proof}
+\twin{For instance $C_{1000}=92$, $C_{10000}=803$, $C_{100000}=7822$ and $C_{1000000}=78500$. These frequencies concern parameter choices. They make no prediction about observed elections.}
+{例如 $C_{1000}=92$、$C_{10000}=803$、$C_{100000}=7822$、$C_{1000000}=78500$。这里计数的是参数组合，不能据此推断实际选举中更替发生的概率。}
+
+\subsection{\twin{Fixing the cap instead}{固定同分上限时的周期与密度}}
+\twin{Now average over arbitrarily many seat counts for each fixed $h$. Eventual periodicity alone follows from parametric Presburger arithmetic~\cite[Theorem 1.15]{bgw}. Indeed, after fixing $h,r$ in $k=ah+r$, the ceiling in \eqref{eq:minimum} is an integer $z$ determined by $(k+2w)(z-1)<N_1\le(k+2w)z$, with coefficients polynomial in $a$. The maximum and parity tests use only finitely many cases. To control the error as $h$ grows we need the spacing within each period.}
+{现在固定 $h$，对任意多的席位数取平均。单论最终周期性，可直接使用参数化 Presburger 算术的一般定理~\cite[定理 1.15]{bgw}。在 $k=ah+r$ 中固定 $h,r$ 后，式~\eqref{eq:minimum} 的上取整值 $z$ 由 $(k+2w)(z-1)<N_1\le(k+2w)z$ 决定，系数均为 $a$ 的多项式。最大值和奇偶检验只需有限分类。要在 $h$ 增大时控制误差，还需分析周期内的点距。}
+
+\begin{thm}\label{th:vert}
+\twin{Let $\chi(k,h)$ be the indicator in \eqref{eq:minimum}. Write $k=ah+r$ with $1\le r\le h$. It vanishes for $2r\ge h$. For $2r<h$, put $L=3h-2r$ and $g=\gcd(h^2r,L)$. Then $L^2/g$ is an eventual period in $a$. For every $\epsilon>0$,}
+{记式~\eqref{eq:minimum} 中的指示量为 $\chi(k,h)$。写 $k=ah+r$、$1\le r\le h$。当 $2r\ge h$ 时校正恒为零。当 $2r<h$ 时，令 $L=3h-2r$，$g=\gcd(h^2r,L)$，则 $L^2/g$ 是关于 $a$ 的一个最终周期。对任意 $\epsilon>0$ 有}
+\begin{equation}\label{eq:densityH}
+ \boxed{\displaystyle \delta_h=\lim_{X\to\infty}\frac1X\sum_{k=1}^X\chi(k,h)
+ =\frac14\log\frac32+O_\epsilon(h^{-1+\epsilon}).}
+\end{equation}
+\twin{Along primes $h>3$ the more precise estimate is}
+{沿素数 $h>3$ 有更精确的展开}
+\begin{equation}\label{eq:prime}
+ \boxed{\displaystyle\delta_h=\frac14\log\frac32-\frac1{12h}+O(h^{-2}).}
+\end{equation}
+\twin{In particular the general error in \eqref{eq:densityH} cannot be $o(1/h)$.}
+{特别地，式~\eqref{eq:densityH} 的一般误差不可能为 $o(1/h)$。}
+\end{thm}
+\begin{proof}
+\twin{If $2r\ge h$ then $w\le m$. Otherwise fix $h,r$ and write $L=3h-2r$. For large $a$ we have $w>m+1$ and $Q>0$. Polynomial division gives}
+{若 $2r\ge h$ 则 $w\le m$。否则固定 $h,r$，写 $L=3h-2r$。对充分大的 $a$ 有 $w>m+1$、$Q>0$。作多项式除法得}
+\[
+ \begin{aligned}
+ Q &=\frac{N_1(a)}{La+r}=P(a)+\frac{\zeta}{La+r},&
+ \frac{P(a)}2&=\frac{h^2a^2}{L}+\frac{Ua}{L^2}+V,\\
+ \zeta&=N_1(-r/L)>0,&
+ U&=\frac{h(8r-3h+1)L}{2}-h^2r\in\mathbb Z .
+ \end{aligned}
+\]
+\twin{Here $V$ is a constant. The inequality $\zeta>0$ follows from \eqref{eq:q} after clearing the denominator and substituting $a=-r/L$, where $w<0$ and $m>0$. The fraction $\{P(a)/2\}$ repeats modulo $L^2$. Along each such class $f_0=\floor{P(a)}+1$ eventually, including when $P(a)$ is integral. With $\theta=1-\{P(a)\}$, the slack is $(La+r)\theta-\zeta$. It is less than $k$ eventually precisely when $L\theta\le h$, since equality of slopes leaves a strict inequality of constants. Requiring $f_0$ odd gives the exact eventual test}
+{其中 $V$ 为常数。将式~\eqref{eq:q} 清除分母后代入 $a=-r/L$，此时 $w<0$、$m>0$，故 $\zeta>0$。小数部分 $\{P(a)/2\}$ 以 $L^2$ 为周期。沿每个剩余类最终都有 $f_0=\floor{P(a)}+1$，包括 $P(a)$ 为整数时。记 $\theta=1-\{P(a)\}$，则余量为 $(La+r)\theta-\zeta$。它最终小于 $k$ 的充要条件是 $L\theta\le h$，因为斜率相等时常数项仍严格小于。再要求 $f_0$ 奇，得到最终的精确判据}
+\begin{equation}\label{eq:period}
+ \chi(ah+r,h)=1\quad\Longleftrightarrow\quad
+ \frac{h-r}{L}\le\{P(a)/2\}<\frac12 .
+\end{equation}
+
+\twin{The integer $h(8r-3h+1)$ is even, so $\gcd(U,L)=g$. Put $M=L/g$ locally and write $a=j+gb$ with $0\le j<g$. Then}
+{因 $h(8r-3h+1)$ 为偶数，有 $\gcd(U,L)=g$。本段令 $M=L/g$，写 $a=j+gb$，其中 $0\le j<g$，则}
+\[
+ \frac{P(j+gb)-P(j)}2
+ =\frac{h^2Lb^2+(2h^2jM+U/g)b}{M^2}.
+\]
+\twin{At two inputs $b,b'$ the numerator difference is $b-b'$ times an integer congruent to $U/g$ modulo $M$. The latter is a unit modulo $M^2$ if $M>1$. Thus for each $j$ the numerator permutes all residues modulo $M^2$, trivially so for $M=1$. The fractional parts form one shifted grid of $M^2$ points per $j$. Increasing $a$ by $gM^2=L^2/g$ preserves the grid position, proving the period assertion. The fraction $\nu_{h,r}$ of hits in \eqref{eq:period} over this period therefore satisfies}
+{在 $b,b'$ 两处，分子之差等于 $b-b'$ 乘以一个模 $M$ 同余于 $U/g$ 的整数。当 $M>1$ 时该因子与 $M^2$ 互素。因此对每个 $j$，分子置换模 $M^2$ 的全部剩余类，$M=1$ 时结论也显然。每个 $j$ 对应一个平移后的 $M^2$ 点等距网格。令 $a$ 增加 $gM^2=L^2/g$ 不改变网格位置，周期结论得证。故在这一周期内，式~\eqref{eq:period} 的命中率 $\nu_{h,r}$ 满足}
+\[
+ \left|\nu_{h,r}-\frac{h}{2L}\right|\le\frac{1}{M^2}=\frac{g^2}{L^2}.
+\]
+\twin{Each residue has weight $1/h$ in the limit over $k$, so $\delta_h=h^{-1}\sum_{1\le r<h/2}\nu_{h,r}$. Since $2r=3h-L$, $g\mid3h^3$. With $2h<L<3h$ and distinct $L$ for distinct $r$, the mean error is bounded by}
+{对 $k$ 取极限时每个余数的权重为 $1/h$，故 $\delta_h=h^{-1}\sum_{1\le r<h/2}\nu_{h,r}$。由 $2r=3h-L$ 知 $g\mid3h^3$。又 $2h<L<3h$，不同的 $r$ 对应不同的 $L$，故平均误差至多为}
+\[
+ \frac1h\sum_{1\le r<h/2}\frac{g^2}{L^2}\le\frac1h\sum_{1\le r<h/2}\frac{g}{L}
+ \le\frac{1}{2h^2}\sum_{b\mid 3h^3} b\floor{3h/b}
+ \le\frac{3\tau(3h^3)}{2h}=O_\epsilon(h^{-1+\epsilon}).
+\]
+\twin{Indeed the divisor count satisfies $\tau(n)=O_\epsilon(n^{\epsilon/3})$. For large primes $p$ use $v+1\le2^v\le p^{v\epsilon/3}$, absorbing the bounded ratios for the finitely many smaller primes into the constant. The remaining Riemann sum differs by $O(1/h)$ from $\int_0^{1/2}(2(3-2x))^{-1}\,dx=\frac14\log(3/2)$.}
+{事实上约数个数 $\tau(n)=O_\epsilon(n^{\epsilon/3})$。对大素数 $p$ 用 $v+1\le2^v\le p^{v\epsilon/3}$，有限个小素数的有界比值吸收进常数。余下黎曼和与 $\int_0^{1/2}(2(3-2x))^{-1}\,dx=\frac14\log(3/2)$ 相差 $O(1/h)$。}
+
+\twin{For prime $h>3$, $h\nmid 2r$, so $h\nmid L$ and $g\mid3$. The mean grid error is now $O(h^{-2})$. Let $F(x)=1/(6-4x)$ and $b=(h-1)/(2h)$. The trapezoidal rule, with bounded second derivative, gives}
+{若 $h>3$ 为素数，因 $h\nmid 2r$，有 $h\nmid L$，从而 $g\mid3$。此时平均网格误差为 $O(h^{-2})$。令 $F(x)=1/(6-4x)$，$b=(h-1)/(2h)$。由二阶导数有界及复合梯形公式，}
+\[
+\begin{aligned}
+ \delta_h
+ &=\frac1h\sum_{r=1}^{(h-1)/2}F(r/h)+O(h^{-2})\\
+ &=\int_0^b F(x)\,dx+\frac{F(b)-F(0)}{2h}+O(h^{-2})\\
+ &=\int_0^{1/2} F(x)\,dx-\frac{F(0)}{2h}+O(h^{-2}).
+\end{aligned}
+\]
+\twin{Indeed the omitted half step contributes $F(b)/(2h)+O(h^{-2})$. Since $F(0)=1/6$, this proves \eqref{eq:prime}.}
+{最后半格的积分为 $F(b)/(2h)+O(h^{-2})$，恰好抵消右端点项。因 $F(0)=1/6$，得式~\eqref{eq:prime}。}
+\end{proof}
+
+\twin{At $h=3,r=1$ we have $L=7$ and $P(a)/2=(63a^2-9a+8)/49+2/343$. The numerator of the first term permutes residues modulo 49, since its difference at $a,b$ is $(a-b)(63(a+b)-9)$. Exactly the residues 14 through 24 meet \eqref{eq:period}, giving $\delta_3=11/147$. At $h=72,r=12$, every $a\ge3$ requires the correction. Indeed}
+{当 $h=3,r=1$ 时，$L=7$ 且 $P(a)/2=(63a^2-9a+8)/49+2/343$。第一项分子在 $a,b$ 处之差为 $(a-b)(63(a+b)-9)$，故模 49 取遍余数。恰有 14 到 24 这 11 个余数满足式~\eqref{eq:period}，给出 $\delta_3=11/147$。取 $h=72,r=12$ 则每个 $a\ge3$ 都需要校正。事实上}
+\[
+ Q=54a^2-48a-\tfrac{11}8+\frac{345}{2(192a+12)},\qquad
+ f_0=54a^2-48a-1,\qquad R(f_0)=k-180 .
+\]
+\twin{Thus counting caps at fixed $k$ gives about $7.86\%$, whereas first counting seats at fixed $h$ and then letting $h$ grow gives about $10.14\%$.}
+{所以，固定席位数 $k$ 遍历上限的极限约为 $7.86\%$。先固定上限 $h$ 遍历席位数，再让 $h$ 增大，极限则约为 $10.14\%$。}
+
+\clearpage
+\section{\twin{Computational checks}{计算复核}}\label{app:checks}
+\twin{All results are proved constructively or by inequalities. The computations below test the formulas and implementations on finite ranges. The counts overlap and refer to different objects.}
+{以上结论均由构造或不等式证明。以下计算在有限范围内检验公式和实现。各项计数的对象不同，范围也有重叠。}
+
+\subsection{\twin{Ballot recounts and inverse formulas}{选票重算与反解公式}}
+\twin{The accompanying Python generator outputs full ballots. The bounds and all four inverse thresholds are evaluated by integer arithmetic. Direct recounts checked 39,596 minimum fields over $1\le k\le70$, $1\le h\le k+1$ and $2t+1\le d\le4t+6$. The two inverse formulas were compared with the original test on 8,585,000 parameter tuples. A separate positional integer program provided a further check at 35 small sizes. These computations are checks on the constructions. No solver output is used in the proofs.}
+{配套 Python 程序输出完整选票，用整数运算计算各项下界和四个方向的阈值。在 $1\le k\le70$、$1\le h\le k+1$、$2t+1\le d\le4t+6$ 的范围内，逐票重算了 39,596 个达到最低人数的选举。在 8,585,000 组参数上将两条反解公式与原判定逐一比对。另用独立的位置计数整数规划核对了 35 个小规模实例。计算只用于检查构造，证明不依赖求解器。}
+
+\twin{For Theorem~\ref{th:overlap} we made 34,749 recounts, checking that continuing winners kept their strict order and ranks. Of these, 18,041 covered every possible number of continuing winners at the minimum field size for $1\le k\le16$, $1\le h\le k+1$ and $2t+1\le d\le4t+6$. The rest comprised 5,532 padded cases, 11,150 checks at selected points with $17\le k\le33$ and 26 boundary checks. For $h\le33$ and $2r<h$ we tested \eqref{eq:period} against the original bounds on 928,744 positions over blocks of length $L^2$. We checked the shorter period and the grid permutations separately. For all 45 primes $3<h\le211$, exact rational counts gave a mean grid error at most $9/(8h^2)$.}
+{对定理~\ref{th:overlap} 的构造共逐票复算 34,749 次，核对共同当选者的严格次序及其名次不变性。其中 18,041 次覆盖 $1\le k\le16$、$1\le h\le k+1$、$2t+1\le d\le4t+6$ 内最低候选人数下所有可能的共同当选人数。其余为 5,532 次补足候选人的检查、11,150 次在 $17\le k\le33$ 范围内的选点检查及 26 次边界检查。对 $h\le33$、$2r<h$，在长度为 $L^2$ 的区间上将式~\eqref{eq:period} 与原始下界逐项比对，共 928,744 项。另行核验缩短的周期与网格置换。对全部 45 个满足 $3<h\le211$ 的素数，用有理数精确计数得到的平均网格误差均不超过 $9/(8h^2)$。}
+
+\twin{An independent enumeration for Theorem~\ref{th:overlap} fixed one ballot by relabeling and took multisets of the remaining ballots. For $n=3,4,5,6,7,8$ we used all positive electorates through $10,8,4,3,2,2$, respectively. For each strict initial cutoff we tried every losing withdrawal and collected the least cap needed at each observed overlap with strict final cutoff. These 3,242,844 normalized profiles agreed with \eqref{eq:overlap} in all 392 comparisons of $(n,d,K,h)$ for $1\le K\le n-2$ and $1\le h\le n$.}
+{对定理~\ref{th:overlap} 独立枚举小规模选举。重命名固定首票，其余选票按多重集枚举。对 $n=3,4,5,6,7,8$，票数分别从 1 取到 $10,8,4,3,2,2$。在每个严格初始分界尝试所有落选者退出。若后一次分界也严格，就记录该交集大小所需的最小同分上限。共 3,242,844 组规范化配置。在 $1\le K\le n-2$、$1\le h\le n$ 的 392 组 $(n,d,K,h)$ 上，所得集合全部符合式~\eqref{eq:overlap}。}
+
+\subsection{\twin{Punctured intervals and promotion margins}{带空位区间与提升分差}}
+\twin{A second implementation of Lemma~\ref{lem:jumps} selected orbits by congruence classes modulo $\gcd(m,W)$ and formed the intermediate vertices of every path before testing its endpoints. We used even $2\le m\le72$, $m+2\le w\le3m+1$, $0\le B\le\min(m/2,W-m)$ and $0\le l<w$, retaining integral $a=(BW+C-H)/m$ with $0\le2a\le w$. This includes the equality $2a=w$ for an additional boundary check.}
+{我们另按模 $\gcd(m,W)$ 的剩余类选取轨道，先构造每条路径的内部顶点，再核对端点，以此复核引理~\ref{lem:jumps}。取偶数 $2\le m\le72$、$m+2\le w\le3m+1$、$0\le B\le\min(m/2,W-m)$ 及 $0\le l<w$，保留 $a=(BW+C-H)/m$ 为整数且 $0\le2a\le w$ 的情形。额外检查了 $2a=w$ 的边界。}
+
+\twin{The four rows of Table~\ref{tab:cycles} contributed $117\,319$, $3\,976$, $4\,068$ and $589$ interval configurations. In the last row the cut ended at or above $W$ in $200$ cases. For $m\le12$ we enumerated all allowed orbit sets and free label assignments. For larger $m$ we selected one assignment per configuration. Across $131\,364$ such choices, direct tests confirmed the domain, range and pairing of the differences in \eqref{eq:pairs}.}
+{表~\ref{tab:cycles} 四行分别给出 $117\,319$、$3\,976$、$4\,068$ 及 $589$ 组区间参数。末行有 $200$ 组的截断终点达到或超过 $W$。对 $m\le12$ 穷举全部允许的轨道集合及自由标签分配，更大的 $m$ 每组取一种分配。共核对 $131\,364$ 种安排，逐一验证了定义域、值域和式~\eqref{eq:pairs} 的差值配对。}
+
+\twin{For $1\le k\le36$ and $1\le h\le k+1$, we scanned $f$ from zero using the distances to the cutoffs. For $w>0$ we used $p=a-1,a,a+1,a+2$ with $a=2t-2$, and for $w=0$ we used $p=2t-1,2t,2t+2$. At each positive minimum $f$ we recounted both elections for every $1\le s\le f$. Counting group members below each auxiliary on the last $p$ ballots independently yielded its weight. All $14\,519$ promotions agreed with the predicted score changes and positive margins, including $2\,345$ cases with $w>0$, $t=2$ and $p\in\{a,a+1\}$. In the divisible exception we removed and verified the reverse pair before checking the formula.}
+{对 $1\le k\le36$ 和 $1\le h\le k+1$，根据各组到分界的距离从零起逐一检查 $f$。若 $w>0$，取 $p=a-1,a,a+1,a+2$，其中 $a=2t-2$。若 $w=0$，取 $p=2t-1,2t,2t+2$。在最小 $f$ 为正的情形下，对每个 $1\le s\le f$ 重算两届结果，直接数出最后 $p$ 张票上每名辅助人之后的两组成员数以核对权重。全部 $14\,519$ 次提升均与预期分数变化及正分差相符，其中 $2\,345$ 次满足 $w>0$、$t=2$ 且 $p\in\{a,a+1\}$。整除例外先核验并移除反序票对，再核对公式。}
+
+\subsection{\twin{Independent feasibility checks}{独立的可行性检验}}
+\key{\twin{A positional integer program.}{位置计数整数规划}}
+\twin{Count offsets from the bottom. Let $v_q$ be the number of ballots giving $D$ offset $q$. For each survivor $i$ let $x_{iqs}$ count the ballots giving $i$ offset $s$ and $D$ offset $q$, with $s\ne q$. The nonnegative integers satisfy}
+{从票底向上数偏移。令 $v_q$ 为给 $D$ 偏移 $q$ 的票数。对每个未退出者 $i$，令 $x_{iqs}$ 为同时给 $i$ 偏移 $s$、给 $D$ 偏移 $q$ 的票数，其中 $s\ne q$。非负整数满足}
+\[
+ \sum_q v_q=d,\qquad
+ \sum_{s\ne q}x_{iqs}=v_q,\qquad
+ \sum_{i\ne D}x_{iqs}=v_q\quad(s\ne q).
+\]
+\twin{These conditions exactly encode the position counts. For fixed $q$, the matrix is a regular bipartite multigraph with degree $v_q$. A perfect matching exists at every positive degree by counting edges into each neighborhood and applying Hall's theorem. Removing one matching at a time recovers all the ballots in that class. Scores are}
+{这些条件精确表示可行的位置计数。固定 $q$ 时，矩阵是度数为 $v_q$ 的正则二分多重图。正度数时对任一顶点集数出连向其邻域的边数，应用 Hall 定理即有完美匹配。逐次取出匹配就还原了该类全部选票。得分为}
+\[
+ S(D)=\sum_q qv_q,\qquad
+ S(i)=\sum_{q,s}s x_{iqs},\qquad
+ S'(i)=\sum_{q,s}(s-\ind_{\{s>q\}})x_{iqs}.
+\]
+\twin{Enforce that each winner beats each nonwinner by at least one. At either count match the scores to a nonincreasing list $z$ by a binary assignment. The cap is equivalent to $z_j\ge z_{j+h}+1$ whenever both indices exist. No internal ballot order is prescribed.}
+{要求每个赢家比每个落选者至少多一分。两次计分各用零一指派将得分排成非增列 $z$。同分限制等价于只要两个下标都存在，就有 $z_j\ge z_{j+h}+1$。不预先指定任何选票的内部次序。}
+
+\twin{The 35 runs produced 19 profiles and 16 solver reports of infeasibility. We counted a feasible result only after matching and recounting the ballots. Two exclusions, $(k,h,n,d)=(7,6,16,5)$ and $(10,9,21,6)$, already follow in the solver from a relaxation retaining committee totals by position, the cutoffs and the minimum total distances implied by $h$. One positive result, $(7,6,16,6)$, used an extra restriction keeping outsiders below both committees. A negative answer in that restricted model would be inconclusive. The code reports unresolved runs separately.}
+{35 组中有 19 组找到实例，另 16 组求解器报告不可行。仅在还原选票并重新计分后才记录可行。$(k,h,n,d)=(7,6,16,5)$ 与 $(10,9,21,6)$ 两组在只保留各组位置总数、分界和 $h$ 所要求的最小总距离的放宽模型中已无解。$(7,6,16,6)$ 一组可行实例额外要求局外人低于两届委员。在这一收紧的模型里找不到解不足以排除原问题，未决运行单独报告。}
+
+\subsection{\twin{Computation and data availability}{计算方法与数据可得性}}
+\twin{All ballots are synthetic. The accompanying code generates the ballots and evaluates the bounds by integer or rational arithmetic. The independent feasibility checks used Python 3.13.8, NumPy 2.2.3 and the mixed-integer solver in SciPy 1.16.3. The three figures plot the formulas on integer grids using ReportLab 4.4.10.}
+{所有选票均由构造产生。随附程序生成选票，并用整数或有理数运算计算各项界。独立可行性检验使用 Python 3.13.8、NumPy 2.2.3 及 SciPy 1.16.3 的混合整数求解器。三幅图均按文中公式在整数网格上逐点取值，以 ReportLab 4.4.10 绘制。}
+
+\section*{\twin{Use of artificial intelligence}{人工智能工具的使用}}
+\twin{OpenAI Codex (GPT-6) assisted with mathematical exposition, proof checks, literature searches, bilingual drafting, programming, figures and typesetting. The paper also incorporates editorial revisions made with Carbon.}
+{OpenAI Codex（GPT-6）辅助完成数学论证的表述、证明检查、文献检索、双语撰写、编程、图表制作和排版。本文也沿用了 Carbon 辅助修订的结构与表述。}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{xray}
+C. Bebeacua, T. Mansour, A. Postnikov and S. Severini.
+\UrlRef{https://doi.org/10.1016/j.endm.2005.05.063}{On the X-rays of permutations}.
+\emph{Electronic Notes in Discrete Mathematics} \textbf{20} (2005), 193--203.
+
+\bibitem{bgw}
+T. Bogart, J. Goodrick and K. Woods.
+\UrlRef{https://doi.org/10.19086/da.1254}{Parametric Presburger arithmetic: logic, combinatorics, and quasi-polynomial behavior}.
+\emph{Discrete Analysis} (2017), Article 4, 34 pp.
+
+\bibitem{brandt}
+F. Brandt, M. Matth\"aus and C. Saile.
+\UrlRef{https://doi.org/10.1177/09516298221122104}{Minimal voting paradoxes}.
+\emph{Journal of Theoretical Politics} \textbf{34} (2022), 527--551.
+
+\bibitem{bredereck}
+R. Bredereck, P. Faliszewski, A. Kaczmarczyk, R. Niedermeier, P. Skowron and N. Talmon.
+\UrlRef{https://doi.org/10.1016/j.artint.2020.103403}{Robustness among multiwinner voting rules}.
+\emph{Artificial Intelligence} \textbf{290} (2021), 103403.
+
+\bibitem{brubach}
+B. Brubach, M.\,I. Jones, D. McCune and J. Wilson.
+The spoiler effect in multiwinner ranked-choice elections: implications for proportional representation.
+\UrlRef{https://arxiv.org/abs/2403.03228v3}{arXiv:2403.03228v3} (2026), preprint.
+\UrlRef{https://doi.org/10.48550/arXiv.2403.03228}{doi:10.48550/arXiv.2403.03228}.
+
+\bibitem{vdc}
+N.\,D. Elkies.
+Exponential sums III: the van der Corput inequalities.
+Math 229, Harvard University, estimate II.
+\url{https://people.math.harvard.edu/~elkies/M229.19/vdc.pdf}
+\twin{(accessed 26 December 2026)}{（2026 年 12 月 26 日访问）}.
+
+\bibitem{margins}
+F. Fischer, O. Hudry and R. Niedermeier.
+\UrlRef{https://doi.org/10.1017/CBO9781107446984.005}{Weighted tournament solutions}.
+In F. Brandt, V. Conitzer, U. Endriss, J. Lang and A.\,D. Procaccia (eds.),
+\emph{Handbook of Computational Social Choice}, Cambridge University Press (2016), 85--102.
+
+\bibitem{fishburn}
+P.\,C. Fishburn.
+\UrlRef{https://doi.org/10.1016/0166-218X(81)90025-1}{Inverted orders for monotone scoring rules}.
+\emph{Discrete Applied Mathematics} \textbf{3} (1981), 27--36.
+
+\bibitem{kk}
+A. Karpov and D. Karabekyan.
+A proof of the Kelly--Qi conjecture on the range of Borda's rule.
+\UrlRef{https://arxiv.org/abs/2612.15764v1}{arXiv:2612.15764v1} (2026), preprint.
+
+
+\bibitem{kotzig}
+A. Khodkar and D. Leach.
+\UrlRef{https://combinatorialpress.com/um/vol116/}{Magic rectangles with empty cells}.
+\emph{Utilitas Mathematica} \textbf{116} (2020), 45--56.
+\bibitem{previous}
+\UrlRef{https://github.com/292991029/math/blob/173d6ca6c2d509db3389fd65e244fcdc00df2a0a/papers/borda-turnover/borda-en.tex}{Minimum sizes of Borda elections with complete committee turnover}.
+\twin{Preprint, December 2026, GitHub revision}{预印本，2026 年 12 月，GitHub 版本} \texttt{173d6ca6c2d5}.
+\bibitem{et}
+H.\,L. Montgomery and R.\,C. Vaughan.
+\UrlRef{https://doi.org/10.1017/9781009445030.010}{Uniform distribution}.
+In \emph{Multiplicative Number Theory II: Primes and Sieves},
+Cambridge University Press (2026), Appendix F, 369--396.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,274 @@
+% Common bilingual manuscript. Compile three-nine-en.tex (LuaLaTeX, XeLaTeX,
+% pdfLaTeX, or Tectonic) or three-nine-zh.tex (LuaLaTeX, XeLaTeX, or Tectonic).
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23.5mm,top=23.5mm,bottom=23mm,headheight=15pt,headsep=10pt,footskip=22pt]{geometry}
+\usepackage{iftex}
+\ifdefined\Chinese
+  \ifluatex
+    \usepackage{fontspec}
+    \usepackage[english]{babel}
+    \babelprovide[import, main]{chinese}
+    \babelfont{rm}[ItalicFont=Noto Serif CJK SC]{Noto Serif CJK SC}
+    \babelfont{sf}[ItalicFont=Noto Sans CJK SC]{Noto Sans CJK SC}
+    \babelfont{tt}{Latin Modern Mono}
+    \babelfont[english]{rm}{Latin Modern Roman}
+    \babelfont[english]{sf}{Latin Modern Sans}
+    \babelfont[english]{tt}{Latin Modern Mono}
+  \else
+    \usepackage{fontspec}
+    \usepackage{xeCJK}
+    \IfFontExistsTF{SimSun}{%
+      \setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}%
+      \setCJKmonofont{SimSun}%
+    }{%
+      \setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}%
+      \setCJKmonofont{FandolFang-Regular.otf}%
+    }
+    \IfFontExistsTF{SimHei}{\setCJKsansfont{SimHei}}{\setCJKsansfont{FandolHei-Regular.otf}}
+  \fi
+  \usepackage{amsmath,amssymb,booktabs,array,indentfirst,xcolor,fancyhdr}
+  \renewcommand{\abstractname}{摘要}
+  \newcommand{\bi}[2]{#1}
+  \linespread{1.12}
+\else
+  \ifluatex
+    \usepackage{fontspec}
+    \usepackage{lmodern}
+  \else\ifxetex
+    \usepackage{fontspec}
+    \usepackage{lmodern}
+  \else
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+  \fi\fi
+  \usepackage{amsmath,amssymb,booktabs,array,microtype,xcolor,fancyhdr}
+  \newcommand{\bi}[2]{#2}
+  \linespread{1.045}
+\fi
+
+\definecolor{ink}{RGB}{23,52,74}
+\definecolor{link}{RGB}{20,78,108}
+\usepackage{amsthm}
+\newtheorem{theorem}{\bi{定理}{Theorem}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link]{hyperref}
+\newcommand{\papername}{\bi{三席九人的 Borda 极端扰乱者}{Extreme spoilers in Borda elections with three seats and nine candidates}}
+\hypersetup{pdftitle={\papername},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\bi{Borda 选举中的极端扰乱者\qquad 三席九人}{Extreme spoilers in Borda elections\qquad Three seats, nine candidates}}
+\fancyhead[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.10}
+\newcommand{\head}[2]{\par\medskip\noindent{\bfseries\color{ink}\bi{#1}{#2}}\quad}
+\newcommand{\sect}[2]{\section{\bi{#1}{#2}}}
+\newcommand{\ff}[1]{\texttt{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}\papername\par}
+\smallskip
+{\small\bi{补充材料\quad 体制 $00$ 的计算机辅助证明}{Supplement\quad A computer-assisted proof for regime $00$}}
+\end{center}
+\noindent\bi{三席是完整选票问题的第一个转折点。主文证明，要让每名落选者单独退出时都能换掉三名原委员，至少要有九名候选人。达到这个人数下限后还需要多少张选票？这个问题有一个算术上的例外。要求分差为一时，一般下界只给出四十二票，实际还差两票。}
+{Three seats mark the first change in the candidate threshold. The main article shows that at least nine candidates are needed for each loser to be able to displace all three incumbents by withdrawing alone. How many ballots suffice at this threshold? There is one arithmetic exception. At a unit gap the general bound gives forty-two voters, two short of the minimum.}
+
+\noindent
+\bi{每名选民把九人排成严格全序，每人按排在自己之后的人数得分。初选得分最高的三人当选。对每一名初选落选者，均从原票出发，只删去此人，再按余下八人计分。若六次重选都没有任何原委员当选，则六名落选者都是极端扰乱者。所有七场的第三名须比第四名至少高 $r$ 分，其中 $r$ 为正整数。允许当选组和落选组各自内部同分。}
+{Each voter ranks nine candidates strictly. A candidate scores one point for each name below it. The three highest scorers win. Starting afresh from the original ballots, remove each of the six losers separately and score the remaining eight. We require that no incumbent win any of the six reduced elections. Thus every loser is an extreme spoiler. At all seven counts, third place must beat fourth place by at least a positive integer $r$. Ties within either side of the cutoff are allowed.}
+\begin{theorem}\label{thm:nine}
+\bi{满足上述条件的最少选民数为}{The minimum electorate size is}
+\[
+ \boxed{\displaystyle D(r)=
+  \begin{cases}44,& r=1,\\[2pt]
+  2\ceil{187r/9}=42r-2\lfloor 2r/9\rfloor,& r\ge2 .
+  \end{cases}}
+\]
+\end{theorem}
+\bi{下文给出逐票可核的上界。下界使用逐项整数验算的有限证书。只为一名指定落选者构造的选票，未必对其余五人同时有效。}
+{The upper bound can be recounted ballot by ballot. The lower bound uses finite certificates verified by integer arithmetic. A construction for a single specified deletion need not work for the other five.}
+
+\head{分差为一的配置}{A unit-gap profile}
+\bi{原委员为 $A,B,C$，落选者为 $1,\ldots,6$。表中每一对列给出票数及从最优到最差的排序。}
+{The incumbents are $A,B,C$ and the losers are $1,\ldots,6$. Each pair of columns gives a multiplicity and a ranking from best to worst.}
+\begin{center}\small
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rlrlrl@{}}
+\toprule
+1 & \texttt{635A2CB14} & 2 & \texttt{C14B356A2} & 1 & \texttt{5B6AC1243} \\
+1 & \texttt{3B1245AC6} & 1 & \texttt{2435BA6C1} & 3 & \texttt{46C3BA521} \\
+2 & \texttt{124A35C6B} & 1 & \texttt{345C6B1A2} & 3 & \texttt{1C2435BA6} \\
+2 & \texttt{52146ACB3} & 2 & \texttt{612BA4C35} & 1 & \texttt{5BA2C1463} \\
+1 & \texttt{4B3A5C621} & 1 & \texttt{12B435AC6} & 1 & \texttt{C246B35A1} \\
+1 & \texttt{5214B6AC3} & 1 & \texttt{6A3214C5B} & 3 & \texttt{3521A4C6B} \\
+3 & \texttt{CB6A35214} & 1 & \texttt{46A35C1B2} & 1 & \texttt{ACB612435} \\
+3 & \texttt{BA123456C} & 1 & \texttt{4C356B2A1} & 2 & \texttt{5BA63C214} \\
+1 & \texttt{5A6CB1243} & 1 & \texttt{6A3C5B124} & 1 & \texttt{6B214A35C} \\
+1 & \texttt{6C35124BA} & 1 & \texttt{AC6124B35} &  &  \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\bi{各场得分如下。首列为删去者，末列为当选名单。首行是初选。}
+{The following recount gives the deleted name, the scores and the winning set. The first row is the initial election.}
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}crrrrrrrrrc@{}}
+\toprule
+$i$&$A$&$B$&$C$&1&2&3&4&5&6&\bi{当选}{Winners}\\\midrule
+--&177&177&177&176&176&176&173&176&176&$ABC$\\
+1&153&153&153&--&154&154&164&150&151&234\\
+2&153&153&153&154&--&154&164&150&151&134\\
+3&153&153&153&154&154&--&146&168&151&125\\
+4&156&158&158&141&141&159&--&159&160&356\\
+5&157&157&157&158&158&140&146&--&159&126\\
+6&156&156&155&157&157&157&145&149&--&123\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\newpage
+\sect{每一张完整选票必须满足的约束}{Constraints valid for every complete ranking}
+\bi{记 $L=\{1,\ldots,6\}$。删去 $i\in L$ 后的当选名单 $G_i$ 是 $L\setminus\{i\}$ 的三元子集。先固定有序六元组 $G=(G_1,\ldots,G_6)$。我们只使用真实选举必须满足的条件。满足这些条件的数表未必能还原成选票。}
+{Let $L=\{1,\ldots,6\}$. After deleting $i\in L$ the winning set $G_i$ is a triple in $L\setminus\{i\}$. Fix the ordered map $G=(G_1,\ldots,G_6)$. The following conditions are necessary. We never assume that every table satisfying them comes from ballots.}
+
+\head{取原委员得分的平均}{Averaging the incumbents}
+\bi{令 $d$ 为票数，$N_{xy}$ 为 $x$ 排在 $y$ 之前的票数。用符号 $Z$ 表示原委员的平均。对 $i\in L$ 定义}
+{Let $d$ be the electorate size and $N_{xy}$ the number of voters preferring $x$ to $y$. Write $Z$ for the average over the three incumbents, so for $i\in L$}
+\[
+ N_{iZ}=(N_{iA}+N_{iB}+N_{iC})/3,\qquad N_{Zi}=d-N_{iZ}.
+\]
+\bi{$Z$ 只用于求平均，不要求三名原委员在真实选票中相邻。在顺序 $1,2,3,4,5,6,Z$ 下，只保留 $x<y$ 的 21 个变量，反向计数由 $N_{yx}=d-N_{xy}$ 给出。每一对和每个三元组 $x<y<z$ 都满足}
+{$Z$ is a bookkeeping device. The three incumbents may be separated on the ballots. Using the order $1,2,3,4,5,6,Z$, keep just the 21 variables with $x<y$ and put $N_{yx}=d-N_{xy}$. For each pair and each triple $x<y<z$ we have}
+\begin{equation}\label{eq:triangle}
+ 0\le N_{xy}\le d,\qquad d\le N_{xy}+N_{yz}+N_{zx}\le 2d .
+\end{equation}
+\bi{一张严格选票对三环之和贡献 1 或 2。含 $Z$ 时，对三名原委员分别使用此式后取平均。记 $S_Z$ 为原委员的平均分。原委员内部三对比较在每张票上共贡献 3 分，因此}
+{A strict ranking contributes one or two to a directed triangle. For a triple involving $Z$ average the three corresponding inequalities. Internal incumbent comparisons contribute three points per ballot, so their mean $S_Z$ and the individual loser scores are}
+\[
+ S_Z=d+\sum_{j\in L}N_{Zj},\qquad
+ S_j=3N_{jZ}+\sum_{\ell\in L\setminus\{j\}}N_{j\ell}\quad(j\in L).
+\]
+\bi{删去 $i$ 后，对每个留存的 $x$（包括 $Z$）都有 $S_x^{(-i)}=S_x-N_{xi}$。初选落选者必须落后于每名原委员，重选赢家必须领先每名原委员，故取平均仍保留下列必要条件}
+{For every surviving $x$, including $Z$, write $S_x^{(-i)}=S_x-N_{xi}$. Since each initial loser trails every incumbent, while every reduced winner beats every incumbent, taking averages preserves the necessary inequalities}
+\begin{equation}\label{eq:scores}
+ \begin{aligned}
+ S_Z-S_j&\ge r &&(j\in L),\\
+ S_u^{(-i)}-S_v^{(-i)}&\ge r
+  &&(i\in L,\ u\in G_i,\ v\in (L\cup\{Z\})\setminus(G_i\cup\{i\})).
+ \end{aligned}
+\end{equation}
+
+\head{全部名单变化}{Coverage of the maps}
+\bi{每个 $G_i$ 有 $\binom53=10$ 种选择，共 $10^6$ 个带标号的六元组。对六名落选者统一改名时，必须同时改动被删者和当选者。所附代表共 1,499 个。检验程序对每个代表施加全部 $6!$ 个置换，用六个十进制位记录六次选择，核实每一个带标号六元组都出现过。}
+{There are $\binom53=10$ choices per deletion and $10^6$ labelled maps. Relabelling the losers permutes both the deleted names and the winners. We supply 1,499 representatives. Applying all $6!$ permutations to each and encoding the six choices as decimal digits verifies coverage of every labelled map.}
+
+\bi{另以 Burnside 引理核对类数。置换中每个长 $\ell$ 的循环任选起点 $i$。在 $i$ 处可任取被该置换的 $\ell$ 次方固定的合格三元集，循环内其余选择随之确定。各循环的选择数相乘，再对置换求和，得 $1\,079\,280=720\cdot1\,499$。}
+{For a second count, take one name $i$ on each cycle of length $\ell$ of a permutation. The triple at $i$ must be invariant under its $\ell$th power, and then fixes all triples along that cycle. Multiplying over cycles and summing over permutations gives $1\,079\,280=720\cdot1\,499$ by Burnside's lemma.}
+
+\newpage
+\sect{下界的整数证书}{Integer certificates for the lower bound}
+\bi{把式 \eqref{eq:triangle}、\eqref{eq:scores} 的每条约束写为 $a_j\cdot N+c_j d\ge b_j r$，其中 $N$ 只列出 21 个正向变量。式 \eqref{eq:triangle} 有 $42+70$ 条，式 \eqref{eq:scores} 有 $6+54$ 条，共 172 条。附录文件 \ff{duals.txt} 给每个代表一组非负整数权重。加权求和恰好消去全部 $N$，得到}
+{Write the constraints in \eqref{eq:triangle} and \eqref{eq:scores} as $a_j\cdot N+c_jd\ge b_jr$, where $N$ lists the 21 forward variables. The $42+70$ inequalities in \eqref{eq:triangle} and the $6+54$ in \eqref{eq:scores} give 172 rows. For each representative, \ff{duals.txt} supplies nonnegative integer weights. Their weighted sum cancels every pair variable, leaving}
+\[
+  \alpha d\ge\beta r,\quad
+  \alpha=\sum_j u_j c_j\ge0,\quad
+  \beta=\sum_j u_j b_j>0,\quad \sum_j u_j a_j=0.
+\]
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+\bi{代表数}{Maps} & \bi{逐项验出的结论}{Verified consequence}\\\midrule
+1,179 & $\alpha=0$ \quad\bi{与 $r>0$ 矛盾}{contradicts $r>0$}\\
+318 & $d/r\ge\beta/\alpha\ge11626/213>54$\\
+2 & $d/r\ge374/9$\\\bottomrule
+\end{tabular}
+\end{center}
+\bi{最后两个代表依次为}{The two remaining representatives are}
+\[
+ \begin{aligned}
+ G^{(1)}&=(234,134,125,356,126,123),\\
+ G^{(2)}&=(234,135,126,235,136,124).
+ \end{aligned}
+\]
+\bi{每个三位串表示一个无序三人集合。对这两个代表，\ff{pair\_bounds.json} 各给两组非负整数权重，分别只留下 $N_{12}$ 和 $N_{21}$。利用 $N_{21}=d-N_{12}$，两向结论为}
+{Each three-digit string denotes an unordered triple. For each map, \ff{pair\_bounds.json} gives two more nonnegative integer combinations, retaining $N_{12}$ or $N_{21}=d-N_{12}$ respectively. They yield}
+\[
+ \begin{array}{c|cc}
+ & (1,2)&(2,1)\\ \hline
+ G^{(1)}&45N_{12}\ge935r&45N_{21}\ge935r\\
+ G^{(2)}&351N_{12}\ge7293r&351N_{21}\ge7293r .
+ \end{array}
+\]
+\bi{由于两项计数各为整数，各自至少为 $\ceil{187r/9}$，相加得 $d\ge2\ceil{187r/9}$。其他 318 个代表的界更大，因为 $2\ceil{187r/9}\le42r$。这一取整来自同一对候选人的两向计数，无需假定选民数为偶数。}
+{Both counts are integers, so each is at least $\ceil{187r/9}$. Adding yields $d\ge 2\ceil{187r/9}$. The other 318 bounds are stronger since $2\ceil{187r/9}\le42r$. No parity assumption on $d$ is needed.}
+
+\head{分差一的额外两票}{Two extra voters at unit gap}
+\bi{设 $r=1,d\le43$。在每个例外代表的 172 条约束后增加 $-d\ge-43$。对任一落选者之间的计数、$3N_{iZ}$ 或 $d$ 记为 $x$，均有 $x\in\mathbb Z$。文件 \ff{branches.json} 的每个内点按 $x\le k$ 或 $x\ge k+1$ 分支。沿路径加入相应一条不等式。每个叶子的非负整数线性组合把所有变量消去，得 $0\ge c$。按先左后右的次序，两个树的 $c$ 分别为}
+{Set $r=1$ and assume $d\le43$. Append $-d\ge-43$ to the 172 inequalities for each exceptional map. At every node of \ff{branches.json}, an integer $x$ is a loser pair count, a tripled count $3N_{iZ}$ or $d$. Branch on $x\le k$ or $x\ge k+1$, adding the corresponding inequality. At every leaf a nonnegative integer combination cancels all variables and yields $0\ge c$. In left-to-right order the two lists of $c$ are}
+\[
+  (20,1,92,42,9,39),\qquad (170,48,22).
+\]
+\bi{所有常数均为正。分支穷尽整数情形，故前述 44 票的配置最小。}
+{All constants are positive, and the splits exhaust the integers. The 44-voter profile on the first page is therefore minimal.}
+
+\head{核验说明}{Reproduction}
+\bi{极端扰乱者的背景见 \href{https://arxiv.org/abs/2403.03228v3}{Brubach 等，附录 E}。数值优化用于寻找选票及权重。证明只依赖给出的整数及所列有限检查。在补充材料目录运行 \ff{python -I -B verify.py}。行序与另一种核验方法见 \ff{README.md}。}
+{For background see \href{https://arxiv.org/abs/2403.03228v3}{Brubach et al., Appendix E}. Optimization was used to find profiles and weights. The proof uses only the supplied integers and finite checks. Run \ff{python -I -B verify.py} in this directory. See \ff{README.md} for the row order and the second verification method.}
+
+\newpage
+\sect{任意分差的选票构造}{Ballot constructions for every gap}
+\bi{下表各组列给出一组完整配置。每项为重复次数与排序，$Z$ 在本表特指相邻的原委员块。每组按从上到下的顺序展开，前半数选票把 $Z$ 换成 $ABC$，后半数换成 $CBA$。必要时将跨越中点的一行分成两段。原委员在每一场均同分。}
+{Each column pair below is a profile. Each entry gives a multiplicity and a ranking. Here $Z$ denotes a contiguous incumbent block. Expand the multiplicities from top to bottom, using $ABC$ for the first half of the ballots and $CBA$ for the other half. Split a row at the midpoint if needed. The incumbents tie in each tally of these profiles.}
+
+\begin{center}
+\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rlrlrlrlrl@{}}
+\toprule
+\multicolumn{2}{c}{$r=2$}&\multicolumn{2}{c}{$r=3$}&\multicolumn{2}{c}{$r=5$}&\multicolumn{2}{c}{$r=6$}&\multicolumn{2}{c}{$r=9$}\\\midrule
+3 & \texttt{1234Z56} & 6 & \texttt{1245Z63} & 8 & \texttt{124563Z} & 14 & \texttt{1245Z63} & 13 & \texttt{12435Z6} \\
+1 & \texttt{12435Z6} & 11 & \texttt{146352Z} & 35 & \texttt{124Z635} & 20 & \texttt{146352Z} & 31 & \texttt{143562Z} \\
+3 & \texttt{134526Z} & 17 & \texttt{214Z356} & 12 & \texttt{14Z6352} & 36 & \texttt{214Z356} & 34 & \texttt{24563Z1} \\
+6 & \texttt{2145Z63} & 8 & \texttt{24356Z1} & 6 & \texttt{2143Z56} & 10 & \texttt{24356Z1} & 3 & \texttt{3451Z62} \\
+3 & \texttt{243Z561} & 3 & \texttt{2463Z51} & 11 & \texttt{24Z6351} & 10 & \texttt{2463Z51} & 2 & \texttt{4635Z12} \\
+6 & \texttt{352146Z} & 8 & \texttt{34561Z2} & 2 & \texttt{2Z14356} & 20 & \texttt{34561Z2} & 24 & \texttt{4Z35612} \\
+10 & \texttt{35Z6124} & 6 & \texttt{3Z51246} & 6 & \texttt{34562Z1} & 12 & \texttt{3Z51246} & 2 & \texttt{51624Z3} \\
+4 & \texttt{4635Z12} & 1 & \texttt{435612Z} & 14 & \texttt{356214Z} & 3 & \texttt{435612Z} & 3 & \texttt{52146Z3} \\
+8 & \texttt{4Z35621} & 1 & \texttt{45Z6213} & 28 & \texttt{356Z124} & 5 & \texttt{456Z321} & 1 & \texttt{56Z2134} \\
+5 & \texttt{51246Z3} & 5 & \texttt{4Z63512} & 7 & \texttt{43561Z2} & 3 & \texttt{45Z6213} & 28 & \texttt{5Z61234} \\
+3 & \texttt{51624Z3} & 11 & \texttt{56214Z3} & 5 & \texttt{435Z621} & 20 & \texttt{56214Z3} & 5 & \texttt{614Z352} \\
+3 & \texttt{61Z2435} & 3 & \texttt{56Z3124} & 11 & \texttt{4561Z32} & 3 & \texttt{56Z3124} & 29 & \texttt{61Z2435} \\
+3 & \texttt{635124Z} & 3 & \texttt{6351Z24} & 2 & \texttt{456Z123} & 38 & \texttt{635Z214} & 54 & \texttt{621435Z} \\
+5 & \texttt{63521Z4} & 17 & \texttt{635Z214} & 1 & \texttt{5124Z36} & 3 & \texttt{Z214356} & 29 & \texttt{635124Z} \\
+11 & \texttt{6Z21435} & 6 & \texttt{Z214356} & 11 & \texttt{562Z314} & 24 & \texttt{Z351246} & 3 & \texttt{6352Z14} \\
+7 & \texttt{Z124635} & 9 & \texttt{Z351246} & 20 & \texttt{635Z214} & 29 & \texttt{Z612435} & 21 & \texttt{Z124635} \\
+3 & \texttt{Z352146} & 11 & \texttt{Z612435} & 22 & \texttt{Z214356} &  &  & 2 & \texttt{Z234561} \\
+ &  &  &  & 1 & \texttt{Z246351} &  &  & 90 & \texttt{Z352146} \\
+ &  &  &  & 5 & \texttt{Z521463} &  &  &  &  \\
+ &  &  &  & 1 & \texttt{Z635214} &  &  &  &  \\
+\midrule
+\multicolumn{2}{c}{$84$}&\multicolumn{2}{c}{$126$}&\multicolumn{2}{c}{$208$}&\multicolumn{2}{c}{$250$}&\multicolumn{2}{c}{$374$}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\bi{逐票计分可核实，五组均有初选当选名单 $ABC$、重选名单组 $G^{(1)}$，七场分界差都恰为表头的 $r$。故叠加两组时，每个跨界分差逐项相加，最小分差至少为两组下限之和。下表给出 $2\le s\le10$ 的全部拼法。}
+{Recounting gives $ABC$ initially and $G^{(1)}$ after the six deletions for all five profiles. All seven cutoff gaps equal the indicated $r$. When profiles are combined, every winner--loser score difference adds, so the guaranteed gaps add. The table covers $2\le s\le10$.}
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+$s$ &2&3&4&5&6&7&8&9&10\\
+\bi{组合}{Blocks}&2&3&$2+2$&5&6&$2+5$&$3+5$&9&$5+5$\\
+$d$&84&126&168&208&250&292&334&374&416\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\bi{任取 $r\ge2$，唯一写成 $r=s+9q$，其中 $2\le s\le10,\ q\ge0$。给 $s$ 的构造再加 $q$ 份分差 9 的配置，票数为 $2\ceil{187s/9}+374q=2\ceil{187r/9}$，恰达下界。}
+{For each $r\ge2$ write $r=s+9q$ uniquely with $2\le s\le10$ and $q\ge0$. Append $q$ gap-nine blocks to the construction for $s$. The resulting $2\ceil{187s/9}+374q=2\ceil{187r/9}$ ballots meet the lower bound.}\hfill$\square$
+
+\sect{结论}{Conclusion}
+\bi{七场计分共用一套选票。固定六份重选名单之后，对原委员得分取平均仍保留每条跨界不等式，由此可排除不可能的名单组并估计票数。对最后两组，分别取整一对相反方向的计数给出了分差至少为二时的精确下界。分差为一时还要排除四十二和四十三票，这一步需要额外的整数分支。构造中原委员可以同分，故这里的最小值只适用于体制 $00$。}
+{The seven tallies share one profile. After fixing the six reduced committees, averaging the incumbents' scores preserves the inequalities across the cutoff. This eliminates impossible choices of committees and bounds the electorate. For the two remaining choices, rounding the two opposite counts of a single pair separately gives the sharp bound for gaps of at least two. At a unit gap, excluding forty-two and forty-three ballots requires extra integer branches. The constructions allow the incumbents to tie, so the minimum proved here applies only to regime $00$.}
+
+\end{document}

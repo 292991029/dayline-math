@@ -1,0 +1,55 @@
+\section{\pair{Common couplings and small sublists}%
+     {共同耦合与短清单}}\label{sec:general}
+\pair{For either a single law or a tuple, the set $\CC(\mu)=\{C_\gamma:\gamma\in\Gamma_n(\mu)\}$ is compact and convex. The coupling set is weakly closed and tight because its marginals are fixed. Continuity of the matrix map follows since each entry of $SS^\top$ is bounded in absolute value by $n\sum_j\norm{X_j-\E X_j}^2$, a finite sum of uniformly integrable families. We use $\ip{Q}{C}=\tr(QC)$ on symmetric matrices.}%
+     {无论对单个分布还是分布组，集合 $\CC(\mu)=\{C_\gamma:\gamma\in\Gamma_n(\mu)\}$ 都是紧凸集。固定边缘保证耦合集弱闭且一致紧，从而弱紧。矩阵映射连续，因为 $SS^\top$ 各元素的绝对值都由 $n\sum_j\norm{X_j-\E X_j}^2$ 控制，而后者是有限个一致可积族之和。对称矩阵的内积记作 $\ip{Q}{C}=\tr(QC)$。}
+
+\subsection{\pair{A quadratic test for a menu}%
+     {清单的二次型检验}}
+\pair{The relevant set of quadratic forms and the cost of testing a single form are}%
+     {相关的二次型集合及单个二次型的检验代价分别为}
+\[
+       \KK(\MM)=\conv\{ww^\top/b:(w,b)\in\MM\},
+ \qquad g_\mu(Q)=\min_{C\in\CC(\mu)}\ip{Q}{C}.
+\]
+\pair{A coupling of linear images lifts to one of the original laws by drawing each entry conditionally on its image, independently across positions given all images. Regular conditional distributions exist in these Euclidean spaces. Since a rank-$k$ map factors through orthogonal projection onto its row space followed by an injection, it suffices to consider orthogonal projections.}%
+     {给定所有线性像后，各位置按照原分布在相应像下的条件分布独立抽样，即可把像的耦合提升为原分布的耦合。欧氏空间上存在所需的正则条件分布。秩 $k$ 的映射可分解为到其行空间的正交投影与其后的单射，因而只需考虑正交投影。}
+
+\begin{prop}[\pair{Distance to complete mixability}%
+     {到完全可混合分布的距离}]\label{prop:distance}
+\pair{Let $W_2$ denote quadratic Wasserstein distance and $\mathcal A_n(\xi)$ the $n$-CM laws with the same mean as $\xi$ and finite second moment on its ambient space. For a common marginal $\mu$ and $Q\succeq0$, write $\xi_Q=(Q^{1/2})\push\mu$. Then}%
+     {以 $W_2$ 表示二阶 Wasserstein 距离，以 $\mathcal A_n(\xi)$ 表示与 $\xi$ 同空间、同均值、有有限二阶矩的全部 $n$-CM 分布。对共同边缘分布 $\mu$ 和 $Q\succeq0$，记 $\xi_Q=(Q^{1/2})\push\mu$。则}
+\begin{equation}\label{eq:dual}
+ \val(\mu,\MM)=\max_{Q\in\KK(\MM)}g_\mu(Q),\qquad
+ g_\mu(Q)=n^2\min_{\nu\in\mathcal A_n(\xi_Q)}W_2^2(\xi_Q,\nu).
+\end{equation}
+\pair{Both identities allow singular matrices. The first also holds for different marginals.}%
+     {两式都允许矩阵奇异。第一式也适用于不同边缘分布。}
+\end{prop}
+
+\begin{proof}
+\pair{Maximising a linear functional on $\KK(\MM)$ gives the same value as maximising on its generators. Bilinear minimax on two compact convex sets \cite{Sion} now gives the first identity. For the second, lifting reduces $g_\mu(Q)$ to the least expected squared norm of the centred sum $S'$ of $n$ copies of $\xi_Q$. Permute a minimising tuple uniformly and denote its entries by $X_i'$. The corrected vectors $X_i'-S'/n$ have constant sum and a common law $\nu$ of the required mean. Coupling each corrected vector with its original gives $n^2W_2^2(\xi_Q,\nu)\le\E\norm{S'}^2$.}%
+     {在线性泛函下，$\KK(\MM)$ 与其生成元集合的最大值相同。对两个紧凸集应用双线性极小极大定理 \cite{Sion}，得到第一式。对于第二式，利用提升可将 $g_\mu(Q)$ 化为最小化 $n$ 个 $\xi_Q$ 样本的中心化和 $S'$ 的平方范数期望。对一个最优耦合作均匀置换，记所得分量为 $X_i'$。修正后的向量 $X_i'-S'/n$ 具有常数和，且有共同分布 $\nu$ 及所需均值。将每个修正向量与其原向量配对得到 $n^2W_2^2(\xi_Q,\nu)\le\E\norm{S'}^2$。}
+
+\pair{Conversely, given a constant-sum coupling for any admissible $\nu$, attach draws from the conditional kernel of an optimal transport from $\nu$ to $\xi_Q$. The centred sum of the new entries is the sum of the transport errors, of $L^2$ norm at most $nW_2(\xi_Q,\nu)$ by the triangle inequality. The law constructed by correction therefore attains the minimum.}%
+     {反过来，对任意可选的 $\nu$ 取常数和耦合，再利用从 $\nu$ 到 $\xi_Q$ 的最优传输的条件核抽样。新分量的中心化和恰为各传输误差之和，由三角不等式，其 $L^2$ 范数至多为 $nW_2(\xi_Q,\nu)$。所以前面修正所得的分布确实达到最小值。}
+\end{proof}
+
+\pair{Thus one quadratic form can certify a violation even when each of its directions separately allows a constant sum. The residual correction is the vector analogue of the product-distance argument in \cite{Martin}.}%
+     {因此，即使各方向分别允许常数和，单个二次型仍可能证明联合约束不可行。这里的残差修正是文献 \cite{Martin} 中乘积距离论证的向量形式。}
+
+\subsection{\pair{Proof of the upper bounds in Theorem~\ref{thm:tests}}%
+     {定理~\ref{thm:tests} 中上界的证明}}
+\pair{Zero variance is equivalent to $w^\top S=0$ almost surely. Intersecting these events for a finite basis proves (i) without taking an uncountable intersection. For positive limits, work on the span $L$ of the weights. Its symmetric operators form a space of dimension $p_r$, and $g_\mu$ is nondecreasing in the positive semidefinite order because $C_\gamma\succeq0$.}%
+     {零方差等价于 $w^\top S=0$ 几乎处处成立。对有限基对应的事件取交即证 (i)，从而避开了不可数交。对于正限额，在权重的张成空间 $L$ 上考虑问题。其对称算子空间维数为 $p_r$。由 $C_\gamma\succeq0$ 可知 $g_\mu$ 关于半正定序单调非减。}
+
+\pair{For general scales, if $\KK(\MM)$ has affine dimension less than $p_r$, Carath\'eodory's theorem represents a maximiser by at most $p_r$ generators. In full dimension, add a nonnegative multiple of $I_L$ to a maximiser until reaching the boundary. By compactness and monotonicity the endpoint is again a maximiser. The exposed face cut out by a supporting hyperplane there has dimension at most $p_r-1$. Only generators on that face can occur with positive coefficient in a representation of the endpoint, so at most $p_r$ suffice. Retaining them preserves the maximum in \eqref{eq:dual}.}%
+     {对于任意正尺度，若 $\KK(\MM)$ 的仿射维数小于 $p_r$，则由 Carath\'eodory 定理，最大点可由至多 $p_r$ 个生成元表示。满维时，从最大点出发加上 $I_L$ 的非负倍数直至到达边界。由紧性和单调性，终点仍为最大点。该处支撑超平面截出的暴露面维数至多为 $p_r-1$。在终点的凸表示中，只有该面上的生成元能有正系数，因此至多需要 $p_r$ 个。保留这些生成元便保持了 \eqref{eq:dual} 的最大值。}
+
+\pair{For a common scale take $b=1$ by rescaling. With $a=P_L\one\ne0$, every generator satisfies $a^\top Q a=1$. If the affine dimension is below $p_r-1$, Carath\'eodory's theorem suffices. Otherwise this hyperplane is the affine hull and $zz^\top$ is parallel to it whenever $0\ne z\in L$ and $z\perp a$. Such a $z$ exists since $r\ge2$. The boundary argument in the relative affine space now gives $p_r-1$ terms, proving both remaining upper bounds.}%
+     {尺度共同的情形经缩放可取 $b=1$。令 $a=P_L\one\ne0$，则每个生成元满足 $a^\top Q a=1$。若仿射维数低于 $p_r-1$，直接用 Carath\'eodory 定理即可。否则该超平面就是仿射包，任取 $0\ne z\in L$ 且 $z\perp a$，方向 $zz^\top$ 与该超平面平行。由于 $r\ge2$，这样的 $z$ 存在。在相对仿射空间中重用边界论证即得 $p_r-1$ 项，另两个上界得证。}
+
+\begin{rem}[\pair{Other marginal specifications}%
+     {不同的边缘分布}]\label{rem:other}
+\pair{Only compactness, convexity and positive semidefiniteness of the attainable covariance matrices were needed. The upper bounds therefore hold for arbitrary square-integrable marginals. Section~\ref{sec:hetero} deals with their sharpness.}%
+     {上述论证只用到了可达协方差矩阵集合的紧性、凸性及各矩阵的半正定性。因此上界对任意二阶可积的边缘分布仍成立。第~\ref{sec:hetero} 节讨论其最优性。}
+\end{rem}

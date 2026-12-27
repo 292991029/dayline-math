@@ -1,0 +1,207 @@
+\section{\pair{The cost of shortening a prescribed menu}%
+     {缩短给定清单的代价}}\label{sec:shorter}
+\pair{Fix a compact menu $\MM$ of rank $r\ge2$. Work in orthonormal coordinates on its span $L$ and put $P(w,b)=ww^\top/b$ and $K=\KK(\MM)$. For an integer $s\ge1$, let $K_s$ consist of convex combinations of at most $s$ generators. This set is compact, though it need not be convex. Define}%
+     {固定秩 $r\ge2$ 的紧清单 $\MM$。在其张成空间 $L$ 的正交坐标下，令 $P(w,b)=ww^\top/b$，$K=\KK(\MM)$。对整数 $s\ge1$，记 $K_s$ 为至多 $s$ 个生成元的凸组合全体。该集合紧，但未必凸。定义}
+\[
+ V=\val(\mu,\MM),\qquad
+ U_s=\max_{\substack{J\subseteq\MM\\1\le |J|\le s}}\val(\mu,J)
+          =\max_{Q\in K_s}g_\mu(Q),\qquad
+ \rho_s(\MM)=\inf_{\mu:\,V>0} U_s/V .
+\]
+\pair{The middle equality follows from \eqref{eq:dual}. Each sublist may use its own coupling. When $\rho_s>0$, feasibility of every sublist of size at most $s$ at multiplier $t$ guarantees feasibility of the full menu at $t/\rho_s$. Our objective is to find the best such factor.}%
+     {中间的等式来自 \eqref{eq:dual}。每个子清单都可选用自己的耦合。当 $\rho_s>0$ 时，若大小至多为 $s$ 的每个子清单都在倍数 $t$ 下可行，则完整清单在 $t/\rho_s$ 下可行。我们要确定最优的保证系数。}
+
+\begin{thm}[\pair{Worst loss for a prescribed menu}%
+     {给定清单的最坏比值}]\label{thm:ratio}
+\pair{For every $n\ge3$,}%
+     {对任意 $n\ge3$，有}
+\begin{equation}\label{eq:ratioexact}
+ \rho_s(\MM)=
+  \inf_{\substack{T\in K\\ T\succ0}}
+       \max_{Q\in K_s}\lambda_{\min}(T^{-1/2}QT^{-1/2}).
+\end{equation}
+\pair{Positive definiteness and inversion here are on $L$. The infimum is unchanged if we require every image of rank below $r$ to be $n$-CM, prescribe any positive definite marginal covariance on $\R^d$, and impose either of the density conditions of Theorem~\ref{thm:tests}. For finite $\MM$ the same infimum holds over finite laws with the prescribed covariance if the projection and density conditions are dropped.}%
+     {这里的正定性与求逆都限于 $L$。同时要求所有秩低于 $r$ 的像均为 $n$-CM、指定 $\R^d$ 上任意正定的边缘协方差，并加入定理~\ref{thm:tests} 中任一种密度条件，下确界仍不变。若 $\MM$ 有限，去掉投影与密度条件后，仅在指定协方差的有限支撑分布上取下确界也得相同结果。}
+\end{thm}
+
+\pair{For fixed $T$ the inner optimisation seeks the largest multiple of $T$ dominated by a mixture of at most $s$ test matrices. On a given sublist this is an $E$-optimal design problem \cite{DG}, related to sparse positive matrix sums \cite{dCHS}. Formula \eqref{eq:ratioexact} identifies its exact probabilistic meaning, independently of $n$. The ratio is zero for $s<r$ by rank and positive for $s\ge r$ by comparison with any fixed positive definite $Q\in K_s$, since $K$ is bounded.}%
+     {给定 $T$，内层优化寻找至多 $s$ 个检验矩阵的混合能在半正定序下控制的最大 $T$ 倍数。对给定子清单，这是一个 $E$ 最优设计问题 \cite{DG}，与正半定矩阵的稀疏求和 \cite{dCHS} 相关。式 \eqref{eq:ratioexact} 给出其精确的概率意义，且与 $n$ 无关。若 $s<r$，由秩知比值为零。若 $s\ge r$，用任一固定正定 $Q\in K_s$ 比较，因 $K$ 有界可知比值为正。}
+
+\subsection{\pair{Realisation by probability laws}%
+     {用概率分布实现矩阵界}}\label{sec:realise}
+\begin{proof}[\pair{Proof of Theorem~\ref{thm:ratio}, first step}%
+     {定理~\ref{thm:ratio} 的证明，第一步}]
+\pair{Suppose $V>0$. For $T\succ0$ in $K$ and $Q\in K_s$ put $a=\lambda_{\min}(T^{-1/2}QT^{-1/2})$. The inequality $Q\succeq aT$ gives $g_\mu(Q)\ge a g_\mu(T)$. Maximising in $Q$ bounds $U_s$ below by $g_\mu(T)$ times the right side of \eqref{eq:ratioexact}. Mix a maximiser of \eqref{eq:dual} with a vanishing positive fraction of the average over a spanning sublist. The resulting $T$ are positive definite, and continuity gives $g_\mu(T)\to V$. This proves the lower bound even when the maximiser is singular and the marginals differ.}%
+     {设 $V>0$。对 $K$ 中的 $T\succ0$ 及 $Q\in K_s$，令 $a=\lambda_{\min}(T^{-1/2}QT^{-1/2})$。由 $Q\succeq aT$ 得 $g_\mu(Q)\ge a g_\mu(T)$。对 $Q$ 最大化可知 $U_s$ 至少为 $g_\mu(T)$ 乘以 \eqref{eq:ratioexact} 右端。在 \eqref{eq:dual} 的最大点中混入趋于零的正比例的张成子清单平均矩阵，得到正定的 $T$，且由连续性有 $g_\mu(T)\to V$。即使最大点奇异、各边缘分布不同，下界仍成立。}
+
+\pair{For the converse fix $T\succ0$ in $K$. In dimension $r$ use $\mu_{c,R}$ with the inner law uniform on a ball of radius $\eta\in(0,1)$ and the outer law uniform on the unit sphere. Choose $c$ at least $r\eta^{1-r}$ and at least the reciprocal of the probability of a pair of antipodal spherical caps of Euclidean radius $\eta$. On any hyperplane the inner-to-outer density ratio at $\norm x<\eta$ is}%
+     {为证反向不等式，固定 $K$ 中的 $T\succ0$。在 $r$ 维空间采用 $\mu_{c,R}$，内层分布为半径 $\eta\in(0,1)$ 的均匀球，外层为单位球面均匀分布。取 $c$ 使其不小于 $r\eta^{1-r}$，也不小于一对欧氏半径为 $\eta$ 的对径球冠的概率的倒数。在任意超平面上，当 $\norm x<\eta$ 时，内外投影的密度比为}
+\[
+ r\eta^{1-r}\sqrt{1-\norm x^2/\eta^2}\,\sqrt{1-\norm x^2}.
+\]
+\pair{It vanishes outside the smaller ball up to a null set. Thus every proper projection is $n$-CM by \eqref{eq:rt} and composition. Writing $g_0$ for the cost in these coordinates, for every $M\succeq0$ we have}%
+     {在小球外该比值几乎处处为零。由 \eqref{eq:rt} 及映射复合，所有真子空间上的投影均为 $n$-CM。记这些坐标下的代价为 $g_0$。对每个 $M\succeq0$ 有}
+\begin{equation}\label{eq:spectral}
+ (1-\eta)^2\lambda_{\min}(M)
+       \le g_0(M)/q\le \lambda_{\min}(M)+6\eta\norm M_{\rm op}.
+\end{equation}
+\pair{Lemma~\ref{lem:reduction} gives $g_0(I_r)=q\E(1-R)^2$, proving the lower bound by monotonicity. For the upper bound use \eqref{eq:paired} with $z$ independent of $Y$ and uniform on the two caps about a unit minimum eigenvector and its negative. This choice is dominated by $c\Law(Z)$. The residual differs from one of these unit vectors by at most $2\eta$ and has norm at most two. Factoring the difference of the two quadratic costs gives the error $6\eta\norm M_{\rm op}$.}%
+     {由引理~\ref{lem:reduction} 得 $g_0(I_r)=q\E(1-R)^2$，再用单调性得下界。为证上界，在 \eqref{eq:paired} 中令 $z$ 与 $Y$ 独立，并在最小特征值对应的单位特征向量及其相反向量附近的两个球冠上均匀分布。该选择由 $c\Law(Z)$ 控制。残差与这两个单位向量之一的距离至多为 $2\eta$，且其范数至多为二。对二次型的差作因式分解，即得误差 $6\eta\norm M_{\rm op}$。}
+
+\pair{Centre this law and apply $T^{-1/2}$ in $L\subseteq\R^d$. Its cost at $Q$ is $g_0(T^{-1/2}QT^{-1/2})$. Testing at $T$ gives $V\ge g_0(I_r)$. The upper estimate in \eqref{eq:spectral} is uniform over $Q\in K_s$ for this fixed $T$. Divide by $V$, let $\eta\downarrow0$, and only then take the infimum over $T$. The factor $q$ cancels although it tends to zero, so this proves a relative bound without a uniform lower estimate on $V$.}%
+     {将此分布中心化，并在 $L\subseteq\R^d$ 中施加 $T^{-1/2}$。所得分布在 $Q$ 处的代价为 $g_0(T^{-1/2}QT^{-1/2})$。以 $T$ 检验得 $V\ge g_0(I_r)$。固定这个 $T$ 时，\eqref{eq:spectral} 的上界关于 $Q\in K_s$ 一致。除以 $V$ 后先令 $\eta\downarrow0$，再对 $T$ 取下确界。尽管 $q$ 趋于零，它作为公因子被消去，因此所得相对界并不给出 $V$ 的一致正下界。}
+
+\pair{For finite $\MM$ set the A offset identically to zero. For each nonempty sublist $J$ of size at most $s$, bilinear minimax gives}%
+     {若 $\MM$ 有限，令 A 的偏移量恒为零。对每个大小至多为 $s$ 的非空子清单 $J$，双线性极小极大定理给出}
+\begin{equation}\label{eq:edesign}
+ h_J:=\max_{Q\in\KK(J)}\lambda_{\min}(T^{-1/2}QT^{-1/2})
+ =\min_{\substack{C\succeq0\\ \tr C=1}}
+       \max_{Q\in\KK(J)}\ip{C}{T^{-1/2}QT^{-1/2}} .
+\end{equation}
+\pair{A minimising $C$ is the second moment of a symmetric probability $\beta_J$ on its signed unit eigenvectors. Take $\beta$ to be the equally weighted mixture of the $\beta_J$ and $c$ the number of sublists. Since $\beta_J\le c\beta$, each $\beta_J$ is available in \eqref{eq:paired}. After the same transformation the value for $J$ is at most $qh_J$, and the full value is at least $q$ by testing at $T$. This proves the unrestricted and finite versions. We next impose the marginal moments without weakening the estimates.}%
+     {最优的 $C$ 是其正负单位特征向量上的某个对称概率分布 $\beta_J$ 的二阶矩。令 $\beta$ 为各 $\beta_J$ 的等权混合，$c$ 为子清单数。因 $\beta_J\le c\beta$，每个 $\beta_J$ 都可用于 \eqref{eq:paired}。作同样变换后，$J$ 的值至多为 $qh_J$，在 $T$ 处检验给出完整清单的值至少为 $q$。这就证明了无约束版本和有限支撑版本。下面在不削弱这些估计的前提下指定边缘矩。}
+\end{proof}
+
+\subsection{\pair{Prescribing different covariances}%
+     {指定不同的协方差}}\label{sec:hetero}
+\pair{Let $\cH=\{(x_1,\ldots,x_n)\in(\R^d)^n:\sum_i x_i=0\}$. We say a tuple of marginal covariances $\bS=(\Sigma_1,\ldots,\Sigma_n)$ admits a \emph{strict lift} if there exists a symmetric block matrix $A$ with}%
+     {令 $\cH=\{(x_1,\ldots,x_n)\in(\R^d)^n:\sum_i x_i=0\}$。给定边缘协方差组 $\bS=(\Sigma_1,\ldots,\Sigma_n)$，若存在对称分块矩阵 $A$ 满足}
+\begin{equation}\label{eq:strict}
+ A_{ii}=\Sigma_i,\qquad A|_{\cH^\perp}=0,\qquad A|_{\cH}\succ0 ,
+\end{equation}
+\pair{where the last condition means positive definiteness on $\cH$. This is a finite semidefinite condition. Equivalently the tuple still has a positive semidefinite zero-sum lift after subtracting $\epsilon I_d$ from each diagonal block for some $\epsilon>0$. To see this, put $\Pi=I_n-\one\one^\top/n$ and subtract or add $\epsilon n\Pi\otimes I_d/(n-1)$.}%
+     {则称该组有\emph{严格提升}。末项指在 $\cH$ 上正定。这是有限维半正定条件，等价于从每个对角块减去某个共同的 $\epsilon I_d$ 后，剩余的协方差组仍具有半正定的零和提升，其中 $\epsilon>0$。令 $\Pi=I_n-\one\one^\top/n$，减去或加上 $\epsilon n\Pi\otimes I_d/(n-1)$ 即得这一等价性。}
+
+\begin{thm}[\pair{Different marginal laws}%
+     {不同边缘分布}]\label{thm:hetero}
+\pair{Assume \eqref{eq:strict}. Formula \eqref{eq:ratioexact} remains valid when the infimum on the probability side is over pairwise distinct centred marginals of covariances $\Sigma_i$. One may require joint mixability after every common linear map of rank less than $r$ and either regularity condition in Theorem~\ref{thm:tests}. For finite menus the finite-support version also holds without the projection and density restrictions. Consequently all three counts in Theorem~\ref{thm:tests} are sharp for these tuples, with joint mixability in place of complete mixability.}%
+     {设 \eqref{eq:strict} 成立。若概率一侧的下确界限制在两两不同、均值为零、协方差分别为 $\Sigma_i$ 的边缘分布上，\eqref{eq:ratioexact} 仍成立。还可以要求在每个秩小于 $r$ 的共同线性映射下联合可混合，并满足定理~\ref{thm:tests} 的任一种正则条件。清单有限时，去掉投影与密度约束后，有限支撑版本也成立。因此，以联合可混合性代替完全可混合性，定理~\ref{thm:tests} 中的三项数目对这些分布组仍为最优。}
+\end{thm}
+
+\pair{The obstruction in prescribing moments is that a new coupling might combine rare large observations with ordinary ones to reduce the original cost. The following argument preserves the cost of one chosen form exactly up to scale, which is sufficient at the matrix $T$ used above.}%
+     {指定矩时的困难在于，新耦合可能把罕见的大观测值与普通观测值配在一起，降低原有代价。以下论证在一个选定二次型处精确保留代价的缩放关系。对上文使用的矩阵 $T$，这已经足够。}
+
+\begin{lem}[\pair{Preserving a quadratic cost}%
+     {保留指定二次型的代价}]\label{lem:lift}
+\pair{Let $\mu$ be centred and bounded, with covariance $\Sigma_0$, and let $T\succeq0$ be nonzero on $\R^d$. Given \eqref{eq:strict}, there exist centred laws $\bnu$ with the prescribed covariances and a number $a>0$ such that}%
+     {设 $\mu$ 为有界的中心化分布，协方差为 $\Sigma_0$，且 $T\succeq0$ 为 $\R^d$ 上的非零矩阵。在 \eqref{eq:strict} 下，存在具有指定协方差的中心化分布组 $\bnu$ 和数 $a>0$，满足}
+\begin{equation}\label{eq:keep}
+ g_{\bnu}(Q)\le a^{-1}g_\mu(Q)\quad(Q\succeq0),\qquad
+ g_{\bnu}(T)=a^{-1}g_\mu(T).
+\end{equation}
+\pair{The laws can be pairwise distinct, using at most $2(n-1)d$ new atoms per marginal before rescaling. For identical prescribed covariances they may instead all coincide. In both cases they remain bounded.}%
+     {各分布可以两两不同，此时缩放前每个边缘至多增加 $2(n-1)d$ 个原子。若指定的协方差相同，也可令各边缘分布完全相同。两种情形均保持有界性。}
+\end{lem}
+
+\begin{proof}
+\pair{For sufficiently large $a$, the matrix $A'=aA-n\Pi\otimes\Sigma_0/(n-1)$ is positive definite on $\cH$ and vanishes on $\cH^\perp$. Decompose $A'=\sum_{j=1}^{(n-1)d}u_j u_j^\top$ by applying its square root to an orthonormal basis of $\cH$. Write $u_j=(u_{1j},\ldots,u_{nj})$. One can choose a single basis so that, for every $1\le j\le(n-1)d$,}%
+     {当 $a$ 充分大时，矩阵 $A'=aA-n\Pi\otimes\Sigma_0/(n-1)$ 在 $\cH$ 上正定，在 $\cH^\perp$ 上为零。将其平方根作用于 $\cH$ 的一组标准正交基，得分解 $A'=\sum_{j=1}^{(n-1)d}u_j u_j^\top$。记 $u_j=(u_{1j},\ldots,u_{nj})$。可选取同一组基，使下式对所有 $1\le j\le(n-1)d$ 同时成立。}
+\begin{equation}\label{eq:noncancel}
+ \left\|\sum_i b_i u_{ij}\right\|_T>0
+ \quad\text{\pair{for every nonconstant}{对每个非常数的}}\quad
+ b\in\{-1,0,1\}^n,\qquad \|x\|_T=\norm{T^{1/2}x}.
+\end{equation}
+\pair{For fixed nonconstant $b$, the map $x\mapsto\sum b_ix_i$ sends $\cH$ onto $\R^d$ by using two blocks with unequal coefficients. Hence the excluded vectors lie in a proper linear subspace even after applying $T^{1/2}$ and the invertible square root on $\cH$. A uniformly random orthonormal basis avoids the finite union of exceptional events with probability one.}%
+     {对固定的非常数 $b$，仅用两个系数不同的块就能说明映射 $x\mapsto\sum b_ix_i$ 将 $\cH$ 映满 $\R^d$。因此，即使再作用非零的 $T^{1/2}$，并在输入端作用 $\cH$ 上可逆的平方根，需排除的向量仍在真线性子空间中。均匀随机正交基以概率一避开有限个例外事件。}
+
+\pair{Choose $B>0$ bounding $\|x\|_T$ on the original support. For each $j$ in turn choose $D_j>0$ so large that every sum in \eqref{eq:noncancel}, multiplied by $D_j$, has $T$-seminorm greater than $2n$ times the largest of $B$ and the $T$-seminorms of all earlier scaled atoms. Give each marginal mass $p$ of its original law and total mass $p/D_j^2$ on $\pm D_j u_{ij}$, equally divided, with $p=(1+\sum_j D_j^{-2})^{-1}$. Its covariance is $pa\Sigma_i$. The new signed pairs are separated across positions at each level by \eqref{eq:noncancel}, since $n\ge3$, and separated across levels by size. The marginals are therefore distinct.}%
+     {取 $B>0$ 控制原支撑上所有 $\|x\|_T$。依次为每个 $j$ 选取足够大的 $D_j>0$，使 \eqref{eq:noncancel} 中每个和乘以 $D_j$ 后的 $T$ 半范数，都大于 $B$ 与此前所有已缩放原子的 $T$ 半范数中的最大值的 $2n$ 倍。每个边缘保留质量 $p$ 的原分布，在 $\pm D_j u_{ij}$ 上等分总质量 $p/D_j^2$，其中 $p=(1+\sum_j D_j^{-2})^{-1}$。所得协方差为 $pa\Sigma_i$。由于 $n\ge3$，由 \eqref{eq:noncancel} 可知同层的正负原子对在不同位置上彼此分离，各层之间又按大小分开，故边缘分布两两不同。}
+
+\pair{To check the normalisation, the diagonal block of $n\Pi\otimes\Sigma_0/(n-1)$ is $\Sigma_0$. The contribution of the two signs in layer $j$ at position $i$ is $p u_{ij}u_{ij}^{\top}$. Hence the block sum before the final rescaling is $p(\Sigma_0+\sum_j u_{ij}u_{ij}^{\top})=pa\Sigma_i$. The same separation applied to a single nonzero coefficient makes the layer label measurable from each observation.}%
+     {为核对归一化，注意 $n\Pi\otimes\Sigma_0/(n-1)$ 的每个对角块均为 $\Sigma_0$。第 $j$ 层两个符号在位置 $i$ 的协方差贡献为 $p u_{ij}u_{ij}^{\top}$。故最后缩放前的分块和为 $p(\Sigma_0+\sum_j u_{ij}u_{ij}^{\top})=pa\Sigma_i$。将同一分离条件用于只有一个非零系数的情形可知，由单个观测就能确定其所在层。}
+
+\pair{Using a common mixture label and a common sign on each new level gives zero sum there and cost at most $p g_\mu(Q)$ overall. Conversely, in an arbitrary coupling let $\theta$ be the probability that every entry is original, and let $\tau$ be the probability of a mixed row, containing both original and new entries. In such a row the highest new level uses a nonempty proper subset of positions. Its contribution has $T$-seminorm greater than $2n$ times the preceding bound, whereas all lower entries together contribute at most $n$ times that bound. Hence the row costs at least $(nB)^2$ at $T$.}%
+     {各位置共用混合标签，在每个新增层共用一个正负号，则该层的和为零，总代价至多为 $p g_\mu(Q)$。反过来，对于任意耦合，令 $\theta$ 表示全为原分布项的行的概率，$\tau$ 表示原项与新增项并存的混合行概率。混合行的最高新增层只使用位置集合的一个非空真子集。其贡献的 $T$ 半范数超过前述界的 $2n$ 倍，而其余所有项合计至多贡献该界的 $n$ 倍。因此该行在 $T$ 处的代价至少为 $(nB)^2$。}
+
+\pair{The all-original rows give a subcoupling with each marginal dominated by $p\mu$ and missing mass $p-\theta$. Complete it to marginals $p\mu$ by coupling these deficits, at additional cost at most $(p-\theta)(nB)^2$. For a fixed position, being original outside the all-original rows has probability $p-\theta$ and implies a mixed row. Thus $\tau\ge p-\theta$. The mixed rows cover the entire completion cost. Nonnegativity on all-new rows now gives the lower bound $p g_\mu(T)$. Dividing all entries by $\sqrt{pa}$ yields \eqref{eq:keep}.}%
+     {全为原项的行构成一个子耦合，各边缘由 $p\mu$ 控制，缺失质量均为 $p-\theta$。将各边缘缺失的部分耦合即可补成边缘为 $p\mu$ 的测度，额外代价至多为 $(p-\theta)(nB)^2$。任取固定位置，该位置为原项且该行不全为原项的概率为 $p-\theta$。这一事件蕴含该行为混合行，故 $\tau\ge p-\theta$。混合行的代价足以覆盖全部补全费用。全为新增项的行代价非负，遂得下界 $p g_\mu(T)$。将各项同除以 $\sqrt{pa}$ 即得 \eqref{eq:keep}。}
+\pair{More precisely, if $s=p-\theta>0$ and $\lambda_i$ are the missing marginal measures, then $s^{1-n}\bigotimes_i\lambda_i$ is a completion of mass $s$. If $s=0$, no completion is needed. This argument uses no independence assumption on the original coupling.}%
+     {更具体地说，若 $s=p-\theta>0$，且 $\lambda_i$ 为各边缘缺失的测度，则 $s^{1-n}\bigotimes_i\lambda_i$ 给出质量为 $s$ 的补全。若 $s=0$，则无需补全。这一步对原耦合没有独立性假设。}
+
+\pair{For a common target $\Sigma$, use $a\Sigma-\Sigma_0=\sum_{j=1}^d z_jz_j^\top$ with $\|z_j\|_T>0$, possible by the same basis argument. On level $j$ uniformly permute the entries of}%
+     {若目标协方差均为 $\Sigma$，取分解 $a\Sigma-\Sigma_0=\sum_{j=1}^d z_jz_j^\top$，使 $\|z_j\|_T>0$，存在性同样由选基论证保证。在第 $j$ 层对下列各项作均匀置换}
+\[
+ \frac{D_j}{\sqrt{n-1}}\big((n-1)z_j,-z_j,\ldots,-z_j\big).
+\]
+\pair{The covariance at each position, conditional on this level, is $D_j^2z_jz_j^\top$. In an arbitrary coupling, suppose $s$ positions use the level and $h$ of them draw the positive coefficient. The sum of the coefficients is $h(n-1)-(s-h)=nh-s$. For $1\le s<n$ this is a nonzero integer even if the same atom is drawn repeatedly. Thus the contribution of the highest level in a mixed row has seminorm at least $D_j\|z_j\|_T/\sqrt{n-1}$. Choosing the scales successively as above gives the same bound for identical marginals.}%
+     {给定这一层，每个位置的条件协方差均为 $D_j^2z_jz_j^\top$。在任意耦合中，设一行有 $s$ 个位置取自该层，其中 $h$ 个位置取到正系数。系数之和为 $h(n-1)-(s-h)=nh-s$。当 $1\le s<n$ 时，即便同一原子被反复抽取，这个和仍是非零整数。故混合行中最高层的贡献在半范数下至少为 $D_j\|z_j\|_T/\sqrt{n-1}$。按前述方式逐层选择尺度，即得相同边缘情形的界。}
+
+\pair{The construction gives equality in \eqref{eq:keep} simultaneously for any finite family of nonzero positive semidefinite forms. Choose the basis outside the union of the exceptional sets for all those forms. This is still a finite union of null events. At each level choose one scale exceeding all the corresponding separation thresholds. The completion argument then applies to each form separately with the same normalising factor.}%
+     {对任意有限组非零半正定二次型，上述构造都能使式 \eqref{eq:keep} 中的等式同时成立。选取基时避开各二次型对应的例外集合之并，所需排除的仍只是有限个零概率事件。每层取一个尺度，超过这一层所有相应的分离阈值。随后可对每个二次型分别应用补全论证，且归一化因子相同。}
+
+\pair{For a fixed menu and $s$, take maximisers of $g_\mu$ over $K$ and $K_s$, extended by zero off $L$. They exist by compactness. Equality at these two matrices gives lower bounds for the new maxima, and the inequality for every $Q$ gives matching upper bounds. Thus $V$ and $U_s$ are both multiplied by $a^{-1}$. If $U_s=0$ the upper bound and nonnegativity suffice. When $V>0$, the ratio is therefore exact before smoothing and is recovered in the limit after smoothing by \eqref{eq:stability}.}%
+     {固定清单和 $s$，分别取 $g_\mu$ 在 $K$ 和 $K_s$ 上的最大点，在 $L$ 的正交补上延拓为零。紧性保证最大点存在。在这两个矩阵处取等给出新最大值的下界，对所有 $Q$ 成立的不等式则给出相同的上界。因此 $V$ 与 $U_s$ 均乘以 $a^{-1}$。若 $U_s=0$，仅用上界及非负性即可。当 $V>0$ 时，平滑前的比值精确保持，平滑后由式 \eqref{eq:stability} 可知比值在极限中恢复。}
+\end{proof}
+
+\subsection{\pair{Regularity and the covariance boundary}%
+     {正则性与协方差的边界}}\label{sec:smooth}
+\begin{proof}[\pair{Completion of Theorems~\ref{thm:ratio} and \ref{thm:hetero}}%
+     {定理~\ref{thm:ratio} 与~\ref{thm:hetero} 的证明续}]
+\pair{Extend the fixed $T$ by zero on $L^\perp$ and apply Lemma~\ref{lem:lift} to each transformed law constructed above. It preserves the lower estimate at $T$ and the upper estimates on $K_s$ with the same factor. A zero cost at $Q=D^\top D$ is equivalent to joint mixability under the map $D$, so all required projection properties persist. For common $\Sigma\succ0$ take the lift $n\Pi\otimes\Sigma/(n-1)$ and the identical version of the lemma. This argument also allows arbitrary covariance blocks between $L$ and $L^\perp$. It remains to verify regularity.}%
+     {将固定的 $T$ 在 $L^\perp$ 上延拓为零，对前面变换得到的各个分布应用引理~\ref{lem:lift}。在 $T$ 处的下界和 $K_s$ 上的上界均按同一因子保留。$Q=D^\top D$ 处的代价为零等价于在映射 $D$ 下联合可混合，故所需投影性质全部保持。对共同的 $\Sigma\succ0$，取提升 $n\Pi\otimes\Sigma/(n-1)$ 并用引理中的同分布版本。该方法也允许 $L$ 与 $L^\perp$ 间存在任意符合正定要求的协方差块。余下只需证明正则性。}
+
+\pair{For $a_\MM=\max_{(w,b)\in\MM}\norm w/\sqrt b$, one has}%
+     {记 $a_\MM=\max_{(w,b)\in\MM}\norm w/\sqrt b$，则}
+\begin{equation}\label{eq:stability}
+ \left|\sqrt{\val(\bmu,\MM)}-\sqrt{\val(\bnu,\MM)}\right|
+ \le a_\MM \sum_{i=1}^n W_2(\mu_i,\nu_i).
+\end{equation}
+\pair{Attach a conditional optimal transport to each entry of a coupling. Each centred difference has $L^2$ norm at most the corresponding $W_2$. The triangle inequality, maximisation over portfolios and minimisation over couplings give one inequality. Interchanging the tuples gives the other. This bound holds for $\sqrt{U_s}$ as well, and with $a_\MM=1$ for $\sqrt{V_k}$. In particular strict gaps persist, and ratios are continuous at each tuple with $V>0$.}%
+     {给耦合的每个分量附上相应最优传输的条件核。每个中心化差的 $L^2$ 范数至多为相应的 $W_2$。应用三角不等式，对组合最大化、对耦合最小化得到一侧不等式，交换两个分布组得到另一侧。该界也适用于 $\sqrt{U_s}$，取 $a_\MM=1$ 时适用于 $\sqrt{V_k}$。所以严格间隔能保持，且在每个 $V>0$ 的分布组处比值连续。}
+
+\pair{A centred Gaussian tuple of covariance $\epsilon A$ lies in $\cH$, with nonsingular marginal covariances $\epsilon\Sigma_i$. Add it independently to the bounded tuple and divide by $\sqrt{1+\epsilon}$. The resulting marginals have the required covariances, strictly positive analytic densities by Gaussian convolution of compact laws, and converge in $W_2$ to the original ones. The zero sum of the noise preserves all required joint mixes.}%
+     {协方差为 $\epsilon A$ 的中心化高斯向量组取值于 $\cH$，其边缘协方差 $\epsilon\Sigma_i$ 非奇异。将它独立加到有界向量组上，再除以 $\sqrt{1+\epsilon}$。所得边缘具有指定协方差。由紧支撑分布的高斯卷积，各密度处处为正且实解析，并在 $W_2$ 下收敛到原边缘。噪声之和为零，故保留全部所需的联合可混合性。}
+
+\pair{For compact support take a fixed ball about zero containing all supports with a margin of one. On it use a radial smooth bump proportional after rescaling to $\exp\{-1/(1-\norm x^2)\}$ on the open unit ball and zero elsewhere, of covariance $h I_d$. It admits a constant-sum coupling by applying a common random rotation and radius to a regular planar $n$-gon. Set $\lambda=\epsilon^2$ and take centred noise on $\cH$ with covariance}%
+     {若要求紧支撑，取固定的原点中心球，使全部支撑距边界至少为一。球内取径向光滑密度，缩放到开单位球后正比于 $\exp\{-1/(1-\norm x^2)\}$，球外为零，记协方差为 $h I_d$。对平面正 $n$ 边形施加共同随机旋转和半径，便得到该分布的常数和耦合。令 $\lambda=\epsilon^2$，取 $\cH$ 上的中心化噪声，协方差为}
+\[
+             \epsilon A-\frac{\lambda h}{1-\lambda}\,
+                          \frac{n}{n-1}\Pi\otimes I_d .
+\]
+\pair{This operator is positive definite on $\cH$ for small $\epsilon$. Apply its square root to a compact spherical smooth density of identity covariance on $\cH$. Each coordinate projection onto $\R^d$ is surjective, hence the marginal noise densities are smooth by integration along fibres and supported in a ball of radius $O(\sqrt\epsilon)$. In the identical case the chosen lift is invariant under permutations, so all these noise marginals coincide.}%
+     {当 $\epsilon$ 很小时，该算子在 $\cH$ 上正定。将其平方根作用于 $\cH$ 上具有单位协方差的紧支撑球对称光滑分布。每个坐标投影到 $\R^d$ 都是满射，故沿纤维积分可知边缘噪声密度光滑，支撑包含在半径 $O(\sqrt\epsilon)$ 的球内。在同分布情形中，所选提升对置换不变，所以这些噪声边缘也相同。}
+
+\pair{After independent addition, mix in the fixed bump with probability $\lambda$ using a common label. The covariance of position $i$ is exactly $(1-\lambda)(1+\epsilon)\Sigma_i$ because the two isotropic terms cancel. Divide by $\sqrt{(1-\lambda)(1+\epsilon)}$. These laws have smooth densities positive throughout a common ball and converge in $W_2$ by boundedness. Distinctness, when required, persists for small $\epsilon$ by the positive minimum of finitely many pairwise distances. Approximate each bounded example separately before taking the infimum. The sharp counts follow from Section~\ref{sec:sharp}.}%
+     {独立相加后，共用一个标签，以概率 $\lambda$ 混入固定球上的光滑分布。两个各向同性项恰好抵消，位置 $i$ 的协方差为 $(1-\lambda)(1+\epsilon)\Sigma_i$。再除以 $\sqrt{(1-\lambda)(1+\epsilon)}$。所得分布的光滑密度在同一个球内处处为正，且由有界性在 $W_2$ 下收敛。需要两两不同时，有限个正的两两距离有正的最小值，故小 $\epsilon$ 下仍不同。先分别逼近每个有界例子，再取下确界即可。检验数的最优性见第~\ref{sec:sharp} 节。}
+\end{proof}
+
+\pair{For the cutoff $h$ in Section~\ref{sec:intro}, smooth the law with $c=d/(d-h)$ in full dimension. Every rank up to $h$ retains complete mixability and \eqref{eq:stability} preserves $V_{h+1}>0$. A failing image extends to every higher rank. The bounded examples can be translated into the nonnegative orthant.}%
+     {对第~\ref{sec:intro} 节中的分界 $h$，在全维对 $c=d/(d-h)$ 的分布平滑。秩至多为 $h$ 的像保持完全可混合性，\eqref{eq:stability} 保证 $V_{h+1}>0$ 仍成立。不可混合的像可以扩张到每个更高的秩。有界例子均可平移到非负正交象限内。}
+
+\begin{cor}[\pair{Proportional covariances}%
+     {成比例的协方差}]\label{cor:polygon}
+\pair{Let $d\ge2$ and $\Sigma_i=l_i^2\Sigma$ with $l_i>0$ and $\Sigma\succ0$. Under joint mixability of all line projections, a failure in full dimension is possible for some such tuple exactly when $2\max_i l_i<\sum_i l_i$. In that case the full conclusions of Theorem~\ref{thm:hetero} apply.}%
+     {设 $d\ge2$，$\Sigma_i=l_i^2\Sigma$，其中 $l_i>0$，$\Sigma\succ0$。在所有直线投影均联合可混合的要求下，存在全维联合可混合性失败的此类分布组，当且仅当 $2\max_i l_i<\sum_i l_i$。此时定理~\ref{thm:hetero} 的全部结论适用。}
+\end{cor}
+\begin{proof}
+\pair{Under the strict polygon inequality the lengths $\sqrt{l_i^2-\epsilon}$ still form a closed plane polygon for small positive $\epsilon$. For completeness, the possible norms of a sum of planar vectors of lengths $a_i$ form the interval $[(2\max a_i-\sum a_i)_+,\sum a_i]$. This follows inductively by adjoining a vector of length $b$ and taking the union of $[|t-b|,t+b]$ over $t$ in the preceding interval. The Gram matrix of the polygon's edge vectors annihilates $\one$. Add $\epsilon n\Pi/(n-1)$ and take the tensor product with $\Sigma$ to obtain \eqref{eq:strict}. Taking a rank-$d$ menu and $s<d$ in Theorem~\ref{thm:hetero} yields the asserted examples for $d\ge2$.}%
+     {严格多边形不等式成立时，对充分小的正 $\epsilon$，长度 $\sqrt{l_i^2-\epsilon}$ 仍可构成闭合平面多边形。具体地，长度为 $a_i$ 的平面向量之和的范数能遍历区间 $[(2\max a_i-\sum a_i)_+,\sum a_i]$。归纳时加入长度为 $b$ 的向量，对前一区间中的 $t$ 取 $[|t-b|,t+b]$ 的并即可。多边形边向量的 Gram 矩阵以 $\one$ 为零向量。加上 $\epsilon n\Pi/(n-1)$ 再与 $\Sigma$ 作张量积，便得到 \eqref{eq:strict}。当 $d\ge2$ 时，在定理~\ref{thm:hetero} 中取秩 $d$ 的清单与 $s<d$ 即得所需例子。}
+
+\pair{Conversely take $l_1=\max l_i$ after relabelling. In a zero-sum coupling on any line the $L^2$ triangle inequality gives $l_1\le\sum_{i>1}l_i$. Equality forces all other centred projections divided by $l_i$ to equal the negative of the first divided by $l_1$ almost surely, by equality in Cauchy--Schwarz. This holds in law on every line. By the Cram\'er--Wold theorem the centred vector laws after these signed rescalings coincide. Using a single draw for them yields a full joint mix.}%
+     {反过来，重新编号使 $l_1=\max l_i$。任一直线的零和耦合中，$L^2$ 三角不等式给出 $l_1\le\sum_{i>1}l_i$。若取等，由 Cauchy--Schwarz 不等式的取等条件，其他中心化投影除以各自的 $l_i$ 后，几乎处处等于第一项除以 $l_1$ 后的相反数。在每条直线上都有相应的分布相等。由 Cram\'er--Wold 定理，施加这些带符号的缩放后，中心化向量分布一致。让它们共用一次抽样即得全维联合常数和耦合。}
+\end{proof}
+
+\begin{cor}[\pair{Matching moments}%
+     {各阶矩的匹配}]\label{cor:moments}
+\pair{For common prescribed covariance $\Sigma\succ0$, the distinct laws in Theorem~\ref{thm:hetero} may have identical mixed moments through any fixed total degree $\ell\ge2$. In the positive analytic case they may even have finite and identical mixed moments of \emph{all} orders.}%
+     {当指定的协方差均为 $\Sigma\succ0$ 时，定理~\ref{thm:hetero} 中两两不同的分布还可在任意预先给定的总次数 $\ell\ge2$ 以内具有相同的混合矩。在处处为正的解析密度情形，甚至可使\emph{所有}阶混合矩均有限且相同。}
+\end{cor}
+\begin{proof}
+\pair{In the common-covariance construction of Lemma~\ref{lem:lift}, keep the first $d-1$ levels and split the last one. We vary the position of its single positive coefficient using a discrete Stieltjes perturbation \cite[proof of Theorem 2.1]{OT}. For $N=\ell$ or $N=\infty$ and $b>2n(n-1)$ write}%
+     {在引理~\ref{lem:lift} 的共同协方差构造中保留前 $d-1$ 层，并将末层拆开。使用离散 Stieltjes 扰动 \cite[定理 2.1 的证明]{OT} 改变唯一正系数所在的位置。取 $N=\ell$ 或 $N=\infty$，并令 $b>2n(n-1)$，记}
+\[
+  \prod_{k=0}^{N}(1-t b^{-k})=\sum_{j\ge0} c_j t^j,\qquad
+  w_j=\frac{|c_j|}{\sum_h |c_h|},\qquad M_2=\sum_j w_j b^{2j}.
+\]
+\pair{The infinite product converges locally uniformly to an entire function by geometric summability. In either case all absolute power sums $\sum_j |c_j|b^{kj}$ are finite and $\sum_j c_j b^{kj}=0$ for integers $0\le k\le N$.}%
+     {由于几何级数可和，无穷乘积在紧集上一致收敛到整函数。两种情况下，各个绝对幂和 $\sum_j |c_j|b^{kj}$ 均有限，且对整数 $0\le k\le N$ 有 $\sum_j c_j b^{kj}=0$。}
+
+\pair{Give sublevel $j$ mass $p w_j/(D^2 M_2)$, with $p$ chosen to normalise all masses, and replace $D_d$ by $D b^j$. Assign the coefficient $n-1$ to position $i$ with probability $1/n+\delta_i\operatorname{sgn}(c_j)$, where the $\delta_i$ are distinct, sum to zero and satisfy $|\delta_i|<1/n$. Each row still sums to zero. The perturbation to any monomial of degree $k\le N$ at position $i$ is proportional to $\delta_i\sum_j c_j b^{kj}$, hence vanishes. In particular the final level contributes $p z_d z_d^\top$ to each covariance. The first sublevel already distinguishes all the laws.}%
+     {令第 $j$ 个子层的质量为 $p w_j/(D^2 M_2)$，用 $p$ 使总质量为一，并以 $D b^j$ 替换 $D_d$。以概率 $1/n+\delta_i\operatorname{sgn}(c_j)$ 把系数 $n-1$ 分给位置 $i$，其中 $\delta_i$ 两两不同，和为零，且 $|\delta_i|<1/n$。每行之和仍为零。对任意次数 $k\le N$ 的单项式，位置 $i$ 的扰动正比于 $\delta_i\sum_j c_j b^{kj}$，故等于零。特别地，末层对每个协方差的贡献均为 $p z_d z_d^\top$。仅第一个子层就足以区分所有分布。}
+
+\pair{Take $D$ large enough to separate the first sublevel from the preceding ones. The choice of $b$ ensures the same separation at every subsequent step. Each mixed row uses finitely many levels, so the proof of \eqref{eq:keep} applies unchanged. With finite $N$ both regularisations above use identical noise marginals and preserve the moment equalities. With $N=\infty$ use Gaussian smoothing only. The convolution is still analytic, since the complex Gaussian kernel is bounded uniformly in its real translation on each compact complex set. The same continuity argument proves the result.}%
+     {取充分大的 $D$ 使首个子层与此前各层分离。由 $b$ 的选取，此后每一步均保持这样的分离。每个混合行只涉及有限个层，故 \eqref{eq:keep} 的证明仍然成立。当 $N$ 有限时，以上两种正则化都使用相同的噪声边缘分布，保留各矩的等式。当 $N=\infty$ 时仅用高斯平滑。卷积仍解析，因为复化高斯核在每个复紧集上对所有实平移一致有界。再用同一连续性论证即得结论。}
+\end{proof}
+
+\pair{On compact support, equality of all mixed moments would force equality of the laws by polynomial approximation. Only the covariance is fixed in advance here. The higher common moments depend on the construction.}%
+     {在紧支撑下，多项式逼近表明所有混合矩相等必然导致分布相同。这里仅预先指定协方差，更高阶的共同矩取值依赖于构造。}

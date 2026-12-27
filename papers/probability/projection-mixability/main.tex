@@ -1,0 +1,27 @@
+% Compile main-en.tex or main-zh.tex.
+\input{preamble.tex}
+\begin{document}
+\printtitle{\pair{Complete mixability under projection and\\ simultaneous variance bounds}{投影完全可混合性与同时方差限额}}
+
+\begin{abstract}
+\pair{Can separate tests of projected sums certify a single coupling that controls all directions? We construct bounded laws for which every hyperplane admits such a coupling although the full sum cannot be constant. In three dimensions this can occur even for a smooth symmetric density strictly decreasing along every ray. For simultaneous variance limits we determine the smallest number of portfolios that must be tested together. For rank $r\ge2$ the sharp numbers are $r$ for zero limits, $r(r+1)/2-1$ for equal positive limits and $r(r+1)/2$ for arbitrary positive limits. A matrix formula gives the infimum of the ratio of the best short test to the full value. Under a strict condition on prescribed covariances, this infimum is unchanged for pairwise distinct marginals.}%
+     {分别检验随机和的各个投影，能否保证存在一个同时控制所有方向的耦合？本文构造了一类有界分布，每个超平面投影都允许常数和耦合，原分布却不允许。在三维空间中，即使密度光滑、中心对称且沿每条射线严格递减，这一现象仍会发生。对须同时满足的方差限额，我们确定了必须联合检验的最少组合数。若权重的秩为 $r\ge2$，这个数目在零限额时为 $r$，在相等正限额时为 $r(r+1)/2-1$，在任意正限额时为 $r(r+1)/2$。一个矩阵公式给出最强短清单与完整清单的值之比的下确界。在指定协方差满足严格条件时，即使要求边缘分布两两不同，这一下确界仍然不变。}
+\end{abstract}
+\keywords{\pair{Complete mixability; risk aggregation; dependence uncertainty; optimal transport}%
+     {完全可混合性，风险加总，相依不确定性，最优传输}}
+\mscstatement{60E05}{49Q22\pair{, }{，}91G70}
+
+\input{01-introduction.tex}
+\input{02-couplings.tex}
+\input{03-projections.tex}
+\input{03-unimodality.tex}
+\input{04-extremal.tex}
+\input{04-deletion.tex}
+\input{05-geometry.tex}
+\input{06-examples.tex}
+\input{07-discussion.tex}
+\appendix
+\input{08-certificates.tex}
+\input{disclosure.tex}
+\input{references.tex}
+\end{document}

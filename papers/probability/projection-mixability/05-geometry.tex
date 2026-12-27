@@ -1,0 +1,197 @@
+\section{\pair{Dual geometry for a fixed marginal law}%
+     {固定边缘分布的对偶几何}}\label{sec:geometry}
+\pair{We now keep the marginal law fixed. Among menus of nonorthogonal directions, which attain the same value as the coordinates, and how quickly does this value decrease when the directions change? Take $\mu_{c,R}$ from Section~\ref{sec:moment} with $d\ge2$, $c>1$ and $M_2=\E(1-R)^2>0$. Write}%
+     {现在固定边缘分布。在由非正交方向组成的清单中，哪些清单能达到与坐标方向相同的值？方向改变时，该值以多快的速度下降？取第~\ref{sec:moment} 节的 $\mu_{c,R}$，其中 $d\ge2$，$c>1$，$M_2=\E(1-R)^2>0$。记}
+\[
+      v_*=\frac{qM_2}{d},\qquad g=g_{\mu_{c,R}}.
+\]
+\pair{In full dimension the sphere has radius one. The reverse triangle inequality and radial matching in Lemma~\ref{lem:reduction} give $g(I_d/d)=v_*$. The construction has residual covariance $v_* I_d$, including when $R$ has mass at zero.}%
+     {在全维空间外层球面半径为一。由反三角不等式和引理~\ref{lem:reduction} 的径向匹配，$g(I_d/d)=v_*$。所得构造的残差协方差为 $v_* I_d$，即使 $R$ 在零点有原子也成立。}
+
+\pair{For a nonempty compact subset $\UU$ of the unit ball put}%
+     {对单位球内的非空紧子集 $\UU$，记}
+\[
+ L(\UU)=\min_{\gamma\in\Gamma_n(\mu_{c,R})}\max_{u\in\UU}\E_\gamma(u^\top S)^2,
+ \qquad K=\conv\{uu^\top:u\in\UU\}.
+\]
+\pair{For a transformed law $\Law(A X+x_0)$ with $X\sim\mu_{c,R}$, set}%
+     {对变换后的分布 $\Law(A X+x_0)$，其中 $X\sim\mu_{c,R}$，令}
+\[
+ a=\max_{(w,b)\in\MM}\frac{\norm{A^\top w}}{\sqrt b},\qquad
+ \UU=\left\{\frac{A^\top w}{a\sqrt b}:(w,b)\in\MM\right\}\quad(a>0).
+\]
+\pair{Then \eqref{eq:value} equals $a^2 L(\UU)$ by lifting. When $a=0$ the value is zero.}%
+     {由耦合提升，\eqref{eq:value} 等于 $a^2 L(\UU)$。若 $a=0$，该值为零。}
+
+\pair{Use $\dev Q=Q-(\tr Q)I_d/d$ and write $\fr{\cdot}$ for the Frobenius norm. For $s>0$ set}%
+     {令 $\dev Q=Q-(\tr Q)I_d/d$，以 $\fr{\cdot}$ 表示 Frobenius 范数。对 $s>0$ 设}
+\[
+     B_R(s)=s^2\E\frac{(1-R)^2}{R+s},\qquad B_R(0)=0 .
+\]
+\pair{Write $f\asymp g$ when each is bounded by a constant times the other. Here the constants may depend on $d,c$ and the law of $R$, but not on the direction set.}%
+     {以 $f\asymp g$ 表示两者各自都被对方的常数倍控制。此处常数可依赖 $d,c$ 和 $R$ 的分布，与方向集无关。}
+
+\begin{thm}[\pair{Equality and shortfall}%
+     {取等条件与缺口}]\label{thm:geometry}
+\pair{We have $L(\UU)\le v_*$, with equality if and only if $I_d/d\in K$. More precisely,}%
+     {有 $L(\UU)\le v_*$，等号成立当且仅当 $I_d/d\in K$。更精确地，}
+\begin{equation}\label{eq:profile}
+   1-\frac{L(\UU)}{v_*}
+       \ \asymp\ \min_{Q\in K}\left\{1-\tr Q+B_R(\fr{\dev Q})\right\}.
+\end{equation}
+\pair{If $\E(1/R)<\infty$, define}%
+     {若 $\E(1/R)<\infty$，定义}
+\begin{equation}\label{eq:defect}
+ \kappa_R=\frac{d^2}{d+2}\frac{\E[(1-R)^2/R]}{M_2},\qquad
+ \mathcal D(K)=\min_{Q\in K}\left\{1-\tr Q+\kappa_R\fr{\dev Q}^2\right\}.
+\end{equation}
+\pair{Along any sequence with the law fixed and $\mathcal D(K)>0$ tending to zero,}%
+     {若固定分布，并取任一满足 $\mathcal D(K)>0$ 且趋于零的序列，则有}
+\begin{equation}\label{eq:shortfall}
+                 1-L(\UU)/v_*=\mathcal D(K)+o(\mathcal D(K)).
+\end{equation}
+\pair{For the uniform ball $\kappa_R=d^2/(d-1)$.}%
+     {对均匀球，$\kappa_R=d^2/(d-1)$。}
+\end{thm}
+
+\pair{Taking traces shows that only unit directions can enter a representation of $I_d/d$. For finitely many unit directions this is the usual condition that they can be reweighted into a tight frame \cite{KOP,Chen}. Then \eqref{eq:defect} equals $\kappa_R$ times the squared Frobenius distance from $I_d/d$ to the convex hull. The new quantity in \eqref{eq:shortfall} is the conversion factor from that distance to the optimal variance shortfall.}%
+     {取迹可知，只有单位方向能参与 $I_d/d$ 的凸表示。若有有限个单位方向，这正是它们经重新赋权后可构成紧标架的通常条件 \cite{KOP,Chen}。此时 \eqref{eq:defect} 等于从 $I_d/d$ 到凸包的 Frobenius 距离平方乘以 $\kappa_R$。式 \eqref{eq:shortfall} 进一步确定了从这个距离到最优方差缺口的换算系数。}
+
+\subsection{\pair{The response to a small change of metric}%
+     {度量小扰动下的响应}}
+\begin{lem}\label{lem:response}
+\pair{Uniformly in symmetric traceless $H$ with $\fr H=1$, as $\varepsilon\downarrow0$,}%
+     {当 $\varepsilon\downarrow0$ 时，对所有满足 $\fr H=1$ 的无迹对称矩阵 $H$ 一致地有}
+\begin{equation}\label{eq:orders}
+       v_*-g(I_d/d+\varepsilon H)\asymp B_R(\varepsilon).
+\end{equation}
+\pair{If $\E(1/R)<\infty$ then, uniformly in the same matrices,}%
+     {若 $\E(1/R)<\infty$，则对上述矩阵还一致地有}
+\begin{equation}\label{eq:hessian}
+ g(I_d/d+\varepsilon H)
+       =v_*\left(1-\kappa_R\varepsilon^2+o(\varepsilon^2)\right).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+\pair{Set $Q=I_d/d+\varepsilon H$ with $0<\varepsilon<1/(4d)$. Let $Y=RU$ and define}%
+     {令 $Q=I_d/d+\varepsilon H$，其中 $0<\varepsilon<1/(4d)$。写 $Y=RU$，并定义}
+\[
+ f_Q(y,z)=(y-z)^\top Q(y-z),\qquad m_Q(y)=\min_{\norm z=1}f_Q(y,z).
+\]
+\pair{Assign $m_Q(y)$ to each A offset and zero to the other entries. The sum of assignments bounds the row cost from below by definition on matched rows. On unmatched rows with $i\ge1$, \eqref{eq:integer} and $\lambda_{\min}(Q)\ge1/(2d)$ bound the cost below by $4i^2/(2d)$ while radial matching gives $m_Q(y)\le3/(2d)$. Consequently}%
+     {给每个 A 偏移量赋值 $m_Q(y)$，其余项赋零。在匹配行上，由定义，赋值之和给出该行代价的下界。在 $i\ge1$ 的非匹配行上，由 \eqref{eq:integer} 与 $\lambda_{\min}(Q)\ge1/(2d)$，代价至少为 $4i^2/(2d)$，而由径向匹配 $m_Q(y)\le3/(2d)$。故}
+\begin{equation}\label{eq:relax}
+               q\,\E m_Q(Y)\le g(Q)\le q\,\E f_Q(Y,U)=v_* .
+\end{equation}
+\pair{The lower bound allows the second direction to be chosen without its marginal constraint. For fixed radius $r$ and unit $u,z$ put $h=z-u$. Since $u^\top h=-\norm h^2/2$,}%
+     {下界允许选择第二个方向时忽略其边缘约束。对固定半径 $r$ 和单位向量 $u,z$，令 $h=z-u$。因为 $u^\top h=-\norm h^2/2$，有}
+\begin{equation}\label{eq:increment}
+ f_Q(ru,z)-f_Q(ru,u)=
+ \frac{r}{d}\norm h^2+\varepsilon\{2(1-r)h^\top H u+h^\top Hh\}.
+\end{equation}
+\pair{If $r\ge2d\varepsilon$, minimising the lower bound $(r/(2d))\norm h^2-2\varepsilon(1-r)\norm h$ shows the gain is at most $2d\varepsilon^2(1-r)^2/r$. Otherwise $r<1/2$ and the gain is at most $8\varepsilon$ since $\norm h\le2$. In both cases the gain is bounded by a constant times $\varepsilon^2(1-r)^2/(r+\varepsilon)$.}%
+     {若 $r\ge2d\varepsilon$，对下界 $(r/(2d))\norm h^2-2\varepsilon(1-r)\norm h$ 最小化，得代价降幅至多为 $2d\varepsilon^2(1-r)^2/r$。否则 $r<1/2$，由 $\norm h\le2$ 知降幅至多为 $8\varepsilon$。两种情形下，降幅都由 $\varepsilon^2(1-r)^2/(r+\varepsilon)$ 的常数倍控制。}
+
+\pair{To obtain the reverse order, choose $0<\delta\le1/8$ with $((1+\delta)/(1-\delta))^d\le c$. For each $r$ take}%
+     {为证反方向的同阶估计，取 $0<\delta\le1/8$ 使 $((1+\delta)/(1-\delta))^d\le c$。对每个 $r$ 取}
+\begin{equation}\label{eq:tiltmap}
+    z=\frac{Au}{\norm{Au}},\qquad A=I_d-\tau H,\qquad
+    \tau=\delta\frac{\varepsilon(1-r)}{r+\varepsilon}.
+\end{equation}
+\pair{Conditional on $R=r$ the new direction has density $(\det A)^{-1}\norm{A^{-1}z}^{-d}$ relative to the uniform sphere law. This follows by applying $A$ to a standard Gaussian and integrating its radial coordinate. The eigenvalues of $A$ lie in $[1-\delta,1+\delta]$. Hence the density is at most $c$, and \eqref{eq:paired}--\eqref{eq:unused} give a feasible symmetric construction.}%
+     {给定 $R=r$，新方向相对于球面均匀分布的密度为 $(\det A)^{-1}\norm{A^{-1}z}^{-d}$。将 $A$ 作用于标准高斯向量，再对径向坐标积分即可得到。$A$ 的特征值落在 $[1-\delta,1+\delta]$ 中，因此密度至多为 $c$，由 \eqref{eq:paired} 与 \eqref{eq:unused} 得可行的对称构造。}
+
+\pair{Write $p=(I_d-uu^\top)Hu$, $x=u^\top H u$ and $N=\norm{Au}$. We have}%
+     {记 $p=(I_d-uu^\top)Hu$，$x=u^\top H u$，$N=\norm{Au}$。则}
+\[
+ h^\top Hu=-\tau\norm p^2/N-x\norm h^2/2,\qquad
+ \norm h^2=2\left(1-\frac{1-\tau x}{N}\right)
+          \le\frac{\tau^2\norm p^2}{(1-\delta)^2}.
+\]
+\pair{In \eqref{eq:increment} the coefficient of the remaining quadratic error is bounded by $r/d+\varepsilon(2-r)\le2(r+\varepsilon)$. Hence the gain is at least}%
+     {在 \eqref{eq:increment} 中，其余二次误差的系数由 $r/d+\varepsilon(2-r)\le2(r+\varepsilon)$ 控制。于是降幅至少为}
+\[
+ \left(\frac{2\delta}{1+\delta}-\frac{2\delta^2}{(1-\delta)^2}\right)
+ \frac{\varepsilon^2(1-r)^2}{r+\varepsilon}\norm p^2.
+\]
+\pair{The prefactor is positive. Diagonalising $H$ and using $\E U_i^4=3/[d(d+2)]$ and $\E U_i^2U_j^2=1/[d(d+2)]$ for $i\ne j$ gives $\E\norm{(I_d-UU^\top)HU}^2=1/(d+2)$. Integration proves \eqref{eq:orders}.}%
+     {前面的系数为正。将 $H$ 对角化，再用 $\E U_i^4=3/[d(d+2)]$ 及 $i\ne j$ 时的 $\E U_i^2U_j^2=1/[d(d+2)]$，得到 $\E\norm{(I_d-UU^\top)HU}^2=1/(d+2)$。积分即证 \eqref{eq:orders}。}
+
+\pair{Now suppose $\E(1/R)<\infty$. For fixed $r>0$ and all sufficiently small $\varepsilon$, any minimiser of $z\mapsto f_Q(ru,z)$ on the sphere has $\norm h\le4d\varepsilon/r$ by \eqref{eq:increment}. Consider any sequence $H\to H_0$ as $\varepsilon\downarrow0$. Every limit point of $h/\varepsilon$ is tangent to the sphere at $u$. Conversely each tangent vector $w$ is realised to first order by normalising $u+\varepsilon w$. Dividing \eqref{eq:increment} by $\varepsilon^2$ and minimising the limiting quadratic over $w\perp u$ gives}%
+     {现设 $\E(1/R)<\infty$。固定 $r>0$，当 $\varepsilon$ 足够小时，由 \eqref{eq:increment}，球面上 $z\mapsto f_Q(ru,z)$ 的任一最优解均满足 $\norm h\le4d\varepsilon/r$。沿 $\varepsilon\downarrow0$ 取任意序列 $H\to H_0$。$h/\varepsilon$ 的每个极限点都在 $u$ 处的球面切空间中。反过来，将 $u+\varepsilon w$ 归一化可在一阶上实现每个切向量 $w$。将 \eqref{eq:increment} 除以 $\varepsilon^2$，并在 $w\perp u$ 上最小化极限二次型，得到}
+\begin{equation}\label{eq:tangent}
+ \frac{f_Q(ru,u)-m_Q(ru)}{\varepsilon^2}\longrightarrow
+      \frac{d(1-r)^2}{r}\norm{(I_d-uu^\top)H_0u}^2 .
+\end{equation}
+\pair{For $r\ge2d\varepsilon$ the left-hand side is bounded by $2d/r$. For $0<r<2d\varepsilon$ it is bounded by $8/\varepsilon\le16d/r$. Thus the same integrable majorant works for every sequence of matrices and directions.}%
+     {当 $r\ge2d\varepsilon$ 时，左端至多为 $2d/r$。当 $0<r<2d\varepsilon$ 时，左端至多为 $8/\varepsilon\le16d/r$。因而对所有矩阵和方向序列均可使用同一个可积控制函数。}
+
+\pair{For fixed $\eta>0$ use \eqref{eq:tiltmap} with $\tau=d\varepsilon(1-r)/r$ on $r\ge\eta$ and zero below it. For small enough $\varepsilon$, $\tau\le\delta$ everywhere. The displacement divided by $\varepsilon$ converges uniformly above the cutoff to $-d(1-r)(I_d-uu^\top)H_0u/r$, the minimising tangent vector. Thus the limit superior of the scaled optimal gain is bounded by $q$ times the expectation in \eqref{eq:tangent}, and the limit inferior is bounded below by the same integral restricted to $R\ge\eta$. Letting $\eta\downarrow0$ yields $qd\E[(1-R)^2/R]/(d+2)=v_*\kappa_R$. Compactness of the traceless unit sphere and the sequential argument give uniformity.}%
+     {对固定的 $\eta>0$，在 $r\ge\eta$ 上用 \eqref{eq:tiltmap}，令 $\tau=d\varepsilon(1-r)/r$，低于该截断值时取零。若 $\varepsilon$ 足够小，则处处有 $\tau\le\delta$。在截断值以上，位移除以 $\varepsilon$ 一致收敛于最优切向量 $-d(1-r)(I_d-uu^\top)H_0u/r$。因此，缩放后的最优降幅的上极限至多为 \eqref{eq:tangent} 右端期望的 $q$ 倍，下极限至少为同一积分在 $R\ge\eta$ 上的部分。令 $\eta\downarrow0$ 得 $qd\E[(1-R)^2/R]/(d+2)=v_*\kappa_R$。无迹矩阵单位球面的紧性与上述序列论证保证了一致性。}
+\pair{In particular the omitted expectation is bounded by $qd\E[\mathbf 1_{\{R<\eta\}}/R]$, independently of $H$. If the remainder were not uniform, a violating sequence of unit traceless matrices would have a convergent subsequence. Applying the preceding bounds on that subsequence and then sending $\eta$ to zero gives the same coefficient, a contradiction.}%
+     {特别地，截断所略去的期望至多为 $qd\E[\mathbf 1_{\{R<\eta\}}/R]$，该界与 $H$ 无关。若余项并非一致，可从违反一致性的单位无迹矩阵序列中取出收敛子列。对子列应用上述界，再令 $\eta$ 趋于零，就得到相同的系数，产生矛盾。}
+\end{proof}
+
+\begin{proof}[\pair{Proof of Theorem~\ref{thm:geometry}}%
+     {定理~\ref{thm:geometry} 的证明}]
+\pair{Minimax gives $L(\UU)=\max_{Q\in K}g(Q)$. Radial matching gives $g(Q)\le v_*\tr Q\le v_*$ on the compact set of positive semidefinite matrices of trace at most one. Equality holds at $I_d/d$. If another matrix gave equality it would have trace one, and concavity of $g$ would force equality along the segment to $I_d/d$. This contradicts \eqref{eq:orders} since $M_2>0$.}%
+     {由极小极大定理，$L(\UU)=\max_{Q\in K}g(Q)$。在迹至多为一的半正定矩阵所成的紧集上，径向匹配给出 $g(Q)\le v_*\tr Q\le v_*$。在 $I_d/d$ 处等号成立。若另一个矩阵也取等，其迹必须为一，再由 $g$ 的凹性知它与 $I_d/d$ 的连线处处取等。由于 $M_2>0$，这与 \eqref{eq:orders} 矛盾。}
+
+\pair{Near $I_d/d$ write $t=\tr Q$. By homogeneity $g(Q)=t g(Q/t)$. For $1/2\le t\le1$ the quantities $B_R(s)$ and $tB_R(s/t)$ differ by at most a factor of two. Hence $1-g(Q)/v_*$ is comparable to $1-t+B_R(\fr{\dev Q})$ near the unique zero. Both functions are continuous and strictly positive elsewhere on the compact domain, so the comparison extends to the whole domain. Taking minima on $K$ gives \eqref{eq:profile}.}%
+     {在 $I_d/d$ 附近令 $t=\tr Q$。由齐次性 $g(Q)=t g(Q/t)$。当 $1/2\le t\le1$ 时，$B_R(s)$ 与 $tB_R(s/t)$ 至多相差两倍。因此在唯一零点附近，$1-g(Q)/v_*$ 与 $1-t+B_R(\fr{\dev Q})$ 同阶。两函数连续，在紧定义域的其余部分严格为正，故比较可延拓到整个定义域。在 $K$ 上取最小值得 \eqref{eq:profile}。}
+
+\pair{Under the inverse moment condition, \eqref{eq:hessian} gives}%
+     {在逆矩有限的条件下，由 \eqref{eq:hessian} 得}
+\[
+ 1-\frac{g(Q)}{v_*}
+      =1-t+\kappa_R\frac{\fr{\dev Q}^2}{t}+o(\fr{\dev Q}^2).
+\]
+\pair{The error is zero on scalar matrices. To compare the two minima, fix $0<\delta<1$. Near $I_d/d$ the shortfall lies between $1-\delta$ and $1+\delta$ times the objective in \eqref{eq:defect}, since $t\to1$ and both terms of that objective are nonnegative. Outside this neighbourhood both functions have positive lower bounds on the compact domain, independent of $K$. Thus when $\mathcal D(K)$ is small enough, minimisers of both functions lie inside the neighbourhood. Evaluating the inequalities at the two minimisers and then letting $\delta\downarrow0$ proves \eqref{eq:shortfall}. When the minimum is zero both functions vanish at the same matrix. For the ball $M_2=2/[(d+1)(d+2)]$ and $\E[(1-R)^2/R]=2/[(d-1)(d+1)]$, giving the stated coefficient.}%
+     {对标量矩阵，误差为零。为比较两个最小值，固定 $0<\delta<1$。在 $I_d/d$ 的一个邻域内，方差缺口介于式 \eqref{eq:defect} 中目标函数的 $1-\delta$ 倍与 $1+\delta$ 倍之间，因为 $t\to1$ 且该目标函数的两项都非负。邻域之外，两函数在紧定义域上都有与 $K$ 无关的正下界。因此，只要 $\mathcal D(K)$ 足够小，两者的最小点就都落在邻域内。分别在两个最小点处代入不等式，再令 $\delta\downarrow0$ 即得式 \eqref{eq:shortfall}。当最小值为零时，两函数在同一个矩阵处为零。对均匀球，$M_2=2/[(d+1)(d+2)]$，$\E[(1-R)^2/R]=2/[(d-1)(d+1)]$，由此得到所述系数。}
+\end{proof}
+
+\begin{cor}[\pair{Dependence on mass near the centre}%
+     {中心附近质量的影响}]\label{cor:origin}
+\pair{For unit directions let $s$ be the Frobenius distance from $I_d/d$ to $K$. If $\Prob(R\le x)\asymp x^\gamma$ as $x\downarrow0$ for $\gamma>0$, then as $s\downarrow0$,}%
+     {对单位方向集，记 $I_d/d$ 到 $K$ 的 Frobenius 距离为 $s$。若 $x\downarrow0$ 时 $\Prob(R\le x)\asymp x^\gamma$，其中 $\gamma>0$，则当 $s\downarrow0$ 时}
+\[
+ 1-L(\UU)/v_* \ \asymp\
+ \begin{cases}
+    s^{1+\gamma},&0<\gamma<1,\\
+    s^2\log(1/s),&\gamma=1,\\
+    s^2,&\gamma>1.
+ \end{cases}
+\]
+\pair{A positive atom at zero gives order $s$.}%
+     {若零点有正质量的原子，阶数为 $s$。}
+\end{cor}
+\begin{proof}
+\pair{All matrices in $K$ have trace one, and $B_R$ is increasing, so \eqref{eq:profile} gives order $B_R(s)$. For fixed small $a>0$, the expectation defining $B_R(s)/s^2$ on $R\le a$ is comparable to}%
+     {$K$ 中每个矩阵的迹均为一，且 $B_R$ 递增，所以 \eqref{eq:profile} 给出 $B_R(s)$ 的阶。固定充分小的 $a>0$。分部积分可知，$B_R(s)/s^2$ 所对应期望在 $R\le a$ 上的部分与下式同阶}
+\[
+ \frac{\Prob(R\le a)}{a+s}+\int_0^a\frac{\Prob(R\le x)}{(x+s)^2}\sd x.
+\]
+\pair{The complementary part is bounded. Splitting the integral at $s$ gives the three orders. An atom at zero contributes its mass times $s$ to $B_R(s)$, and $B_R(s)$ is at most $s$.}%
+     {补集上的部分有界。在 $s$ 处分割积分即得三种阶数。若零点存在原子，它对 $B_R(s)$ 的贡献是其质量乘以 $s$，而 $B_R(s)$ 本身至多为 $s$。}
+\end{proof}
+
+\subsection{\pair{A list with adjustable angular spread}%
+     {可调角度的方向集}}\label{sec:latitude}
+\pair{For the uniform ball and $0<a<1$ take $2(d-1)$ unit directions}%
+     {对均匀球及 $0<a<1$，取 $2(d-1)$ 个单位方向}
+\[
+      \sqrt a\,e_1\ \pm\ \sqrt{1-a}\,e_j,\qquad 2\le j\le d.
+\]
+\pair{These are the normalised exposures of equal-scale portfolios formed by increasing and decreasing positions about a common centre, as in \eqref{eq:embed}. The law $\mu_c$ is invariant under permutations and sign changes in the last $d-1$ coordinates. Averaging any $Q\in K$ over that group yields}%
+     {如 \eqref{eq:embed} 所示，这些方向是围绕同一中心增减头寸得到的同尺度组合的归一化敞口。分布 $\mu_c$ 在后 $d-1$ 个坐标的置换与符号变换下不变。对任意 $Q\in K$ 关于该群取平均，可得}
+\[
+ Q_a=\diag\left(a,\frac{1-a}{d-1},\ldots,\frac{1-a}{d-1}\right).
+\]
+\pair{Concavity and invariance give $L(\UU)=g(Q_a)$. Since $\fr{Q_a-I_d/d}^2=d(a-1/d)^2/(d-1)$, as $a\to1/d$ we obtain}%
+     {凹性和不变性给出 $L(\UU)=g(Q_a)$。因 $\fr{Q_a-I_d/d}^2=d(a-1/d)^2/(d-1)$，当 $a\to1/d$ 时有}
+\begin{equation}\label{eq:angular}
+ 1-\frac{L(\UU)}{v_*}\ \sim\ \frac{d^3}{(d-1)^2}(a-1/d)^2.
+\end{equation}
+\pair{Every $a$ in this range gives a spanning list. Rank alone therefore does not determine the cost.}%
+     {在这一范围内，每个 $a$ 都给出张成全空间的清单，因此仅凭秩无法确定代价。}

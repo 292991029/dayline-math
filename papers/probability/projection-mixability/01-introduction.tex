@@ -1,0 +1,111 @@
+\section{\pair{Introduction}%
+     {引言}}\label{sec:intro}
+\pair{Suppose that three sources of loss each report a vector of three components. The joint law within each vector is known. What remains unspecified is how the three vectors depend on one another. For any two linear combinations of the aggregate loss, suppose one can arrange that dependence so that both combinations are constant. Does this leave any risk when all three components must be controlled at once?}%
+     {设三个风险来源各产生一个三维损失向量。每个向量内部的联合分布已知，三个向量之间的相依关系未定。对总损失的任意两个线性组合，假设总能安排一种相依关系，使两者同时为常数。如果要求同时控制三个分量，还会留下多少波动？}
+
+\pair{In the bounded example of Section~\ref{sec:application}, the least attainable maximum of the three coordinate variances is $1/60$. The two-dimensional calculations are exact. They nevertheless understate the risk because each pair of directions is allowed its own coupling. The same issue arises whenever a high-dimensional feasibility problem is broken into shorter lists of constraints. A positive answer on each list is useful only to the extent that the answers are compatible.}%
+     {第~\ref{sec:application} 节给出一个有界分布，三个坐标方差的最大值最小只能降到 $1/60$。每次二维计算都准确无误，合起来却低估了风险。原因是每一对方向都能另选一个耦合。把高维可行性问题拆成若干较短的约束清单时，也会遇到同样的困难。各份清单上的可行解能否相容，决定了这些检验究竟能说明什么。}
+
+\pair{This observation leads to two questions. How many constraints must be tested together to decide feasibility? If fewer are tested, what fraction of the full variance requirement is still guaranteed to be detected? At zero variance a spanning set is decisive. With a positive allowance even its pattern across directions matters. For six portfolios in three dimensions, checking every five suffices when all six limits coincide. An arbitrarily small change to one limit can make all six tests necessary. We study these questions for probability laws, using synthetic examples throughout.}%
+     {本文研究两个问题。为了判定整体可行性，至少要把多少项约束放在一起检验？如果每次检验的项数更少，至少还能识别出完整清单所需方差的多大比例？零限额下，只要所选方向张成整个权重空间就够了。允许正方差以后，限额在各方向上如何分配也会影响答案。以三维空间中的六个组合为例，六项限额相等时，逐一检验每组五项就够了。只改动一项限额，差异再小也可能需要同时检验全部六项。下文在概率分布层面研究这些问题，算例均由模型构造。}
+
+\subsection{\pair{Model and main results}%
+     {模型与主要结果}}
+\pair{Let $\mu$ be a probability law on $\R^d$ with mean $b_\mu$ and finite second moment. For an integer $n\ge3$, write $\Gamma_n(\mu)$ for the couplings of $n$ copies of $\mu$. For $(X_1,\ldots,X_n)\sim\gamma\in\Gamma_n(\mu)$ let}%
+     {设 $\mu$ 是 $\R^d$ 上具有有限二阶矩的概率分布，均值为 $b_\mu$。对整数 $n\ge3$，以 $\Gamma_n(\mu)$ 表示 $n$ 个边缘分布均为 $\mu$ 的耦合全体。设 $(X_1,\ldots,X_n)\sim\gamma\in\Gamma_n(\mu)$，记}
+\[
+ S=\sum_{j=1}^n X_j-nb_\mu,\qquad C_\gamma=\E_\gamma SS^\top.
+\]
+\pair{We say that $\mu$ is \emph{$n$-completely mixable} ($n$-CM) if $S=0$ almost surely under some $\gamma$. For a tuple $\bmu=(\mu_1,\ldots,\mu_n)$ we centre each entry at its own mean and call this property \emph{joint mixability}. We use the same notation for couplings and costs with a tuple as argument. Linear maps preserve a constant sum. In the converse problem, each projected tuple may use its own coupling.}%
+     {若存在 $\gamma$ 使 $S=0$ 几乎处处成立，则称 $\mu$ 具有 \emph{$n$ 重完全可混合性}，简记为 $n$-CM。对于分布组 $\bmu=(\mu_1,\ldots,\mu_n)$，各分量减去各自的均值后，若其和能几乎处处为零，则称该组\emph{联合可混合}。下文对分布组沿用相同的耦合与代价记号。线性映射保持常数和。讨论逆命题时，允许各投影分布组选用不同的耦合。}
+
+\pair{A portfolio has weights in $\Delta_d=\{w\in\R^d:w\ge0,\ \one^\top w=1\}$. A \emph{menu} $\MM$ is a nonempty compact subset of $\Delta_d\times(0,\infty)$, where $(w,b)$ specifies the weights and a positive scale. We study the least common multiplier}%
+     {组合权重属于 $\Delta_d=\{w\in\R^d:w\ge0,\ \one^\top w=1\}$。称 $\Delta_d\times(0,\infty)$ 的非空紧子集 $\MM$ 为\emph{检验清单}，其中 $(w,b)$ 指定权重和一个正尺度。本文研究最小可行的公共乘数}
+\begin{equation}\label{eq:value}
+ \val(\mu,\MM)=\min_{\gamma\in\Gamma_n(\mu)}
+               \max_{(w,b)\in\MM}\frac{w^\top C_\gamma w}{b}.
+\end{equation}
+\pair{Thus the limits $tb$ are feasible at $t\ge0$ if one coupling satisfies all of them, equivalently if $\val(\mu,\MM)\le t$. When scales are omitted they equal one. The rank $r$ is the dimension of the linear span of the weights. At $t=0$ only that span matters, whereas for $t>0$ the dependence on $w$ is quadratic.}%
+     {给定 $t\ge0$，如果存在同一个耦合满足全部限额 $tb$，则称这些限额可行，等价于 $\val(\mu,\MM)\le t$。省略尺度时取一。权重线性张成空间的维数称为秩 $r$。当 $t=0$ 时，可行性只取决于该空间；当 $t>0$ 时，权重 $w$ 通过二次型进入约束。}
+
+\begin{thm}[\pair{Sharp sizes of joint tests}%
+     {联合检验的最优规模}]\label{thm:tests}
+\pair{Let $2\le r\le d$ and put $p_r=r(r+1)/2$.}%
+     {设 $2\le r\le d$，记 $p_r=r(r+1)/2$。}
+\begin{enumerate}
+\item[(i)] \pair{Feasibility of zero limits is decided by any $r$ weights spanning the menu.}%
+     {任取张成清单权重空间的 $r$ 个权重，便可判定零限额的可行性。}
+\item[(ii)] \pair{For a common positive scale some sublist of at most $p_r-1$ portfolios has the same value \eqref{eq:value} as the entire menu.}%
+     {当正尺度相同时，存在至多含 $p_r-1$ 个组合的子清单，其值 \eqref{eq:value} 与完整清单相等。}
+\item[(iii)] \pair{For arbitrary positive scales the corresponding number is $p_r$.}%
+     {允许任意正尺度时，相应数目为 $p_r$。}
+\end{enumerate}
+\pair{For every $n\ge3$ all three bounds are sharp, even for strictly positive weights. In (iii) the scales may lie in $(1-\epsilon,1+\epsilon)$ for any $\epsilon>0$. Sharpness persists if every image of rank less than $r$ is required to be $n$-CM and the law has either a smooth density positive on an open ball and zero off its closure, or a strictly positive real-analytic density on $\R^d$.}%
+     {对每个 $n\ge3$，上述三个界均为最优，即使要求所有权重分量严格为正也如此。对任意 $\epsilon>0$，第 (iii) 项中的尺度都可以取在 $(1-\epsilon,1+\epsilon)$ 内。即使进一步要求秩低于 $r$ 的每个像均为 $n$-CM，并要求分布在开球内有正的光滑密度、在其闭包外为零，或在 $\R^d$ 上有处处为正的实解析密度，上述界仍然最优。}
+\end{thm}
+
+\pair{At rank one the smallest scale at the unique weight suffices. For positive limits a strict gap between the full value and every deletion value gives a counterexample at any multiplier between them. Rescaling the losses moves the gap to any prescribed positive multiplier when the covariance is free. The first two counts coincide at $r=2$.}%
+     {秩为一时，权重唯一，只需取最小尺度。对正限额，如果完整清单的值严格超过每个单项删除后的值，在二者之间选取倍数便得到反例。协方差不受限制时，可通过缩放损失将该间隔移到任一预定正倍数处。$r=2$ 时前两项的数目相同。}
+
+\pair{To describe the projection obstruction, let $e=e_1$, let $Y$ be uniform on the unit ball of $\R^d$ and $Z$ uniform on its boundary sphere. Set $m=n-2$, $1\le c<\infty$ and $q=2/(1+c)$. The basic distribution is}%
+     {为描述投影无法识别的障碍，设 $e=e_1$，$Y$ 在 $\R^d$ 的单位球内均匀分布，$Z$ 在单位球面上均匀分布。令 $m=n-2$，$1\le c<\infty$，$q=2/(1+c)$。基本分布为}
+\begin{equation}\label{eq:law}
+ \mu_c=\frac1n\left\{q\Law((6m+3)e+Y)+m q\,\delta_{-6e}
+             +c q\Law(3e+Z)+m(1-q)\delta_0\right\}.
+\end{equation}
+\pair{Its mean satisfies $nb_{\mu_c}=6e$. Let $V_k(\mu)$ be the supremum of \eqref{eq:value} over lists of $k$ unit-scale portfolios, $1\le k\le d$.}%
+     {其均值满足 $nb_{\mu_c}=6e$。对 $1\le k\le d$，记 $V_k(\mu)$ 为 \eqref{eq:value} 在所有包含 $k$ 个单位尺度组合的清单上的上确界。}
+
+\begin{thm}[\pair{Projection threshold}%
+     {投影阈值}]\label{thm:projection}
+\pair{For $d\ge2$ and $1\le k<d$, every rank-$k$ linear image of $\mu_c$ is $n$-CM if and only if}%
+     {设 $d\ge2$，$1\le k<d$。$\mu_c$ 的每个秩 $k$ 线性像均为 $n$-CM 的充要条件是}
+\begin{equation}\label{eq:threshold}
+                    c\ge c_k=\frac{d}{d-k}.
+\end{equation}
+\pair{Below this threshold the projection onto every $k$-plane containing $e$ fails to be $n$-CM. The full law is never $n$-CM and}%
+     {若未达到该阈值，投影到任一包含 $e$ 的 $k$ 维子空间所得的分布均不具有 $n$ 重完全可混合性。全维分布始终不具有 $n$ 重完全可混合性，且}
+\begin{equation}\label{eq:full}
+            V_d(\mu_c)=v_d(c):=\frac{4}{(1+c)d(d+1)(d+2)}.
+\end{equation}
+\pair{For each $k$ the first $k$ coordinate weights attain $V_k(\mu_c)$.}%
+     {对每个 $k$，前 $k$ 个坐标权重达到 $V_k(\mu_c)$。}
+\end{thm}
+
+\pair{Taking $c=d$ gives the announced obstruction for all $d$ and $n$ independently. More generally, $c=d/(d-h)$ makes $h+1$ the first rank at which a projection can fail, for each integer $0\le h<d$. These cutoffs survive smoothing. For $n=2$ the situation is different, since symmetry of every centred line projection implies central symmetry by characteristic functions, and reflection gives a constant sum.}%
+     {取 $c=d$ 即得到前述反例，维数 $d$ 与份数 $n$ 可以独立指定。更一般地，对每个整数 $0\le h<d$，取 $c=d/(d-h)$ 便使 $h+1$ 成为投影首次可能失败的秩。平滑后仍可保持这些分界。若 $n=2$，所有中心化直线投影的对称性由特征函数推出整体中心对称，配以反射即可得到常数和。}
+
+\pair{The separated components in \eqref{eq:law} make the residual exactly calculable. To see how much of the obstruction survives a shape constraint, we also give a different construction. We use \emph{star-unimodality} in the sense of a density nonincreasing along rays from its mode \cite{VPGK}.}%
+     {式 \eqref{eq:law} 的各分量相互分离，因而可以精确计算残差。为检验形状约束下这一障碍是否仍然存在，我们还给出另一种构造。这里的\emph{星形单峰性}指密度沿从众数出发的每条射线非增 \cite{VPGK}。}
+
+\begin{thm}[\pair{A strictly star-unimodal example}%
+     {严格星形单峰反例}]\label{thm:star}
+\pair{There exists an even $C^\infty$ probability density on $\R^3$, supported on a closed ball about zero, positive inside and strictly decreasing along every ray in the ball, whose every plane projection is $3$-CM although the distribution itself is not $3$-CM. The same separation holds for a positive real-analytic even density strictly decreasing along every ray on $\R^3$.}%
+     {在 $\R^3$ 上存在偶对称的 $C^\infty$ 概率密度，其支撑为以原点为中心的闭球，球内处处为正且沿每条射线严格递减。该分布在每个平面上的投影均为 $3$-CM，分布本身却并非 $3$-CM。在 $\R^3$ 上处处为正、沿每条射线严格递减的实解析偶密度中也有这样的例子。}
+\end{thm}
+
+\pair{The shape assertion is restricted to $n=d=3$. Strict decrease along rays need not make upper level sets convex. Neither the implication under convex upper level sets nor its log-concave special case is settled here.}%
+     {这一形状结论仅限于 $n=d=3$。沿射线严格递减并不保证上水平集凸。若上水平集均凸，或者进一步要求密度对数凹，投影条件能否推出完全可混合性，本文均未解决。}
+
+\pair{For a prescribed menu the worst ratio between the strongest short test and the full value has a formula involving only the weights and scales. Theorem~\ref{thm:ratio} proves this formula and Theorem~\ref{thm:hetero} shows that it survives distinct marginal laws with different prescribed covariances under a strict matrix condition. With a common covariance even agreement of all mixed moments need not improve the bound (Corollary~\ref{cor:moments}). For exactly $p_r$ tests, Theorem~\ref{thm:delete} decides whether every test can be indispensable and gives the sharp ratio in closed form.}%
+     {对给定清单，最强短清单检验与完整清单的值之比的下确界，可由只涉及权重和尺度的公式给出。定理~\ref{thm:ratio} 证明该公式。定理~\ref{thm:hetero} 进一步表明，在一个严格的矩阵条件下，即使边缘分布两两不同且指定了各自的协方差，公式仍然成立。在协方差相同的情形下，即使所有混合矩相同，该界也未必改善（推论~\ref{cor:moments}）。当检验恰有 $p_r$ 项时，定理~\ref{thm:delete} 判定何时可能每一项都不可省，并给出该比值的闭式。}
+
+\pair{The strict lift in Theorem~\ref{thm:hetero} is a sufficient condition. Before smoothing, the rare atoms can be chosen to preserve a given sublist ratio exactly. Smoothing preserves the limiting ratio. Both variances can nevertheless be arbitrarily small.}%
+     {定理~\ref{thm:hetero} 中的严格提升是充分条件。平滑之前，可选取稀有大原子精确保留指定的子清单比值。平滑后保留的是比值的极限。两项方差本身都可能任意小。}
+
+\subsection{\pair{Relation to earlier work and organisation}%
+     {相关工作与论文结构}}\label{sec:prior}
+\pair{Wang \cite[Section 2.5, Open Problem 6]{W} asks for additional conditions under which mixable projections imply complete mixability. Shmalo \cite{S} constructs compact planar counterexamples for every $n\ge3$, including smooth and analytic variants, and raises the hyperplane question in higher dimensions. Embedding such a law in a larger space leaves an obstruction visible on a hyperplane containing the original plane. A separate planar construction \cite{IU} uses an atom at zero. We use its mass accounting in Theorem~\ref{thm:star}, with a different geometric argument to obtain a uniform gain on all planes.}%
+     {Wang \cite[第 2.5 节，公开问题 6]{W} 询问加入哪些条件后，投影可混合性能推出完全可混合性。Shmalo \cite{S} 对每个 $n\ge3$ 构造了平面上的紧支撑反例及其光滑和解析版本，并提出高维超平面问题。把平面例子嵌入更高维时，包含原平面的超平面仍会观察到原来的障碍。另一项平面构造 \cite{IU} 在原点加入原子。定理~\ref{thm:star} 沿用其中的质量计算，另用几何论证在所有平面上得到一致的增益。}
+
+\pair{V\'azquez Velasco \cite{VV} describes an example with $d=n$ based on a strictly $1$-stable law without finite first moment, as well as integrable planar examples. In the first construction scalar centres need not arise from a single vector. Here bounded support fixes a common centre for all projections. For positive results, Yin and Zhu \cite[Theorem 4.1]{YZ} treat elliptical vectors subject to a condition on the characteristic generator. The universal average constructions of Komisarski and Labuschagne \cite{Kom} would require an infinite first absolute moment whenever two distinct constant averages are attainable.}%
+     {V\'azquez Velasco \cite{VV} 给出一个 $d=n$ 的构造，使用无有限一阶矩的严格 $1$ 稳定分布，还给出了可积的平面例子。前一种构造中各标量中心未必来自同一向量。本文的有界支撑保证所有投影有共同的向量中心。正面结果方面，Yin 和 Zhu \cite[定理 4.1]{YZ} 研究了特征生成元满足特定条件的椭圆向量。Komisarski 和 Labuschagne \cite{Kom} 的通用平均值构造若能实现两个不同的常数平均值，则一阶绝对矩必为无穷。}
+
+\pair{The link between constant sums and variance minimisation is classical \cite{RU,WW}. In risk aggregation under dependence uncertainty \cite{BJW}, Koike et al.\ \cite[Section 4]{KLW} consider uncertain subsets of scalar risks. Here every portfolio uses the same aggregate vector. The quadratic representation connects product transport distances to mixability \cite{Martin} with optimisation over metrics \cite{PC}. Our construction reduces a multi-marginal problem to transport with a trimming constraint \cite{trim}. The reverse inequality for arbitrary couplings is what makes this reduction exact.}%
+     {常数和与方差最小化的联系已有经典研究 \cite{RU,WW}。在相依关系不确定的风险加总问题中 \cite{BJW}，Koike 等 \cite[第 4 节]{KLW} 考察了标量风险子集的不确定性。本文所有组合使用同一个总损失向量。二次型表示把到可混合分布组的乘积传输距离 \cite{Martin} 与度量优化 \cite{PC} 联系起来。本文构造把多边缘问题化为带截尾约束的传输问题 \cite{trim}，其中对任意耦合成立的反向不等式确保化简精确。}
+
+\pair{Contact decompositions of ellipsoids \cite{Ball} and scalable frames \cite{KOP,Chen} describe the relevant rank-one geometry. The central issue here is which sharp matrix bounds can be realised by couplings. Section~\ref{sec:general} gives the test-size upper bounds. Section~\ref{sec:reduce} constructs the projection counterexamples. Section~\ref{sec:shorter} then realises the extremal ratios for a prescribed menu, including the case of different covariances. Together these arguments connect Theorems~\ref{thm:tests}--\ref{thm:star} to Theorems~\ref{thm:ratio}--\ref{thm:delete}.}%
+     {椭球接触点分解 \cite{Ball} 和可缩放标架 \cite{KOP,Chen} 描述了相应的秩一矩阵几何。这里的核心问题是，哪些尖锐的矩阵界能由耦合实现。第~\ref{sec:general} 节给出检验规模的上界，第~\ref{sec:reduce} 节构造投影反例，第~\ref{sec:shorter} 节再为给定清单实现极值比，包括指定不同协方差的情形。这条论证将定理~\ref{thm:tests}--\ref{thm:star} 与定理~\ref{thm:ratio}--\ref{thm:delete} 联系起来。}
+
+\pair{Section~\ref{sec:geometry} gives a dual geometric perspective on the same question. It fixes a member of the family $\mu_{c,R}$ and varies the directions in the menu. This identifies the local cost of a departure from isotropy. Section~\ref{sec:application} illustrates the bounds by finite certificates. The supplement contains three ancillary calculations.}%
+     {第~\ref{sec:geometry} 节从固定分布族的对偶几何视角考察同一问题。固定 $\mu_{c,R}$ 后改变清单中的方向，可以量化偏离各向同性所付出的局部代价。第~\ref{sec:application} 节以有限证书说明这些界。补充材料收录三项辅助计算。}

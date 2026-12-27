@@ -1,0 +1,965 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont{SimSun}[BoldFont={Microsoft YaHei Bold},ItalicFont={KaiTi}]%
+}{%
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont={FandolHei-Regular.otf},ItalicFont={FandolKai-Regular.otf}]%
+}
+\usepackage[hidelinks,unicode]{hyperref}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\newtheoremstyle{result}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\numberwithin{equation}{section}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus 0.5pt}
+\linespread{1.23}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{10pt plus 2pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}\LARGE\@title\par\end{center}}
+\makeatother
+\title{\bfseries 不等股数与保留原篮子情形下的组合回撤最坏时点门槛}
+\hypersetup{pdftitle={不等股数与保留原篮子情形下的组合回撤最坏时点门槛}}
+\linespread{1.18}
+\begin{document}
+\maketitle
+\begin{abstract}
+只知道各股的首、高、低、末价和原组合的最大回撤条件，能否判断事后选择持仓的价值？我们允许保留原篮子，或把任意一只股票自首行起全部改记为等额现金。对所有与摘要相容的同步报价路径，比较事前选定方案与看完路径后再选的最坏最大回撤。两值从多少个内部时点起必然相同？在任意正整数金额步长下，三股的最小统一门槛为 8，无论给出的是原回撤上限还是精确值。对 $n\ge3$，利用区间序合并回撤对并共用极值行，可得上界 $2n+3$。只给原回撤上限时，两层整数格构造表明对所有 $n\ge4$ 这一上界都是最小门槛。若要求原回撤恰好取给定值，四股仅需 $10$ 个内部时点，$n\ge6$ 时仍需 $2n+3$ 个。五股的精确口径门槛为 $12$ 或 $13$。
+\end{abstract}
+
+\noindent\textbf{关键词}\quad 组合最大回撤，首高低末摘要，最坏情形分析，区间序合并，整数格构造
+
+\noindent\textbf{MSC 2020}\quad 90C27, 06A07, 91G10
+
+\section{引言与模型设定}
+
+设三只股票的持仓金额在首末都为 10，期间各自最高为 12、最低为 8。只在首末之间记录两次，因此每列必须在这两行依次取到两个极值，先后次序未知。另知原组合的最大回撤恰为 $1/8$。这里的回撤按先高后低的相对跌幅计算，峰谷可以不相邻。
+
+首个内部时点有几只股票在高位？若分别为 0、1、2、3 只，原组合的最大回撤依次为 $1/5,1/15,1/8,1/3$。故只能有两只先高后低，原组合总值按 $30,32,28,30$ 变化。把两只先高的股票中的任一只改记为 10 的现金，余下两只的涨跌恰好抵消，组合不再回撤。若恰好换掉先低的那只，总值变成 $30,34,26,30$，最大回撤反而达到 $4/17$。
+
+看过整张报价表的人总能选到零回撤方案。只见摘要的人无法辨认哪只股票先低，无论事先决定换掉哪一只，都有一种相容的次序使它成为最差的选择。保留原篮子反而给出最小的最坏损失 $1/8$。这个差距衡量摘要遗漏的同步关系在最坏情况下值多少。事后选择只作比较基准，不假定可以回到首行成交。
+
+若允许更多内部时点，不同选择各自最不利的峰谷便可能出现在同一条路径上。此时即便看完整条路径再选，也避不开共同的损失下界。本文求保证这种现象发生的最小时点数。三只股票需要考虑的极端情形就已不同于上例。第 \ref{sec:three} 节给出的摘要中，每种选择单独只需四行就能达到各自最坏值，但要让所有选择同时达到共同门槛，至少需要八行。
+
+Proietti 的工作稿\cite{proietti}第 6.1 节用单个资产的高低价界定收盘回撤。关于分量摘要的研究\cite{ohlc}给出了固定持仓的回撤界和可达值。这里多了一个共同约束。每个备选的峰谷都要与原篮子的回撤条件相容，还必须与其余备选共享有限行数。我们先用区间序把分散的有序对排入同一条路径\cite{kt}，再利用不同持仓的金额档距，判断一行何时可以兼任多个极值。
+
+\subsection{记号与目标值}
+
+第 $i$ 列相对最低价的持仓金额增量取值于 $\{0,w_i,\ldots,W_i\}$，其中 $w_i$ 为正整数，$W_i$ 为其非负整数倍，$1\le i\le n$。例如，每手 100 股且报价单位为一分时，$w_i$ 即手数，金额以元计。允许重复和跳价，不指定高低点的时刻。记全低市值为 $b>0$，首末增量向量分别为 $o,c$。原篮子和第 $i$ 列自首行起全部改持现金的估值为
+\begin{equation}\label{eq:values}
+ A(x)=b+\sum_{i=1}^n x_i,\quad B_i(x)=A(x)-x_i+o_i,\quad O=A(o),\quad C=A(c).
+\end{equation}
+对具有 $m$ 个内部时点的路径 $X=(x^0,\ldots,x^{m+1})$，令
+\begin{equation}\label{eq:d}
+ D(V;X)=\max_{0\le p\le q\le m+1}\left(1-\frac{V(x^q)}{V(x^p)}\right).
+\end{equation}
+固定 $d\in[0,1)$。相容路径从 $o$ 到 $c$，各列都取到指定高低点，且在上限口径下满足 $D(A;X)\le d$，在精确口径下满足 $D(A;X)=d$。记相容路径集为 $\mathcal X_m$，估值集为 $\mathcal V=\{A,B_1,\ldots,B_n\}$。当 $\mathcal X_m\ne\varnothing$ 时定义先选和后选的最坏损失
+\begin{equation}\label{eq:fg}
+ F_m=\min_{V\in\mathcal V}\max_{X\in\mathcal X_m}D(V;X),\qquad
+ G_m=\max_{X\in\mathcal X_m}\min_{V\in\mathcal V}D(V;X).
+\end{equation}
+在所有有限相容路径上记 $a=\max_X D(A;X)$、$U_i=\max_X D(B_i;X)$。单行与有序对种类有限，故只要摘要相容，最大值都能取到。只给上限时可能 $a<d$。置
+\begin{equation}\label{eq:band}
+\begin{aligned}
+ r&=1-a,\quad \lambda=rO,\quad \mu=C/r,\quad \Delta=\mu-\lambda,\\
+ \theta&=\min\{a,U_1,\ldots,U_n\},\qquad I_i=W_i-o_i,\qquad J_i=W_i-c_i .
+\end{aligned}
+\end{equation}
+式 \eqref{eq:fg} 左侧允许每个估值各有一条最坏路径，右侧须用一条路径考验全部估值。引言的例子给出 $F_2=1/8$ 和 $G_2=0$。对任一固定选择，逐路径的最小损失都不超过该选择的损失。先对路径取最大，再对选择取最小，得 $G_m\le F_m$。去掉长度限制只会增大每个选择的最坏损失，故 $F_m\le\theta$。
+
+所以只需找一条至多有 $m$ 个内部时点的相容路径，使原篮子达到 $a$ 且每个 $B_i$ 至少达到 $\theta$。重复首行不会改变任何回撤或极值，补足长度后即有 $G_m=F_m=\theta$。备选之间可以有不同的最坏损失，构造只要求它们越过同一道门槛。
+
+\subsection{主要结果}
+
+对每种口径，统一门槛指使所有 $m\ge m_0$、所有该长度相容摘要均有 $F_m=G_m$ 的最小整数 $m_0$。表 \ref{tab:bounds} 中区间表示上下界，首末不计。
+\begin{table}[htbp]
+\centering
+\caption{任意正整数步长下的最小统一内部时点门槛}\label{tab:bounds}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+股票数 & 只给原回撤上限 & 要求精确原回撤 \\
+\midrule
+$n=3$ & $8$ & $8$ \\
+$n=4$ & $11$ & $10$ \\
+$n=5$ & $13$ & $[12,13]$ \\
+$n\ge6$ & $2n+3$ & $2n+3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+四股时，精确回撤条件比上限条件少需一个时点。这时每条路径都必须出现一对实现原回撤的峰谷。如果这对峰谷还能承担某个极值，或者使一个备选达标，就能省下一行。六股及以上时即使这一对峰谷被强制保留，仍可让两个不同的备选各自需要另外两行。
+
+第 \ref{sec:merge} 节建立合并引理和逐列行数界。第 \ref{sec:three} 节给出三股的精确门槛，第 \ref{sec:general} 节证明一般上界及节省一行的充分条件。第 \ref{sec:large} 节用两层整数格构造说明为何只给上限时四股及以上确实可能需要这一行。附录 \ref{app:exactfour} 与 \ref{app:exactn} 分别处理精确口径的四股上界和六股及以上的下界。
+
+\section{区间序合并与逐列行数}\label{sec:merge}
+
+先把原组合的全路径约束转成两行之间的限制。比较首行和任一行 $x$，得到 $A(x)\ge rO$。比较该行和末行，得到 $rA(x)\le C$。因此每条相容路径的所有行都落在金额带 $\lambda\le A(x)\le\mu$ 中。又因 $C\ge rO$，有 $\mu\ge O$。带内有序对 $x\to y$ 合法当且仅当 $rA(x)\le A(y)$。若还满足 $B_i(y)\le(1-\theta)B_i(x)$，就称为第 $i$ 列的达标对。
+
+把几个合法对依次首尾相接可能失败。后一对的谷值过低时，前一对的峰到这个谷会造成更深的回撤。下面的引理允许不同对的行相互穿插，避开这类跨对比较。
+
+\begin{lemma}[区间序合并]\label{lem:merge}
+任意有限组合法有序对及带内单行可以排成一条遵守原篮子回撤上界 $a$ 的路径，保持各指定对的顺序。不同对的内部时点分别计数，报价可重复。峰为首行、谷为末行时可直接使用固定端点。
+\end{lemma}
+\begin{proof}
+区间 $[rA(x),A(x)]$ 给出区间序。结论是 Kierstead 与 Trotter\cite{kt}引理 5.4 对互不相交的单点和二元组的特例。直接地，在内部时点间加入两类边。若 $A(u)<rA(v)$，则加 $u\to v$，另加各指定对 $x_i\to y_i$ 的顺序边。第一类关系传递且无环，第二类互不共用内部时点。若有环，缩并连续的第一类边后，两类必交替，故
+\[
+ rA(x_i)\le A(y_i)<rA(x_{i+1}).
+\]
+峰值沿环严格增加，矛盾。按拓扑序排列后，若先出现的 $v$ 与后出现的 $u$ 有 $A(u)<rA(v)$，就会违反第一类边 $u\to v$。这也排除了两个不同备选的峰谷交叉造成的超限。首末与每行相容，接回固定端点即得结论。
+\end{proof}
+
+合并时另放入各列所需的极值行及一组 $A(Y)=rA(X)$ 的原篮子取等对，即得到相容路径。以下始终为取等对预留两行。若 $\theta=0$，逐列各取一高一低即可。下设 $0<\theta\le a<1$，故 $0<r<1$ 且 $\Delta\ge aO>0$。若 $W_i=0$，则 $B_i=A$，该列可借用取等对。以下只计非常定列。
+
+对第 $i$ 列选一组达标对，峰为首行或谷为末行时该端点免费，其他端点各计一行。首末和该对中尚未出现的本列高低点各补一行。将这种逐列费用的最小值记为 $q_i$，称 $q_i=3$ 的列为三行列。
+
+这里按出现次数计费。同一报价可以复制到不同位置，但若希望少用一行，必须说明合并后指定对的先后要求仍能满足。
+
+\begin{lemma}[逐列费用与两种方案]\label{lem:fee}
+每列 $q_i\le3$。三行列至少有一种如下方案。补低点方案中，首末或达标谷已取到本列最高值，另补一个低点。补高点方案中，首末或达标峰已取到本列最低值，另补一个高点。
+\end{lemma}
+\begin{proof}
+若首末已含一个极值，结论成立。否则取达标对 $x\to y$。降低 $x_i$ 或提高 $y_i$ 不改变两端 $B_i$ 值且放宽合法条件。若能在带内将峰降至最低或谷升至最高，结论也成立。否则将峰的本列降至仍合法的最小档，记为 $x'$，必有
+\[
+ A(x')<\lambda+w_i,\qquad A(y)-y_i+W_i>\mu .
+\]
+任一带内本列最高行 $H$ 有 $B_i(H)=A(H)-I_i\le\mu-I_i<B_i(y)$。若它可接在 $x'$ 之后，即得补低点方案。否则因 $I_i\ge w_i$ 有
+\[
+ B_i(H)<rA(x')-I_i<r^2O+rw_i-I_i\le rO .
+\]
+首行到 $H$ 已达标，再补低点至多需两行。
+\end{proof}
+
+\begin{lemma}[三行列的必要条件]\label{lem:ineq}
+若 $q_i=3$，任一本列最高行 $H$ 与最低行 $L$ 满足
+\begin{equation}\label{eq:necessary}
+ A(H)>\lambda+I_i,\qquad rA(L)<C-c_i+a o_i,\qquad I_i<\Delta,\qquad w_i<\Delta .
+\end{equation}
+若可补低点，则
+\begin{equation}\label{eq:low}
+ A(L)>O,\qquad o_i>aO,\qquad 0<c_i<C-\lambda+a o_i\le\Delta .
+\end{equation}
+若可补高点，则
+\begin{equation}\label{eq:high}
+ A(H)<C,\qquad J_i>a\mu,\qquad w_i\le I_i<C-O,\qquad C>O .
+\end{equation}
+\end{lemma}
+\begin{proof}
+若 \eqref{eq:necessary} 前两式任一失效，首行到 $H$ 或 $L$ 到末行的回撤至少为 $a$，只需再补一行，矛盾。因 $A(H)\le\mu$，亦有 $I_i<\Delta$。
+
+在补低点方案中，峰的本列不能直接清零，否则两行足够，故峰的 $B_i$ 值小于 $\lambda+o_i$。若有 $A(L)\le O$，则 $B_i(L)\ge\lambda+o_i$ 且 $rA(L)\le\lambda$，可用 $L$ 代峰，矛盾。将首行本列清零必跌破 $\lambda$，故 $o_i>aO$。末行未低，结合 $rA(L)>\lambda$ 与 $C-\lambda+a o_i\le\Delta$ 得 \eqref{eq:low}。
+
+在补高点方案中，谷的本列不能直接升至最高，故任一最高行的 $B_i$ 值小于谷。总额至少 $C$ 的最高行可接在任一带内行之后，换谷后仅需两行，矛盾。因此末行改高必超过 $\mu$，即 $J_i>a\mu$。又有 $I_i<C-\lambda=r(\mu-O)$，所以首行改高仍在带内，必有 $O+I_i<C$。首行未高，得 \eqref{eq:high}。最后，若首行未高则 $w_i\le I_i<\Delta$，否则可补低点，由 $w_i\le c_i<\Delta$ 得证。
+\end{proof}
+
+\begin{proposition}[只能补高点的三行列]\label{prop:unique}
+对任意股数，只能补高点的三行列至多一列。
+\end{proposition}
+\begin{proof}
+若有两列 $i,k$，不妨令 $I_i\ge I_k\ge w_k$。若 $o_k\ge aO$，取 $t=\lceil aO/w_k\rceil w_k\le o_k$，则 $t<aO+w_k$。将首行的 $i$ 升至最高，$k$ 降去 $t$ 得行 $y$，满足
+\[
+ \lambda<A(y)=O+I_i-t<C,\qquad B_i(y)=O-t\le rO .
+\]
+从首行达标，只需另补低点，矛盾。若 $o_k<aO$，取 $x$ 为首行只将 $k$ 改高，$y$ 为首行将 $i$ 改高、$k$ 改低。由 \eqref{eq:high} 有
+\[
+ A(x)=O+I_k\le O+I_i<C,\qquad C>A(y)=O+I_i-o_k>r(O+I_k)\ge\lambda .
+\]
+而 $B_i$ 的跌额为 $W_k\ge J_k>a\mu\ge a(O+I_k)$。达标谷已含 $i$ 的最高值，故存在补低点方案，矛盾。
+\end{proof}
+
+\section{三股情形的精确统一门槛}\label{sec:three}
+
+\begin{theorem}\label{thm:three}
+当 $n=3$ 时，上限与精确两种口径的最小统一内部时点门槛均为 8。
+\end{theorem}
+
+\subsection{上界}
+
+\begin{proof}[定理 \ref{thm:three} 的上界]
+给原篮子取等对预留两行。若有恒定列，至多两列各需三行。若 $\sum_i q_i\le6$，直接合并也已足够。下设 $\sum_i q_i>6$。困难在于某列必须补极值时，另两列的行数预算已经用尽。以下用两条观察，寻找能给两列同时提供极值的行。
+
+第一，若一列固定在高点，另一列固定在低点，余列步长不超过 $\Delta$，则可拼成带内行。事实上，余列从最低走到最高时，起点至多为 $\mu$，终点至少为 $\lambda$，分别由高、低点相容性保证。每步不超过带宽，必落入带内。
+
+第二，若 $o_j>aO$，首行把第 $j$ 列清零即跌破 $\lambda$。将其余列依次直接升至最高，最终必回到 $\lambda$ 以上。首次跨回的列 $k\ne j$ 使总额小于 $\lambda+I_k$。若超过 $\mu$，任一带内第 $k$ 列最高行总额更小。故第 $k$ 列能从首行达标，$q_k\le2$。特别地，若另两列均为三行列，则 $o_j\le aO$。
+
+\textbf{情形一，有可补低点的三行列 $i$。} 在第 $i$ 列最低行中取总额最小者 $L$。由 $A(L)>O$，存在 $j\ne i$ 使 $L_j>o_j$，余列记为 $k$。将 $L_j$ 降一档必跌破 $\lambda$，故 $w_j>A(L)-\lambda>aO$。改将 $L_j$ 升至最高得行 $H$，于是
+\[
+ A(H)=A(L)+W_j-L_j<\lambda+I_j .
+\]
+若 $H$ 在带内，则 $j$ 从首行即达标。若 $A(H)>\mu$，则 $I_j>\Delta$，任一 $j$ 最高行均可从首行达标，且当 $w_k\le\Delta$ 时可拼出 $i$ 低、$j$ 高的共同行。上述两种共用情形中，若 $q_k\le2$，给 $i$ 的达标对两行、共同行一行、$j$ 低一行和 $k$ 两行，共六行。若 $q_k=3$，第二条观察给出 $o_j\le aO<w_j$，故 $o_j=0$，省去 $j$ 低，仍为六行。
+
+余下 $I_j>\Delta,\ w_k>\Delta$。由 \eqref{eq:necessary}，$q_j,q_k\le2$，故 $\sum_i q_i>6$ 迫使 $q_j=q_k=2$。任一 $j$ 最高行均能从首行达标。若 $o_j=0$，该行即满足第 $j$ 列的全部要求，与 $q_j=2$ 矛盾。于是 $o_j\ge w_j>aO$。
+
+此时 $o_k=W_k$ 不可能。否则取行 $Z$，令 $i,k$ 最高而 $j$ 最低。这是所有 $j$ 最低行中总额最大的一个。由于摘要相容，其中至少有一行在带内。再由 $I_i<\Delta$，得到
+\[
+ \lambda\le A(Z)=O+I_i-o_j<\lambda+I_i<\mu,\qquad B_i(Z)=O-o_j<rO .
+\]
+故首行到 $Z$ 已使 $B_i$ 达标，并给出 $i$ 的最高值，只需另补一个低点。这与 $q_i=3$ 矛盾。
+
+因此 $o_k<W_k$，有 $I_k\ge w_k>\Delta$。借 $w_i<\Delta$ 拼出 $k$ 高、$j$ 低的一行，再补 $j$ 高和 $k$ 低。两列都从首行达标，连同 $i$ 的三行恰用六行。
+
+\textbf{情形二，所有三行列都只能补高点。} 由命题 \ref{prop:unique} 恰有一列 $i$。取其最高行中总额最大者 $H$，记 $h=A(H)$，$D=\mu-h$。由 \eqref{eq:high}，有 $O+I_i\le h<C$，$D>a\mu$。必有 $j\ne i$ 使 $c_j>H_j$，余列记为 $k$。由最大性 $w_j>D$。
+
+若 $c_j\ge o_j$，将 $H_j$ 清零得 $Z$。若 $A(Z)\ge\lambda$，则 $Z$ 到末行已使 $B_j$ 达标，因为
+\[
+ c_j-a o_j\ge r c_j\ge r(H_j+w_j)>r(H_j+D)=C-rA(Z).
+\]
+若 $A(Z)<\lambda$，由 $H_j>h-\lambda$ 和 $w_j>\mu-h$ 得 $c_j\ge H_j+w_j>\Delta$。任一 $j$ 最低行 $L$ 均有 $C-rA(L)\le r\Delta<r c_j\le c_j-a o_j$，故从该行到末行达标。若 $w_k\le\Delta$，可拼出 $i$ 高、$j$ 低的一行。若 $o_k=W_k$，直接取总额为 $b+W_i+W_k=O+I_i-o_j<C$ 的行，它在 $j$ 最低时总额最大，因而不低于 $\lambda$。一旦共用，$i$ 的对、共同行、$j$ 高及 $k$ 的两行合计六行。
+
+剩下 $A(Z)<\lambda,\ w_k>\Delta,\ o_k<W_k$。此时 $I_k>\Delta$，任一 $k$ 最高行从首行达标。借 $w_i<\Delta$ 拼出 $k$ 高、$j$ 低的一行。该行一方面作为 $B_k$ 从首行算起的谷，另一方面作为 $B_j$ 到末行为止的峰。再补 $j$ 高与 $k$ 低，连同 $i$ 的三行也只需六行。
+
+若 $c_j<o_j$，则由 $C>O+I_i$ 得
+\[
+ c_k-o_k=C-O+o_i-c_i+o_j-c_j>J_i+(o_j-c_j)\ge w_i+w_j .
+\]
+末步因两项都是对应步长的正整数倍。故 $I_k>\max(w_i,w_j)$，且 $o_j\ge2w_j>aO$。令 $k$ 最高、其余全低，则 $b+W_k=O+I_k-o_i-o_j<\lambda+I_k$，且不超过 $\mu$。若起点低于 $\lambda$，只逐档提高 $i$。因 $j$ 最低相容，终点不低于 $\lambda$，且 $w_i<\min(\Delta,I_k)$。首次跨回即得从首行达标的 $k$ 最高行。
+
+若 $w_j\le\Delta$ 或 $o_j=W_j$，照前一分支取 $i$ 高、$k$ 低的一行，另加 $i$ 的对、$k$ 高及 $j$ 的两行。否则 $w_j>\Delta,\ o_j<W_j$，任一 $j$ 最高行从首行达标。借 $w_i<\Delta$ 拼出 $j$ 高、$k$ 低的一行，再补 $j$ 低、$k$ 高及 $i$ 的三行。两种计数均为六行。
+
+各情形中，共用行至多进入一个两端均为内部行的指定对。以首行作峰或以末行作谷的其他要求只涉及固定端点，不会在内部行之间增添顺序边。把原篮子取等对作为独立一对，按引理 \ref{lem:merge} 合并即可。
+\end{proof}
+
+\subsection{七行不足}
+
+\begin{proof}[定理 \ref{thm:three} 的下界]
+三列最低价均为 2.00 元，分别持 100、100、200 股，最高价为 2.20、2.20、2.10 元，首末均为 2.12、2.12、2.06 元。于是
+\[
+ b=800,\quad w=(1,1,2),\quad W=(20,20,20),\quad o=c=(12,12,12),\qquad d=39/839 .
+\]
+原篮子在 800 到 860 之间，净跌 40 或更多即超限，达到 $d$ 必从 839 跌至 800。各 $B_i$ 在 812 到 852 之间，达标必从 852 跌至 812，否则至多为 $39/851<d$。因此其余两列从全高到全低，本列谷额至少比峰额大一。三个峰各恰有两列最高，三个谷各恰有两列最低，六行互异。峰总额至少为 840，谷总额在 801 到 820 之间。它们均不能兼作原篮子取等对，八项也都不能借用固定首末。
+
+按时间排列以下八行，第一对使原篮子取等，其后三对分别对应三个备选。
+\begin{equation}\label{eq:eight}
+\begin{aligned}
+ &(19,0,20),\ (0,0,0),\qquad (0,20,20),\ (20,0,0),\\
+ &(20,0,20),\ (0,20,0),\qquad (20,20,0),\ (0,0,20).
+\end{aligned}
+\end{equation}
+第一对与其余任一对已覆盖全部高低点，重复首行可延长到七行。因此 $F_7=d$，但八项互斥给出 $G_7<d$。
+
+精确口径下至少漏掉一个备选的完整峰谷，故 $G_7\le39/851$。从 \eqref{eq:eight} 删去第二列对应的两行，补一行重复首行，原取等对恰使第二个备选从 851 跌至 812，故等号成立。只给上限时，若原篮子未取等，跌 39 的峰至少为 840，跌得更少则至多 $38/838<39/840$。若取等，仍漏一组备选。删去第一对，把第一列对应的谷改为 $(1,0,0)$，重复首行补长，三组备选仍达标，原篮子从 840 跌至 801，故此时 $G_7=39/840$。
+\end{proof}
+
+\section{一般上界与节省一行的充分条件}\label{sec:general}
+
+股数增加以后，逐列寻找共用行容易重复计算同一极值。我们将所有还缺低点的列并在一起处理，再处理至多一列只能补高点的情形。
+
+仍为原篮子取等对 $X\to Y$ 预留两行。若 $W_i=o_i=w_i$，则 $Y_i$ 只能为零或 $W_i$。前者已给出最低点，另需至多两行。后者满足 $Y_i\ge rX_i+a o_i$，于是 $B_i(Y)\le rB_i(X)$，只需补一个低点。移去这些列后，令 $S$ 为可补低点的三行列集合。其余的三行列至多一列。
+
+\begin{lemma}[共同最低行]\label{lem:common}
+若 $S\ne\varnothing$，对 $i\in S$ 取本列最低行中总额最小者 $L_i$，记 $m_i=A(L_i)$。选 $k\in S$ 使 $m_k$ 最大，则对一切 $i\in S$ 有 $L_{k,i}=0$。
+\end{lemma}
+\begin{proof}
+先证不同 $i,j\in S$ 必有 $I_i<w_j$。否则将首行的 $i$ 升至最高，$j$ 降去 $t=\lceil aO/w_j\rceil w_j\le o_j$。由 $t<aO+w_j$ 得
+\[
+ \lambda<O+I_i-t\le\lambda+I_i<\mu,\qquad B_i(y)=O-t\le rO ,
+\]
+其中 $y$ 为新行。这与 $q_i=3$ 矛盾。特别地，$S$ 中至多一列首行未高，否则两列各自的步长都严格小于对方。
+
+其次，若 $i\in S$ 首行已高且 $w_i>aO$，则 $rm_i>O$。单档列已移去，所以 $o_i=W_i\ge2w_i>2aO$。因 $o_i<O$，有 $r>1/2$ 和 $o_i>aO/r$。若 $rm_i\le O$，在 $L_i$ 后接一份首行副本合法，且 $rB_i(L_i)=r(m_i+o_i)>O$，两行已够，矛盾。
+
+反设存在 $i\in S$ 使 $L_{k,i}>0$，必有 $i\ne k$。降一档会违反最小性，故 $w_i>m_k-\lambda\ge m_i-\lambda>aO$。若 $o_i=W_i$，由第二步 $rm_i>O$。将 $L_i$ 排在 $L_k$ 前合法，且 $B_i$ 的跌额满足
+\[
+ m_i-m_k+L_{k,i}>m_i-\lambda>a(m_i+o_i),
+\]
+最后一步用 $rm_i>O\ge\lambda+a o_i$。两行已含低点而首行已高，矛盾。若 $o_i<W_i$，则第一步给出 $o_k=W_k$ 且 $w_k>I_i\ge w_i>aO$。因此 $rm_k>O$，由 \eqref{eq:necessary} 得
+\[
+ I_i<w_k\le c_k<C-rm_k+a o_k<C-O+a o_k\le\mu-O .
+\]
+首行只把 $i$ 改高所得行 $H$ 因而合法。又 $o_i\ge w_i>m_k-\lambda>O/r-\lambda>aO/r$，故 $rB_i(L_i)>O=B_i(H)$。若 $rm_i\le O+I_i$，则 $L_i\to H$ 已在两行内完备。否则 $m_i-\lambda>I_i\ge w_i$，同样矛盾。
+\end{proof}
+
+\begin{lemma}[两类并存]\label{lem:both}
+若 $S\ne\varnothing$ 且另有只能补高点的三行列 $i$，每列预留两行后再加一行即可完成这两类列的要求。
+\end{lemma}
+\begin{proof}
+引理 \ref{lem:common} 第一步只用 $i$ 是三行列和 $j\in S$，故仍有 $I_i<w_j$。从公共低点 $L_k$ 只升第 $i$ 列。若能升到最高而不超 $\mu$，即得共用行。否则记最后一个合法档为 $Z$，则 $A(Z)>\mu-w_i$ 且 $Z_j=0$ 对一切 $j\in S$ 成立。由 \eqref{eq:necessary}，
+\[
+ w_j\le c_j<C-rA(Z)+a o_j<r w_i+a o_j<I_i+aO .
+\]
+若 $w_j\ge aO$，将首行的 $i$ 改高、$j$ 降一档可行。总额 $O+I_i-w_j$ 在 $\lambda$ 与 $O$ 之间，$B_i$ 降至 $O-w_j\le rO$，矛盾。故
+\[
+ w_i\le I_i<w_j<aO\le a\mu=\mu-C\qquad(j\in S).
+\]
+取 $i$ 的补高点方案 $x\to y$。将 $y_i$ 改为 $W_i$ 后必超 $\mu$，否则可只用两行。保持 $i$ 最高，依次把 $S$ 各列逐档清零。若首次回到 $\mu$ 以内，因步长小于 $\mu-C$，会产生一个总额大于 $C$ 的带内 $i$ 最高行，违反 \eqref{eq:high}。所以始终超出 $\mu$。随后只逐档降低 $i$，降至原 $y_i$ 时总额至多为 $A(y)$，故必有首次回到带内的行 $y'$。同理有
+\[
+ rA(x)\le C<A(y')\le\mu,\qquad B_i(y')=B_i(y)-\sum_{j\in S}y_j\le B_i(y).
+\]
+故 $x\to y'$ 合法且达标，谷含 $S$ 全部所缺低点。另补 $i$ 的最高行即够。超出金额带的中间向量不放入路径。
+\end{proof}
+
+\begin{theorem}[一般上界]\label{thm:general}
+对任意 $n\ge3$，两种口径均有 $F_m=G_m=\theta$ 对一切 $m\ge2n+3$ 成立。
+\end{theorem}
+\begin{proof}
+设有 $n'$ 个非常定列，每列预留两行。命题 \ref{prop:unique} 表明，只能补高点的三行列至多一列。若只缺低点，引理 \ref{lem:common} 用一行补齐。若只缺一个高点，直接补一行。两类并存时用引理 \ref{lem:both}，同样只多一行。另加原篮子取等对两行，合计至多 $2n'+3\le2n+3$ 行，按引理 \ref{lem:merge} 合并即得结论。
+\end{proof}
+
+\begin{proposition}[节省一行与精确口径限制]\label{prop:save}
+若不存在不同下标 $j,\ell$ 满足
+\begin{equation}\label{eq:gap}
+ I_j>\Delta,\qquad w_\ell>\Delta,\qquad W_\ell>0 ,
+\end{equation}
+则两种口径均只需 $2n+2$ 行。特别地，所有步长不超过 $\Delta$ 或所有 $I_j\le\Delta$ 时结论成立。另在精确口径下，若除至多一列外，其余每列均满足 $I_i\ge\Delta$ 或 $c_i-a o_i\ge r\Delta$，则任意相容长度都有 $F_m=G_m$。
+\end{proposition}
+\begin{proof}
+先证第一个断言。若有恒定列，上一定理的计数已经省下两行。以下设各列均非常定。先看只能补高点的三行列 $i$ 如何与第 $j$ 列的低点共用一行。若所有 $I_\ell\le\Delta$，从首行升 $i$ 至最高、降 $j$ 至最低开始，总额 $O+I_i-o_j<C$。再将其余列从首值逐档升至最高，终点不低于 $\lambda$，每个实际增量至多为 $\Delta$，可得带内行。若 $I_j>\Delta$，则由假设其他活动步长均不超过 $\Delta$。从其余列全低出发，起点至多为 $\mu$，同样可行。
+
+若 $S\ne\varnothing$，公共最低行 $L_k$ 有 $m_k>O$，故存在 $j$ 使 $L_{k,j}>o_j$，且由最小性 $w_j>m_k-\lambda$。将此列改高，所得总额
+\[
+ m_k+W_j-L_{k,j}<\lambda+I_j .
+\]
+若合法，首行到该行已使 $B_j$ 达标，且补齐 $S$ 的所有低点。若超过 $\mu$，则 $I_j>\Delta$，任一 $j$ 最高行都可从首行达标。固定 $j$ 最高与 $S$ 全低，其余列从全低逐档升至全高。起点不超过 $\mu$，终点至少为 $m_k$，步长不超过 $\Delta$，仍能取到所需行。
+
+于是 $j$ 只需另补最低，且 $q_j\le2$。若另有只能补高点的列 $i$，就按开头的拼法把 $i$ 高与 $j$ 低合用。唯一未覆盖的情形是 $I_j\le\Delta$ 而另有 $I_p>\Delta$。此时 $p$ 从首行到任一最高行即达标，改让 $p$ 低与 $i$ 高合用。各列仍在两行预算内。
+
+若 $S=\varnothing$，只需处理唯一的补高列 $i$。若有 $I_j>\Delta$，沿用上法。以下所有 $I_j\le\Delta$。若有 $j\ne i$ 满足 $o_j>aO$，首行清零 $j$ 后低于 $\lambda$，再将其余列依次升到最高。首次跨回 $\lambda$ 的列 $p$ 使总额小于 $\lambda+I_p\le\mu$，故从首行达标，$q_p\le2$ 且 $p\ne i$。将 $p$ 低与 $i$ 高合用即可。
+
+最后，若所有 $j\ne i$ 都有 $o_j\le aO$，取 $i$ 最高行中总额最大者 $H$，记 $h=A(H)<C$。存在 $j\ne i$ 使 $c_j>H_j$，故 $w_j>\mu-h>a\mu\ge aO$，从而 $o_j=0$。又因 $c_j-rH_j\ge w_j>C-rh$，$H$ 到末行已使 $B_j$ 达标。再给 $j$ 一个最高行即可。加上原取等对共至多 $2n+2$ 行。
+
+对第二个断言，若 $I_i\ge\Delta$，任一最高行 $H$ 均有 $B_i(H)\le\mu-I_i\le\lambda$，从首行已达标。若 $c_i-a o_i\ge r\Delta$，任一最低行 $L$ 均有 $rA(L)\ge r\lambda=C-r\Delta\ge C-c_i+a o_i$，到末行已达标。两种保证都对每一条相容路径有效。精确口径下原篮子回撤恒为 $a$，故对唯一剩余备选取其在该长度下的单独最坏路径即可。若没有剩余备选，任一相容路径均可。
+\end{proof}
+
+\begin{proposition}[两种口径的共同下界]\label{prop:uniformlower}
+对任意 $n\ge3$，两种口径的统一门槛均不低于 $2n+2$。
+\end{proposition}
+\begin{proof}
+令 $w_1=1$，其余 $w_i=2$，各列 $W_i=4$，$o_i=c_i=2$。取 $b=1000(2n-1)$，$L=4(n-1)$，$d=(L-1)/(b+L-1)$。因 $b>4(L-1)$，原篮子净跌 $L$ 或更多时回撤至少为 $L/(b+L+4)>d$。故取等只能由增量总额 $L-1$ 跌至零。各 $B_i$ 达标必须使其他列从全高到全低，否则至多为 $(L-1)/(b+2+L-1)<d$。此时本列谷额比峰额至少大一。
+
+因此各峰恰有一个坐标未高，各谷恰有一个坐标未低。因 $n\ge3$，这 $2n$ 行互异，其总增量分别至少为 $L$ 或介于 1 与 4，均不能兼任取等对。固定首末均为严格内点且 $2n<L-1$。另取
+\[
+ (3,0,4,\ldots,4)\ \longrightarrow\ (0,\ldots,0)
+\]
+作取等对，随后依次为每列取本列从零到四、其余从四到零的两行。原回撤恰为 $d$，各备选回撤至少为 $L/(b+2+L)>d$。取等对与任意一对即可覆盖全部极值，故 $F_{2n+1}=d$，而互斥计数给出 $G_{2n+1}<d$。
+\end{proof}
+
+对四股，附录 \ref{app:exactfour} 的定理 \ref{thm:exactfour} 在精确口径下把上界降到共同下界 $10$。对 $n\ge6$，附录 \ref{app:exactn} 的定理 \ref{thm:exactn} 给出保留取等对的不同短路径，在精确口径下达到一般上界 $2n+3$。同一摘要也给出上限口径的下界。事实上，若只给上限时能让全部估值达到 $d$，原篮子也必恰好达到 $d$，于是这条路径已经满足精确条件。下面先给出仅使用上限的直接构造。
+
+\section{四股及以上的上限口径下界}\label{sec:large}
+
+\begin{theorem}\label{thm:lower}
+对每个 $n\ge4$，存在正整数报价与正整数手数的相容摘要，使上限口径下
+\begin{equation}\label{eq:separation}
+ F_{2n+2}>G_{2n+2},\qquad F_{2n+3}=G_{2n+3}.
+\end{equation}
+因此该口径的统一门槛恰为 $2n+3$。
+\end{theorem}
+
+共同下界中，每个备选都需要两行。要让两行之外再多出一个必须单列的极值，可以把报价分成两层。下层承担大列的全部高低点和小列备选的峰谷。上层容纳小列最低点及原篮子取等对。这三项必须落在不同的行，且上层一旦出现，便不能再回到下层。
+
+四股和五股可以直接用有限枚举验证。四股例允许上层有多个大列报价向量，通过奇偶性排除共用，五股例则把上层限制在一个向量。六股及以上用整数格同时控制大列的极值。各构造都利用先选时不同选择可用不同路径这一点，分别省去原篮子取等对或小列备选的达标对。
+
+\subsection{四股的十一行证书}\label{sec:fourcap}
+
+四股时，上层可以容纳多个不同的报价。只要第四列改持现金后在上层的总额极差足够小，它的达标峰谷就只能放在下层。再让上层的总额在第四列最低时全部取偶数偏移，而原篮子取等要用两个奇数偏移，便能将这三行分开。
+
+以每股 5.00 元为基准，用分表示报价偏移。前三列偏移为整数向量 $q$，第四列偏移为整数 $x$。取
+\[
+\begin{aligned}
+ &|q_1|\le22,\quad |q_2|\le27,\quad |q_3|\le25,\quad 0\le x\le40,\\
+ &w=(11476,10930,12460,1),\quad T=500\sum_{j=1}^4w_j=17\,433\,500,\\
+ &v(q)=\sum_{j=1}^3w_jq_j,\quad q^*=(15,-26,9),\qquad d=\frac{20}{T+121}.
+\end{aligned}
+\]
+首行为 $(0,0,0,40)$，末行为 $(q^*,2)$。于是 $A=T+v(q)+x$，$B_4=T+v(q)+40$。由 $v(q^*)=100$，首末总额分别为 $T+40$ 和 $T+102$。用上限 $d$ 与首末比较，再取整，得到
+\[
+ 21\le A-T\le122,\qquad -19\le v(q)\le122 .
+\]
+
+只需按 $q_1$ 的 45 个取值分类，就能列出全部可用的 $q$。令 $z=105q_1+100q_2+114q_3$。由 $10v=1093z-5q_1-2q_3$ 和 $|5q_1+2q_3|\le160$，得 $z\in\{0,1\}$，其奇偶性由 $q_1$ 决定。置 $t=(z-105q_1)/2$，由 $50q_2+57q_3=t$ 及 $7(-7)\equiv1\pmod{50}$ 得
+\[
+ q_3\equiv-7t\pmod {50},\qquad q_2=(t-57q_3)/50 .
+\]
+逐一保留范围内的解。下层 $z=0$ 有 21 个向量，$v$ 依次取 $-10,-8,\ldots,10$，重数为 $(1,2,2,2,2,3,2,2,2,2,1)$。上层 $z=1$ 有 17 个向量，$v$ 依次取 $100,102,\ldots,118$，重数为 $(1,1,2,2,2,2,2,2,2,1)$。使 $q_1,q_2,q_3$ 和下层 $v$ 分别达到最大值的向量各自唯一，按此顺序为
+\[
+ (22,-6,-15),\quad (-4,27,-20),\quad (-10,-18,25),\quad p=(-20,21,0).
+\]
+对应最小值由各自的相反向量唯一取得。这八个向量互异，且都在下层。
+
+下层 $A-T\le50$，上层 $A-T\ge100$，从上层返回下层必超限。由于 $19/(T+21)<d<21/(T+122)$，原篮子取等只能从 $T+121$ 跌至 $T+101$。两行均在上层，且 $v$ 为偶数，故 $x$ 均不为零。第四列最低点 $x=0$ 也只能在上层。三行互异，不能用首末代替。
+
+$B_4$ 在上层至多跌 18，下层至多跌 20。要达到 $d$，它必须在下层从 $p$ 跌至 $-p$。这两行和前三列的六个极值共占八个内部时点。加上上层三行，同时达标至少需要十一行。
+
+反之，先任意排列前三列的六个极值向量，再排 $p,-p$，这八行均取 $x=30-v(q)$。随后固定 $q=q^*$，依次取 $x=0,21,1$，再接末行。下层八行的总额恒为 $T+30$，原篮子恰取等，$B_4$ 的回撤为 $20/(T+50)>d$。前三列从首行到各自最高行也都达标，因为该行的 $B_j=T+30-w_jq_j$。删去 $p,-p$ 或删去上层的 $x=21,1$，分别保留原篮子或全部备选达标的九行路径。重复首行补长，故 $F_{10}=d$。
+
+十行时若 $B_4$ 未跌足 20，回撤至多为 $19/(T+30)$。若跌足 20，下层已占八行，另需一行给 $x=0$，原篮子不能取等。若原篮子仍跌 20，峰至少为 $T+122$，跌得更少时回撤至多为 $19/(T+21)$。这两个以 19 为分子的界均小于 $20/(T+122)$。将十一行构造中的 $x=21,1$ 两行换成 $(q^*,22)$ 一行，以固定末行为谷，即达到前述上界。因此
+\[
+ G_{10}=\frac{20}{T+122}<\frac{20}{T+121}=F_{10}.
+\]
+由定理 \ref{thm:general}，四股只给上限时的统一门槛恰为 11。
+
+\subsection{五股十三行证书}\label{sec:five}
+
+表 \ref{tab:five} 以相对 5.00 元的偏移表示报价，单位为分。一行记为 $(q,x)$，其中 $q$ 为前四列偏移。取
+\[
+ T=500\sum_{i=1}^5 w_i=1\,254\,250\,000,\qquad
+ v(q)=\sum_{i=1}^4 w_iq_i,\qquad d=\frac{14}{T+65}.
+\]
+\begin{table}[htbp]
+\centering
+\caption{五股合成摘要。价格栏为相对基准价的分值偏移}\label{tab:five}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+列 & 手数 & 首 & 低 & 高 & 末 \\
+\midrule
+1 & 296\,912 & 0 & $-36$ & 36 & $-35$ \\
+2 & 507\,401 & 0 & $-33$ & 33 & 32 \\
+3 & 1\,108\,625 & 0 & $-24$ & 24 & $-23$ \\
+4 & 595\,561 & 0 & $-34$ & 34 & 33 \\
+5 & 1 & 22 & 0 & 22 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+原篮子 $A=T+v(q)+x$，第五列备选 $B_5=T+v(q)+22$。首值 $T+22$、末值 $T+52$ 与上限 $d$ 要求 $9\le A-T\le66$，因此 $-13\le v(q)\le66$。记前三列贡献为 $y$。逐一取前三列的 $73\cdot67\cdot49=239659$ 个组合，第四列只须检查
+\[
+ [-34,34]\cap
+ \left[\left\lceil\frac{-13-y}{595561}\right\rceil,
+       \left\lfloor\frac{66-y}{595561}\right\rfloor\right].
+\]
+区间至多含一个整数。此处用有限整数枚举，得到 32 种 $q$ 与 451 种完整行。下层有 31 种 $q$，$-7\le v\le7$，$9-v\le x\le22$，故 $9\le A-T\le29$。上层只有 $q^*=(-35,32,-23,33)$，$v=50$，$0\le x\le16$，故 $50\le A-T\le66$。上层回下层至少跌 21，超过上限，故只能向上换层。表 \ref{tab:owners} 给出极值的唯一向量，最低值取反。
+
+\begin{table}[htbp]
+\centering
+\caption{下层的极值及各自唯一的前四列向量}\label{tab:owners}
+\begin{tabular}{@{}lcr@{}}
+\toprule
+达到最高的量 & $q$ & $v(q)$ \\
+\midrule
+$q_1$ & $(36,30,-18,-10)$ & $2$ \\
+$q_2$ & $(21,33,-3,-33)$ & $-3$ \\
+$q_3$ & $(-33,-12,24,-18)$ & $-6$ \\
+$q_4$ & $(8,-14,-14,34)$ & $6$ \\
+$v$ & $(26,1,-23,29)$ & $7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+前四列的高低共占八行，第五列低点只能是 $(q^*,0)$。又因 $14$ 与 $T+65$ 互素，$A$ 取等必须由 $T+65$ 跌至 $T+51$，即 $(q^*,15)\to(q^*,1)$。备选 $B_5$ 在上层恒定，且不能先上后下。因 $13/(T+15)<d$，它达标只能在下层由 $v=7$ 跌至 $-7$。上述十三项占用互异的内部行。
+
+在下层取 $x=15-v$ 使总额恒为 $T+15$，按列先低后高排入八个极值，再接 $v=7,-7$。随后上层依次取 $x=0,15,1$，接固定末行。大列 $i$ 先低后高时，$B_i$ 净跌两倍的该列半宽金额，回撤超过 $d$。第五列备选回撤为 $14/(T+29)>d$，原篮子恰取等。删去 $v=7,-7$ 或改删上层 $x=15,1$ 分别给出两条十一行路径，故上限口径下 $F_{11}=F_{12}=d$，并由互斥性得到 \eqref{eq:separation}。
+
+这份摘要还可求出表 \ref{tab:fivescores} 的精确值。仅有十一行时，若原篮子跌 14，峰至少为 $T+65$，在九个强制极值之外需再占一行，装不下 $v=7,-7$ 两行。因此 $A,B_5$ 至少一个跌额不超过 13，二者谷均不低于 $T+9$，较小回撤至多 $13/(T+22)$。从只删上层取等对的路径出发，把首个内部行改为 $x=9-v$ 即达。十二行时若 $A$ 取等，$B_5$ 至多跌 13。若 $A$ 不取等，跌 14 必从 $T+66$ 出发，故 $14/(T+66)$ 为上界。把取等对换为上层单行 $x=16$，由末行充当谷即达。
+
+\begin{table}[htbp]
+\centering
+\caption{五股证书在两种回撤口径下的最坏损失}\label{tab:fivescores}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+内部行数 & 上限 $F_m$ & 上限 $G_m$ & 精确值 $F_m=G_m$ \\
+\midrule
+$11$ & $d$ & $13/(T+22)$ & $12/(T+28)$ \\
+$12$ & $d$ & $14/(T+66)$ & $13/(T+28)$ \\
+$\ge13$ & $d$ & $d$ & $d$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+要求精确回撤时，取等对成为强制行。十一行时下层仅有大列极值和首行，$v$ 在 $[-6,6]$ 内，$B_5$ 至多跌 $12/(T+28)$。十二行最多增补一个极端值，跌 13 的峰至少为 $T+28$。分别删去 $v=7,-7$ 或只删 $v=7$ 即达到两界。由于这已是 $B_5$ 单独能达到的最大值，先选和后选同值。
+
+\subsection{六股及以上的两层构造}
+
+先描述需要实现的报价结构。前 $n-1$ 列为大列，最后一列为一手的小列，金额增量为 $x\in\{0,\ldots,4s\}$。这里 $s\ge6$ 为整数金额参数，令 $D=20s$，$T$ 为充分大的正整数。取
+\begin{equation}\label{eq:layers}
+ O=T+4s,\qquad C=T+D+2,\qquad d=\frac{2s}{T+D+2s+1}.
+\end{equation}
+暂以 $1-d$ 计算带界，稍后给出取等路径。由 \eqref{eq:layers} 有
+\[
+ T+2s<(1-d)O<T+2s+1,\qquad
+ \frac C{1-d}=T+D+2s+2+\frac{2s}{T+D+1}.
+\]
+所需下层由整数向量 $t$ 参数化，$A=T+u\cdot t+x$。线性函数 $u\cdot t$ 只在 $\pm p$ 分别取极值 $\pm s$。每个大列各有一对专属参数 $\pm v$ 唯一实现其高低。各对互异且与 $\pm p$ 不重合。上层仅一个参数 $t=\beta$，大列均未取极值，$A=T+D+x$。首行取 $(0,4s)$，末行取 $(\beta,2)$。上述带界使下层必有 $x>0$，上层允许 $x=0,\ldots,2s+2$。由于 $(1-d)(T+D)>T+5s$，上层不能回到下层。
+
+原篮子跌 $2s-1$ 或更少达不到 $d$，跌 $2s+1$ 或更多则超限，因为
+\[
+ \frac{2s-1}{T}<d<\frac{2s+1}{T+D+2s+2}.
+\]
+取等只能在上层从 $x=2s+1$ 跌至 $x=1$。小列备选 $B=A-x+4s$ 在上层恒定，在下层为 $T+4s+u\cdot t$，达标必须从 $p$ 到 $-p$。再计大列高低和小列低点 $(\beta,0)$，互异内部行至少有
+\[
+ 2(n-1)+2+2+1=2n+3
+\]
+行。反之，在下层对每列先低后高排入所有大列极值，再接 $p,-p$。每行选 $x=3s-u\cdot t$ 使总额为 $T+3s$。若大列半宽金额为 $h\ge s$，相应备选的回撤至少为 $2h/(T+3s+h)>d$，小列备选达到 $2s/(T+5s)>d$。再在上层依次放 $x=0,2s+1,1$ 并接末行。首行到下层只跌 $s$，原篮子在上层取等。
+
+分别删去 $p,-p$ 或上层取等对，得到两条 $2n+1$ 行路径。前者保留原篮子取等，后者保留所有备选达标。重复首行可知 $F_{2n+2}=d$，而互斥计数与有限性给出 $G_{2n+2}<d$。由于后一条短路径省去了原取等对，这个下界不能直接迁移到精确口径。
+
+\subsection{大列的线性函数与整数实现}\label{sec:lattice}
+
+现在要使上面的两层结构恰好包含全部带内报价。先在低维整数参数上为各极值指定不同的唯一最大点，再将这些线性函数转成报价偏移。关键是排除其他整数报价。整数左逆保证落在指定实子空间内的整数报价具有整数参数，而正手数向量使子空间外的报价总额远离金额带。
+
+先设 $n\ge8$。取偶数 $s\ge6$ 使 $n=s+2$ 或 $s+3$，格点维数 $k=s$，$\beta=\mathbf1$。要求 $t\in\mathbb Z^k$ 且 $z=\sum_jt_j/s$ 是整数。取自由坐标 $y=(t_1,\ldots,t_{k-1},z)$，则 $t_k=sz-\sum_{j<k}t_j$。在 $|t_j|\le1$ 中，只可能是坐标和为零的下层、$t=\mathbf1$ 或 $t=-\mathbf1$。
+
+从 $\binom{s}{s/2}/2\ge s+3$ 对平衡符号向量中留出 $\pm u,\pm\sigma$，取 $p=u$。余下为前 $s$ 列各配不同的一对 $\pm v_i$，取方向使 $v_{i,i}=\sigma_i$。若 $n=s+3$ 则再配一对 $\pm v_*$。对数在 $s=6$ 时为 10，每增两维至少翻倍。取 $Q=20s$，定义
+\begin{equation}\label{eq:forms}
+ g_i(t)=Q\sigma_i t_i+v_i\cdot t\quad(1\le i\le s),\qquad
+ g_{s+1}=-\sum_{i=1}^s g_i,\qquad g_{s+2}(t)=v_*\cdot t .
+\end{equation}
+末式只在多一列时使用。前 $s$ 个函数系数符号各为 $v_i$，配平列符号为 $-\sigma$。各自在相应符号向量处唯一最大，附加列在 $v_*$ 唯一最大，负极值由对称性得到。若 $M=\max_j|t_j|\ge2$，达到该值的坐标对应的函数绝对值至少为 $(Q-s)M>Q+s$，超过半宽。系数逐项扰动小于一时仍有 $(Q-2s)M>Q+2s$。盒内仅有限次严格比较，故足够小的扰动保留全部结论。
+
+将这些函数写为 $y$ 坐标下的整数矩阵 $G$，维数为 $(n-1)\times k$。前 $k$ 行可逆，因为换坐标前严格对角占优，换坐标本身可逆。存在正向量 $a_0$ 使 $G^\mathsf T a_0=0$。无附加列时全取一，有附加列时固定配平列权重为一，给附加列一个小正权，再解前 $k$ 个权重。由连续性，充分小的矩阵扰动后仍有正解。
+
+用整数辗转相除逐列消去对角下方各项，取幺模矩阵 $P_0$ 使 $P_0G$ 上部为 $k$ 阶上三角阵，下部为零。令 $J$ 在第 2 至第 $k+1$ 行放置单位阵，其余为零。对充分大的正整数 $N$ 置
+\begin{equation}\label{eq:lift}
+ M_0=NG+P_0^{-1}J .
+\end{equation}
+$P_0M_0$ 的第 2 至第 $k+1$ 行构成上三角阵且对角全一，故 $M_0$ 有整数左逆。$M_0/N$ 充分接近 $G$，保持上述严格性质。用 $M_0y$ 在有限参数集上各坐标正负极值定义大列的对称报价格，单位为分。
+
+以下记大列报价偏移向量为 $q$。由整数左逆可取整数向量 $e$ 使 $e^\mathsf T M_0y=u\cdot t+Dz$。将左零空间中的正解有理化并清分母得正整数向量 $k_0$。余维一时取 $k'=k_0$。余维二时再取独立整数关系 $\ell$，令 $k'=Kk_0+\ell$。在有限报价盒上取 $K>\max_q|\ell\cdot q|$ 且足够大使 $k'$ 逐项严格为正，则 $k'\cdot q=0$ 当且仅当两条关系同时为零。
+
+大列手数取 $w=Rk'+e$，其中 $R>\max_q|e\cdot q|+D+10s+10$ 为足够大的整数，保证各手数至少为 $s$。大列共同中间价和小列最低价均取充分大的 $P$ 分，故 $T=P(1+\sum_i w_i)$，$A=T+w\cdot q+x$。所有价格为正整数。若 $k'\cdot q\ne0$，其绝对值至少为一，金额偏离 $T$ 的绝对值至少为 $R-|e\cdot q|-4s$，不在带内。因此 $q$ 属于 $M_0$ 的实列空间，整数左逆给出唯一的整数坐标 $y$。盒外排斥后，$t=-\beta$ 只给出至多 $T-D+4s$，低于带界。余下恰为所需的两层。
+
+\subsection{六股与七股的参数}
+
+这两种情形固定金额参数 $s=8$，格点维数取 $k=n-2$。半宽向量 $\beta$ 在六股时为 $(1,1,1,2)$，七股时为 $(1,1,1,1,1)$。两者均有 $\sum_j\beta_j=5$。改令 $z=\sum_j t_j/5$ 为整数，限制 $|t_j|\le\beta_j$，故除坐标和为零的下层外只有 $\pm\beta$。定义 $f(v)_j=2v_j/\beta_j$，令 $\sigma$ 最后两位为负一，其余为一。使用表 \ref{tab:small} 的不同向量对，取
+\begin{equation}\label{eq:small}
+ u=f(p),\qquad g_i(t)=100\sigma_i t_i+f(v_i)\cdot t\quad(1\le i\le k),\qquad
+ g_{k+1}=-\sum_{i=1}^k g_i .
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{六股与七股的参数向量。配平列指 $g_{k+1}$}\label{tab:small}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+参数 & 六股 & 七股 \\
+\midrule
+$v_1$ & $(1,-1,-1,1)$ & $(1,-1,-1,0,1)$ \\
+$v_2$ & $(-1,1,-1,1)$ & $(-1,1,-1,0,1)$ \\
+$v_3$ & $(-1,0,-1,2)$ & $(-1,-1,1,0,1)$ \\
+$v_4$ & $(0,1,1,-2)$ & $(-1,0,1,-1,1)$ \\
+$v_5$ & --- & $(-1,0,1,1,-1)$ \\
+配平列最大点 & $(-1,-1,1,1)$ & $(0,-1,-1,1,1)$ \\
+$p$ & $(-1,-1,0,2)$ & $(-1,-1,0,1,1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+只需逐点代入小盒内满足整除条件的 27 和 53 个向量。按前 $k$ 列、配平列、$u\cdot t$ 的顺序列出最大值与它们相对次大值的差，分别为
+\[
+\begin{aligned}
+ n=6:\quad &(107,107,108,208,402,8),\qquad (3,3,2,2,6,2),\\
+ n=7:\quad &(108,108,108,108,108,394,8),\qquad (2,2,2,2,2,4,2).
+\end{aligned}
+\]
+唯一最大点即表 \ref{tab:small} 所列，最小点取反，且 $u\cdot\beta=0$。若 $L=\max_j |t_j|/\beta_j>1$，则 $L\ge3/2$。满足最大比值的坐标 $i$ 有 $|g_i(t)|\ge L(100\beta_i-10)>100\beta_i+10$，超过其盒内半宽。前 $k$ 行仍严格对角占优，配平列给出正关系。于是第 \ref{sec:lattice} 节的充分小扰动、整数左逆和正手数构造均适用。结合定理 \ref{thm:general}，定理 \ref{thm:lower} 得证。
+
+\section{有限实例与数值核验}
+
+三股下界例有 4851 种单行报价。按原篮子与各备选的金额分别投影枚举合法有序对，再还原原行，八个角色的可用行数依次为 130、1、20、20、20、20、10、10，各集两两不交。另有 8000 个随机小格，其中 2447 个相容。对三列步长与档数分别取一、二且 $b=100\sum_i w_i$ 的小格，忽略列重命名，按原篮子取等与极值跨距的必要条件预筛 98\,639 组，98\,600 组相容。所有相容例均构造出至多八行的路径，并由全部有序对复算。
+
+有些摘要需要把不同估值的峰和谷放在同一行。例如取 $w=(6,35,53)$，$W=(12,210,212)$，$b=9400$，$o=(6,35,159)$，$c=(0,105,106)$，$d=1/4806$。带内仅有 7 种报价，逐对比较得 $\theta=1/4809$ 和 $(q_1,q_2,q_3)=(3,2,2)$。第一列的达标对只有 $X=(0,0,212)$ 到 $Y=(0,210,0)$。第一列最高行中总额最大的 $H=(12,35,159)$ 若将第二列清零就跌出金额带。此时正好用到第 \ref{sec:three} 节中 $c_j\ge o_j$ 的交叉情形，取 $i=1,j=2,k=3$。
+
+行 $X$ 同时给出第三列最高值和第二列最低值。相对于首行，$B_3$ 从 9600 跌至 9559。相对于末行，$B_2$ 从 9647 跌至 9541。路径 $o,H,X,Y,c$ 还使 $A$ 从 9612 跌至 9610、$B_1$ 从 9618 跌至 9616。这条路径的三个内部时点已经最少，因为第一列的最高值还要占用达标对以外的一行。
+
+另取 $w=(8,35,36)$，$W=(24,140,144)$，$b=7900$，$o=(16,70,36)$，$c=(c_1,35,108)$，$d=1/2011$。当 $c_1=0,8$ 时，逐列费用均为 $(3,2,2)$。按时间逐行作独立广度优先搜索，记录各组合此前最高额、已达标记和已见极值，得两例的共同目标均为 $1/2015$，最短均为三行。
+
+四股证书逐一核对 $45\cdot55\cdot51=126225$ 个三元组与同余式枚举的结果。651 种完整行的 $651^2=423801$ 个有序对中有 322618 对合法。原篮子取等对共 17 对，第四列备选的达标对共 245 对。十一项要求的可用行集两两不交。
+
+五股证书逐一检查 451 行和 $451^2=203401$ 个有序对。六、七、八股另用带有整数左逆的显式矩阵复核。取 $N=100$ 并在自由坐标矩阵每项加绝对值不超过一的整数扰动，以最大子式的贝祖等式求左逆，独立核查参数界。分别得到 419、835、1707 种合法行，枚举全部有序对并验证 15、17、19 项互斥要求、两条短路径与完整路径。这里的有限证书与 \eqref{eq:lift} 的一般存在性构造可用不同扰动。
+
+精确口径下，附录 \ref{app:exactn} 的六股、七股实例分别有 156、229 种完整行。程序核验全部 $156^2=24336$ 和 $229^2=52441$ 个有序对，并对每一例逐时点验证两条短路径和一条共同达标路径。
+
+\section{结论与开放问题}
+
+首高低末摘要遗漏了不同持仓涨跌的先后关系。引言的两行例子中，这一点足以让看过全表的人把最坏损失从 $1/8$ 降为零。若三股有至少八个内部时点，给定任何相容摘要，都能把各方案的达标峰谷与必需的极值排入同一条路径。此时事后选择在最坏情形下不再有优势。具体路径上仍可能有优劣分明的选择。
+
+只给原回撤上限时，四股及以上的统一门槛恰为 $2n+3$。这里一行就能改变数学上的取等，损失差却可以很小。四股例在十行时的差距仅为 $20/[(17\,433\,621)(17\,433\,622)]$。五股例在十二行时的差距为 $14/[(T+65)(T+66)]$，其中 $T$ 取该例的基准总额。这些构造还用到相差悬殊的手数，不能据此估计实际投资的损失。
+
+精确口径改变了四股的答案。第 \ref{sec:fourcap} 节的构造要为第四列备选腾出两行，就要删掉上层的取等对。强制保留取等对时，附录 \ref{app:exactfour} 证明了十行总是足够。六股及以上则可让两个不同备选的达标对分别占用额外时点。每个备选都能单独应对一条保留取等对的短路径，但没有一条短路径能同时使所有备选达标。
+
+只剩五股的精确口径未定。命题 \ref{prop:uniformlower} 给出十二行的下界，定理 \ref{thm:general} 给出十三行的上界。由附录 \ref{app:f4count}，若十二行仍有严格差距，必须恰有三列或四列的步长超过金额带宽。其中恰有两列或三列从首值升至最高的增量超过带宽，其余列的这一增量均不超过带宽。第 \ref{sec:five} 节的五股例有四列超过后一界限，不能用于弥合这一差距。
+
+\clearpage
+\appendix
+\section{四股精确回撤的统一门槛}\label{app:exactfour}
+
+\begin{theorem}\label{thm:exactfour}
+在精确口径下，$n=4$ 时最小统一内部时点门槛为 $10$。
+\end{theorem}
+
+下界由命题 \ref{prop:uniformlower} 给出。要证明上界，通常只须让一行兼任两项极值。困难出现在三列的步长都超过金额带宽时。此时若仍不能共用一行，把第四列固定在待补的极值，就能找到一段不含任何可取总额的开区间。我们将用其余三列的整数平移在这段区间内构造一个总额，得到矛盾。
+
+\subsection{从任意股数到四股的唯一候选情形}\label{app:f4count}
+
+先保留一般股数 $n\ge4$。设在精确口径下，某个相容长度 $m\ge2n+2$ 仍有 $F_m>G_m$。定义
+\[
+ T=\{s:W_s>0,\ w_s>\Delta\},\qquad P=\{s:I_s>\Delta\}.
+\]
+我们证明
+\[
+ P\subseteq T,\qquad 2\le |P|\le n-2,\qquad 3\le |T|\le n-1 .
+\]
+
+\textbf{计数。} 命题 \ref{prop:save} 要求 $P$ 非空，且至多 $n-2$ 列满足 $I_s\ge\Delta$ 或 $c_s-a o_s\ge r\Delta$。原篮子取等对另占两行。若其余要求可用 $2n$ 行完成，按引理 \ref{lem:merge} 合并后重复首行即得矛盾。故可设 $\theta>0$，所有列均非常定。由定理 \ref{thm:general} 的证明，先借取等对把 $W_s=o_s=w_s$ 的列计为至多两行，其余三行列称为待补列。对任意列集 $\mathcal J$，取等对只预留一次。其余要求按引理 \ref{lem:common} 和 \ref{lem:both} 合计至多用 $2|\mathcal J|+1$ 行。因此每列至少要两行，且有待补列，否则已能省行。
+
+由 \eqref{eq:necessary}，待补列都在 $T\cup P$ 之外。对可补低点者取共同低点，余下至多一列 $h$ 要补高点。每个 $P$ 列从首行到任一最高行即达标，故首末均为本列严格内点，否则一行就够。不同 $P$ 列的极值不能共行，否则两列合用三行，其余 $n-2$ 列至多用 $2(n-2)+1$ 行。若只有一个待补列，它可补的极值也不能与 $P$ 列极值共行。共用固定首行起算的要求不增加内部顺序边。另有 $o_k=W_k$ 对所有 $k\in T\setminus P$ 成立。
+
+\textbf{排除单列。} 设 $P=\{j\}$。若 $o_j>aO$，把首行的 $j$ 改低，再把其余列逐列直接升至最高。由 $j$ 低点可行，必有首次跨回 $\lambda$ 的列 $p$。增量 $I_p\le\Delta$，总额小于 $\lambda+I_p$，故在带内且 $p$ 从首行达标。该行兼任 $p$ 高与 $j$ 低，两列合用三行。
+
+若 $o_j\le aO$，则 $w_j\le o_j\le\Delta$。所有大步长列首行已高。若需补低点，取引理 \ref{lem:common} 的共同最低行 $L=L_s$。因 $A(L)>O$，有 $L_p>o_p$。降一档违反最小性，故 $w_p>A(L)-\lambda>aO$，从而 $p\ne j$。把 $p$ 升至最高的总额小于 $\lambda+I_p\le\mu$。这行给出全部所需低点，且 $p$ 从首行达标，故 $p$ 无需补点。无须补低时直接取 $p=j$。
+
+若还有 $h$ 待补高点，从首行改为 $p$ 低、$h$ 高，金额 $O+I_h-o_p<C$。再将其余列逐档升高，所有实际增量均不超过 $\Delta$。终点是 $p$ 最低时的最大总额，故能拼出带内行。否则单取 $p$ 的低点。这样每列两行即够。
+
+\textbf{排除小步长。} 现有 $|P|\ge2$。若 $s\in P$ 且 $w_s\le\Delta$，另取 $j\in P$。在 $j$ 的任一极值行中，固定除 $s$ 与待补列外的坐标，记可调坐标全低时的金额为 $D$，待补列的列宽之和为 $U$。因 $s$ 两极均不能与该极值共行，必有
+\[
+ D+U<\lambda,\qquad D+W_s>\mu .
+\]
+事实上，$D\le\mu$ 且 $D+W_s+U\ge\lambda$，待补列均可逐档拼行。于是任意指定待补列的档位后，只升 $s$ 就可进入带内。用 $j$ 的高点补全部所需低点，用其低点补可能尚缺的高点，仍只需每列两行。故 $P\subseteq T$。
+
+若 $|T|=2$，这两列均属 $P$。固定一高一低，其余列从全低逐档升至全高。由高点可行知起点至多为 $\mu$，由低点可行知终点至少为 $\lambda$，因此两极值可共行，矛盾。待补列在 $T$ 外，故 $|T|\le n-1$。至此得到了所述限制。特别地，$n=4$ 时只剩
+\begin{equation}\label{eq:f4shape}
+ T=\{j,\ell,k\},\qquad P=\{j,\ell\},\qquad o_k=W_k,
+ \qquad q_i=3 .
+\end{equation}
+
+\subsection{第三个大步长与可共用的时点}\label{app:f4step}
+
+在 \eqref{eq:f4shape} 中，固定 $j$ 高、$\ell$ 低。由 $j$ 的最高行可行，存在最大的 $k$ 档 $e$ 使 $D=b+W_j+e\le\mu$。若 $D+W_i\ge\lambda$，逐档升 $i$ 就会使这两个极值共行。故 $D+W_i<\lambda$。任一 $j$ 最高行 $x$ 和任一 $\ell$ 最低行 $y$ 因此满足 $x_k\le e<y_k$，后一个不等式来自 $y_j\le W_j$。由 $y_k>e$ 知下一档存在。由最大性，$D+w_k>\mu$，故
+\begin{equation}\label{eq:f4step}
+ w_k>\Delta+W_i .
+\end{equation}
+两种补点方案均有 $W_i>aO$ 和 $w_i<\Delta-a\mu+a o_i$。补低用 \eqref{eq:low} 中的 $o_i>aO$ 及 $w_i\le c_i<C-\lambda+a o_i$，补高用 \eqref{eq:high} 中的 $W_i\ge J_i>a\mu$ 及 $w_i\le I_i<C-O$。因 $o_i+W_k<O$，由 \eqref{eq:f4step} 得
+\[
+ \rho:=w_k-aW_k>\Delta+W_i-aW_k>\Delta+a o_i>w_i+a\mu .
+\]
+若 $c_k>0$，则 $c_k-a o_k\ge\rho>\Delta$，连同两列 $P$ 便满足命题 \ref{prop:save} 的精确口径条件。因此 $c_k=0$。
+
+现在 $k$ 的极值均在首末。若某个 $B_k$ 达标对的一端给出 $P$ 列极值或 $i$ 的补点，即可省行。原取等对两行、两列 $P$ 的极值四行、$i$ 的对及补点三行、$k$ 的对两行，合计十一行。上述共用减少一行，且只让一个内部指定对兼任极值，不会使两个内部指定对相交。
+
+在上述 $x,y$ 中，若 $i$ 可补低，将两行的 $i$ 分别降至各自在带内的最低档。若可补高，则分别升至最高可用档。因不能与所补极值共行，调整后的两金额分别同在 $[\lambda,\lambda+w_i)$ 或同在 $(\mu-w_i,\mu]$。仍用 $x,y$ 表示调整后的行，则
+\begin{equation}\label{eq:f4rise}
+ rB_k(x)-B_k(y)\ge\rho-\bigl(A(y)-rA(x)\bigr)>\rho-w_i-a\mu>0.
+\end{equation}
+若 $x\to y$ 合法，即可省行。故 $A(y)<rA(x)$。补低时 $O<A(x)<\lambda+w_i$，故 $w_i>aO$。补高时 $\mu-w_i<A(y)<C$，故 $w_i>a\mu$。
+
+还可设 $W_i\ge2w_i$。单档首高的列已在计数时处理。单档首低时只有补高方案。若原篮子取等对中有 $i$ 最高行，它可兼作补点。否则取等对两端的 $i$ 均为零，$B_i$ 也取等，另补最高即可。因此 $W_i>2aO$，由 \eqref{eq:f4step} 得
+\[
+ w_k-aW_k>\Delta+a\lambda\ge A(v)-rA(u)
+\]
+对任意带内行 $u,v$ 成立。故由 \eqref{eq:f4rise} 的同一计算，任何合法对 $u\to v$ 只要 $u_k<v_k$ 就使 $B_k$ 达标。特别地，对任意 $j$ 最高行 $x$ 和 $\ell$ 最低行 $y$，必有
+\begin{equation}\label{eq:f4order}
+ x_k<y_k,\qquad A(y)<rA(x),\qquad A(x)>O/r,\qquad A(y)<rC .
+\end{equation}
+否则 $x\to y$、$x$ 到首行副本或末行副本到 $y$ 之中至少有一对可用。副本已计入 $k$ 的两行。交换 $j,\ell$ 后结论不变。
+
+\subsection{整数盒中的平移}\label{app:f4box}
+
+下面的引理只涉及三列的离散取值。它允许把补低点与补高点化为同一问题，两者选取相反的坐标方向。
+
+\begin{lemma}\label{lem:f4box}
+令 $\mathcal B=\prod_{s\in\{j,\ell,k\}}\{0,w_s,\ldots,W_s\}$，$\sigma(Z)=Z_j+Z_\ell+Z_k$。不存在同时满足以下条件的 $R\in\mathcal B$、$0<\eta\le\min(w_j,w_\ell)$ 和 $\mathcal E\subseteq\mathcal B$。
+\begin{enumerate}
+\item 整个盒内没有点的总额在 $(\sigma(R)-\eta,\sigma(R))$ 内。
+\item 在 $\mathcal E$ 中，$j,\ell$ 各自取到高低点，总额跨度小于 $\eta$。每个 $Z\in\mathcal E$ 满足 $\sigma(Z)<\sigma(R)$ 且 $Z_k\ge R_k$。
+\item 若 $X,Y\in\mathcal E$ 且 $X_j=W_j,\ Y_\ell=0$，则 $X_k<Y_k$ 且 $\sigma(X)>\sigma(Y)$。交换 $j,\ell$ 后同样成立。
+\item 有 $F\in\mathcal E$ 满足 $F_k=W_k$，另两坐标为严格内点。对 $\mathcal E$ 中每个 $j$ 或 $\ell$ 取最低值的点 $Y$，若 $Y_k<W_k$，则 $\sigma(F)<\sigma(Y)$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+由前两条，若 $X,Y\in\mathcal E$ 且 $\sigma(X)>\sigma(Y)$，则 $R+Y-X$ 不可能在盒内。各坐标仍为对应步长的整数倍，但总额落在第一条的开区间内。
+
+取 $X_j=W_j,\ Y_\ell=0$，记 $u=Y_j$。由第二条 $R_j+R_\ell>W_j+X_\ell$。因 $R_k\le X_k<Y_k$，$R+Y-X$ 的 $k$ 坐标在盒内，$\ell$ 坐标 $R_\ell-X_\ell$ 也在盒内。由第三条，只能是 $j$ 坐标为负。因此
+\[
+ u<W_j-R_j<R_\ell .
+\]
+同理，取 $Y'\in\mathcal E$ 满足 $Y'_j=0$，则 $v=Y'_\ell<W_\ell-R_\ell<R_j$。必要时互换两列及其所选高低点，使 $u\le v$。于是
+\[
+ u<\min\{R_j,W_j-R_j,R_\ell,W_\ell-R_\ell\}.
+\]
+
+由总额跨度限制和 $Y_k\le F_k$，有 $F_j+F_\ell<u+\eta\le u+\min(w_j,w_\ell)$。两项均至少为各自步长，故 $0<F_j,F_\ell<u$。于是 $R+F-Y$ 的前两坐标在盒内，第三坐标 $R_k+W_k-Y_k$ 也在盒内。若 $Y_k<W_k$，第四条的严格比较便与第一条矛盾。故 $Y_k=W_k$。此时 $R+Y-F$ 也在盒内，两个方向都能平移，迫使 $\sigma(F)=\sigma(Y)$，即 $F_j+F_\ell=u$。因此
+\[
+ g=F_\ell=u-F_j>0
+\]
+同时是 $w_\ell$ 和 $w_j$ 的整数倍。
+
+回到 $Z=R+Y-X$。只有 $j$ 坐标为负，且
+\[
+ Z_j+Z_\ell=R_j+R_\ell+u-W_j-X_\ell>u>g.
+\]
+取 $N=\lceil-Z_j/g\rceil$，给 $j$ 加 $Ng$、给 $\ell$ 减 $Ng$。此时
+\[
+ 0\le Z_j+Ng<g<W_j,\qquad
+ 0<u-g<Z_\ell-Ng\le Z_\ell\le W_\ell .
+\]
+所得格点在盒内，总额却仍在第一条的开区间内，矛盾。
+\end{proof}
+
+\subsection{两种补点方案的排除}\label{app:f4end}
+
+\begin{proof}[定理 \ref{thm:exactfour} 的证明]
+由附录 \ref{app:f4count} 和 \ref{app:f4step}，只须排除满足 \eqref{eq:f4shape} 和 \eqref{eq:f4order} 的剩余情形。固定 $j,\ell,k$ 的取值，把改变 $i$ 后所有带内行称为一组，只考虑非空组。组内 $D=A(x)-x_i$ 和 $B_i(x)=D+o_i$ 均为常数。记最小、最大金额为 $s,t$。若最低可用档非零，则 $s<\lambda+w_i$。若最高可用档未满，则 $t>\mu-w_i$。
+
+\textbf{可补高点。} 把首行的 $i$ 改高得 $H_0$。由 \eqref{eq:high}，其金额 $h_0=O+I_i<C$，且 $I_i\ge w_i$。若组内 $k$ 坐标小于 $W_k$，必有 $s>h_0/r$，否则由最低档到 $H_0$ 即可合法升 $k$ 并共用补点。因此这些组都有可用零档，因为 $h_0>\lambda+w_i$。
+
+特别地，末行组可把 $i$ 降至零。若 $c_i>0$，所得金额 $C-c_i\le\mu-w_i$。任取一个 $\ell$ 最低组，它不能含 $i$ 最高档，故 $t>\mu-w_i$，且由 \eqref{eq:f4order} 该组 $k$ 值为正。从前一行到此组的最高可用档即可省行。因此 $c_i=0$。
+
+取 $H$ 为 $i$ 最高行中金额最大的一行，记 $h=A(H)$，则 $h_0\le h<C$。对任一含 $P$ 列极值的组，因不含 $i$ 最高档，必有 $D+W_i>\mu$，故
+\[
+ r(D+o_i)>r(\mu-I_i)=C-rI_i>h-I_i=B_i(H).
+\]
+若 $s\le h/r$，则最低档到 $H$ 合法且达标，末行已低，违反 $q_i=3$。故 $s>h/r>\lambda+w_i$。因此每一这样的组都能取 $i=0$，且 $D=s>h$。其 $k$ 值至多为 $H_k$，否则从 $H$ 到该组便能合法升 $k$ 并共用补点。
+
+以下两次应用引理 \ref{lem:f4box} 均有 $0<\eta\le\Delta<\min(w_j,w_\ell)$。本例取反向坐标
+\[
+ Z(x)=(W_j-x_j,W_\ell-x_\ell,W_k-x_k),\qquad
+ R=Z(H),\quad F=Z(c),\quad \eta=\mu-h .
+\]
+令 $\mathcal E$ 由 $F$ 及所有含 $P$ 列极值的组的反向坐标组成，每组选 $i=0$ 的代表行。逐条验证引理的条件。
+\begin{enumerate}
+\item 若格点总额比 $\sigma(R)$ 小 $\delta\in(0,\eta)$，把坐标反转回来并取 $i=W_i$ 就得到金额 $h+\delta<\mu$ 的最高行，违反 $h$ 的最大性。
+\item 各代表行和末行的金额都在 $(h,\mu]$，对其中每行 $x$ 有 $\sigma(R)-\sigma(Z(x))=W_i+A(x)-h>0$，反向总额跨度小于 $\eta$。其反向 $k$ 坐标至少为 $R_k$。
+\item 反向的 $j$ 高和 $\ell$ 低对应原来的 $j$ 低和 $\ell$ 高。由 \eqref{eq:f4order}，反转后第三条的两个严格比较都成立。
+\item 由 $c_k=0$ 和两列 $P$ 的末值为内点，$F$ 的坐标符合要求。反向最低点 $Y$ 对应某个 $P$ 最高行 $y$。若 $Y_k<W_k$，则 $y_k>0$，末行副本到 $y$ 不能合法，故 $A(y)<rC<C$。
+\end{enumerate}
+这与引理矛盾，同时排除了两种补点方案都可行的情形。
+
+\textbf{只能补低点。} 任取一个 $j$ 最高组，最低可用档非零，由 \eqref{eq:f4order} 得
+\[
+ \lambda+w_i>s>O/r,\qquad o_i\ge w_i>O/r-\lambda>aO/r .
+\]
+取 $L$ 为 $i$ 最低行中金额最小者，记 $M=A(L)>O$。则 $rB_i(L)=r(M+o_i)>O$，且 $rM>O$。为证后一点，若 $rM\le O$，将首行只升 $i$ 至最高。如所得行在带内，可接在 $L$ 后使 $B_i$ 达标。如超出上界，则 $I_i>\mu-O$，因而 $I_i\ge w_i$。任一 $i$ 最高行 $H$ 满足 $B_i(H)\le\mu-I_i<O$ 且 $A(H)>\lambda+I_i>O$，也能接在 $L$ 后达标。两者均与 $q_i=3$ 矛盾。
+
+对任一含 $P$ 列极值的组，因不能含 $i$ 低点，必有 $D<\lambda$。于是
+\[
+ rB_i(L)=rM+r o_i>O+r o_i>\lambda+o_i>D+o_i .
+\]
+若 $t\ge rM$，由 $L$ 到该组最高可用档已合法且达标。若该档或首末已取到 $W_i$，两行足够。否则另补高点即可，亦已排除。故 $t<rM$。又由 \eqref{eq:necessary} 和 \eqref{eq:low}，
+\[
+ rM<C-c_i+a o_i\le C-w_i+a o_i<\mu-w_i .
+\]
+于是该组最高可用档必为 $W_i$。其 $k$ 值至少为 $L_k$，否则从该组到 $L$ 便能合法升 $k$ 并共用补点。
+
+取任一 $j$ 最高组的最低可用档作 $x$，任一 $\ell$ 最低组的最高可用档作 $y$。由 \eqref{eq:f4order} 和 \eqref{eq:necessary}，
+\[
+ \lambda+I_i<A(y)<rA(x)<\lambda+w_i .
+\]
+所以 $I_i=0$，即 $o_i=W_i$。在引理 \ref{lem:f4box} 中取原坐标
+\[
+ Z(x)=(x_j,x_\ell,x_k),\qquad R=Z(L),\quad F=Z(o),\quad \eta=M-\lambda .
+\]
+令 $\mathcal E$ 由 $F$ 及所有含 $P$ 列极值的组的原坐标组成，每组选 $i=W_i$ 的代表行。
+\begin{enumerate}
+\item 若格点总额比 $\sigma(R)$ 小 $\delta\in(0,\eta)$，令 $i=0$ 就得到金额 $M-\delta>\lambda$ 的最低行，与 $M$ 最小矛盾。
+\item 各代表行和首行的金额都在 $[\lambda,rM)$，且均有 $i=W_i$。三列总额严格小于 $\sigma(R)=M-b$，跨度小于 $rM-\lambda<\eta$。各行的 $k$ 值至少为 $L_k$。
+\item 由 \eqref{eq:f4order} 即得第三条的两个严格比较。
+\item 首行给出所需的 $F$。对任一 $P$ 最低行 $y$ 的代表点 $Y$，若 $Y_k<W_k$，由 $y$ 到首行副本不能合法，故 $A(y)>O/r>O$。
+\end{enumerate}
+再次与引理矛盾。两种补点方案均已排除，故对所有相容的 $m\ge10$ 均有 $F_m=G_m$。
+\end{proof}
+
+\clearpage
+\section{六股及以上的精确回撤门槛}\label{app:exactn}
+
+上限口径的分层构造允许删去原篮子的取等对。如果回撤必须精确取等，两条短路径都要保留这两行。为此我们让两个备选分别需要一对专用行。一个备选在某列从高点下跌一档又返回高点时达标，另一个备选在原篮子总额不变、内部持仓价值相互抵消时达标。原篮子的取等对始终放在最后一组。
+
+\begin{theorem}\label{thm:exactn}
+对每个 $n\ge6$，存在正整数报价和正整数手数的同一份摘要，在精确口径和上限口径下均满足
+\[
+ F_{2n+1}=F_{2n+2}=d>G_{2n+2},\qquad F_{2n+3}=G_{2n+3}=d .
+\]
+因此两种口径的最小统一门槛均为 $2n+3$。
+\end{theorem}
+
+\subsection{为什么两条短路径都能取等}
+
+记 $\ell=n-2$，称前 $\ell$ 列为普通列，另两列为 $k=n-1$ 和 $i=n$。普通列的报价偏移向量为 $q$。第 $k$ 列的价格从最低点起上移 $\nu$ 档，每档金额为 $K$，其中 $\nu\in\{0,\ldots,\eta\}$。第 $i$ 列的金额增量为 $x\in\{0,f,2f,3f\}$。两列均从最高点开盘。记首行总额为 $T$，末行总额为 $T+D+1$，取 $d=1/(T+D+1)$。以 $\alpha$ 和 $\gamma$ 表示原篮子和备选 $B_i$ 相对首值的偏移，则
+\[
+ A=T+\alpha,\qquad B_i=T+\gamma,\qquad
+ \gamma=\alpha+3f-x,\qquad B_k=T+\alpha+(\eta-\nu)K .
+\]
+由首末和上限取整得 $0\le\alpha\le D+2$。我们先给出这个范围内需要实现的行，再构造整数报价。取 $\eta\in\{1,2\}$，$K>D+2$，$0<h\le h'<f$ 且 $h'+2f<D-f$。下表中 $\varepsilon\in\{0,1\}$。
+\[
+\begin{array}{c|c|c|c|c}
+ &\nu&x&\alpha&\gamma\\ \hline
+ E&\eta&3f&0&0\\
+ L_{\tau}\ (0\le\tau\le h)&\eta-1&3f&\tau&\tau\\
+ P_{\tau}\ (h\le\tau\le h')&\eta-1&f,2f,3f&\tau+x-f&\tau+2f\\
+ Q_{\varepsilon}&0&0,f&D+\varepsilon+x-f&D+\varepsilon+2f
+\end{array}
+\]
+首行是 $E$，末行是 $Q_1(f)$，括号指定 $x$。下标 $\tau$ 可以跳值或重值，要求 $L_0,L_h,P_h$ 存在。每个普通列的最高和最低各由一行唯一实现，这 $2\ell$ 行互异，均属于 $0<\tau<h$ 的 $L_\tau$。每一普通列的手数超过 $D+2$。因此由首行到本列最高行便已达标，因为从原篮子总额中扣除本列相对首值的涨额，至少扣去一档金额。
+
+\textbf{原篮子。} 表中最大总额为 $T+D+1$，故由整数性，唯一允许的严格下降是从 $\alpha=D+1$ 到 $\alpha=D$。这强制取等对 $Q_1(f)\to Q_0(f)$。固定末行虽与峰报价相同，却不能放在谷之前。第 $i$ 列最低点还须另用一行 $Q_\varepsilon(0)$。上限口径若不取等，原篮子回撤只能为零。
+
+\textbf{第 $k$ 个备选。} 行的总额区间按 $E,L,P,Q$ 排列，$L$ 和 $P$ 仅在 $\alpha=h$ 相接。由上面的下降限制，从 $Q$ 不能返回前几组。当 $\eta=2$ 时，$\nu=0$ 的行恰好组成 $Q$ 组，故不可能再回到 $1$ 或 $2$。唯一可能的 $\nu$ 上升是 $L_0\to E$，谷必须是首行的一份内部副本。这给出 $B_k$ 的回撤 $K/(T+K)>d$。若没有这对行，在取等路径上 $B_k$ 只会在原篮子的单位下降处回撤，恰为 $1/(T+D+1+\eta K)$。
+
+\textbf{第 $i$ 个备选。} 在 $Q$ 组内，$B_i$ 至多跌 1，取等对已使其回撤达到 $1/(T+D+1+2f)$。进入该组时不会下降。组外的下降只能在两行 $P$ 之间，或从 $P_h(f)$ 到 $L_h$。组外峰值至多为 $T+h'+2f<T+D$，故一次单位下降就足以达标。后一对使原篮子总额不变，$B_i$ 跌 $2f$，回撤大于 $d$。因此不论有多少种达标对，均须另外占用两个内部时点，且不会与 $L_0\to E$ 或普通列极值共用。
+
+合计需要 $2\ell+2+2+1+2=2n+3$ 行。下面的路径达到此数。令 $\mathcal L$ 是按 $\tau$ 非降序排列的全部普通列极值行，省略固定首末，依次取
+\[
+ L_0,\ E,\ \mathcal L,\ P_h(f),\ L_h,\ Q_0(0),\ Q_1(f),\ Q_0(f).
+\]
+分别删去 $L_0,E$ 或 $P_h(f),L_h$，两条 $2n+1$ 行路径都保留精确回撤、所有普通极值及第 $i,k$ 列的高低点。被删去的一对只影响对应备选。在不取等的路径上，最小回撤为零。若原篮子取等且内部时点不超过 $2n+2$ 个，则 $B_k,B_i$ 至少有一个没有达标对，其回撤至多为 $1/(T+D+1+2f)$。两条短路径均可重复首行补长，由 $\eta K>2f$ 可知保留第 $k$ 个备选的达标对给出更大的共同下界。因此两种口径均有
+\[
+ F_{2n+1}=F_{2n+2}=d,\qquad
+ G_{2n+1}=G_{2n+2}=\frac{1}{T+D+1+2f}.
+\]
+
+\subsection{从线性式到整数报价}
+
+以下构造先用整数参数描述普通列的价格盒。这里说明如何同时实现所需的金额，避免价格盒里额外的整数向量进入金额带。设一个有 $\ell$ 行、$p<\ell$ 列的满列秩整数矩阵 $G$ 有严格正的左零向量。允许有限多个整数平移 $c_r$，先用 $Gy+c_r$ 表示普通报价，$y\in\mathbb Z^p$。价格盒的每一面各有唯一的参数点接触，且这些点位于同一个平移分支。
+
+按式 \eqref{eq:lift} 取有整数左逆的矩阵 $M=NG+O(1)$，把平移同时放大为 $Nc_r$。新盒的各面由原接触点的对应坐标确定。对充分大的 $N$，盒内的整数参数及各面接触点不变。事实上，缩小 $N$ 倍后盒有界，$M/N$ 在单位球面上的像到原点有一致的正距离，故只需检查一个有限参数集。原来在外的点严格违反至少一面，原来在内的非接触点与各面均有正间隔。满列秩还使严格正左零向量在小扰动下得以保持。
+
+给定整数系数向量 $a_0$，取整数向量 $e$ 使 $M^\mathsf T e=a_0$。对有限报价盒中所有要检验的整数差向量 $z$，可以取严格正整数左零向量 $b_0$，使 $b_0\cdot z=0$ 当且仅当 $z$ 在 $M$ 的实列空间内。为此在左零空间的严格正区域内避开有限多个真超平面，选有理向量并清分母。此时由整数左逆，$b_0\cdot z=0$ 蕴含 $z=My$，其中 $y$ 为整数向量。令普通列手数向量为
+\[
+ w=C_0 b_0+e .
+\]
+令正整数 $C_0$ 足够大，$w$ 每个分量都超过 $D+2$。在 $z=My$ 时，$w\cdot z=a_0\cdot y$。其余差向量的 $|w\cdot z|$ 可以一致地超过任意预定常数。各列基准价格最后取充分大的正整数分价，保证盒内报价全为正。
+
+\subsection{六股的非对称价格盒}
+
+本附录以下的 $r$ 是局部整数参数。取 $\eta=2$，$r=1-\nu$，$y=(u,t,s)$，以及
+\[
+ (f,h,h',D)=(30,13,23,168).
+\]
+以下矩阵的前三列为 $G$，末列为 $c$，在给定的盒内考察 $Gy+rc$。
+\[
+ \left(\begin{array}{rrr|r}
+ -300&-10&-94&1505\\
+ 300&-10&94&1205\\
+ 10&300&-695&-1205\\
+ -10&300&695&905
+ \end{array}\right),\qquad
+ \begin{pmatrix}-1210\\-1530\\-1210\\-1210\end{pmatrix}
+ \le Gy+rc\le
+ \begin{pmatrix}1510\\1210\\1210\\1210\end{pmatrix}.
+\]
+这组小整数可直接检查。由末两行的和、前两行的差以及末两行的差，得到
+\[
+ |600t|\le2720,\qquad |600u+188s|\le3340,\qquad
+ |20u-1390s|\le4530 .
+\]
+所以 $|t|\le4,\ |u|\le6,\ |s|\le3$。逐一代入三个 $r$ 值，非空组的点数与 $u+t$ 的范围如下。
+\[
+ \begin{array}{c|rrrrrr}
+ (r,s)&(-1,3)&(-1,0)&(0,0)&(0,1)&(0,-1)&(1,0)\\ \hline
+ \#&2&2&70&27&27&2\\
+ \min(u+t)&-3&-2&-7&-6&-5&0\\
+ \max(u+t)&-2&-1&6&4&5&1
+ \end{array}
+\]
+四列各自从低到高的唯一接触点都在 $(r,s)=(0,0)$，按列列出 $(u,t)$ 如下。
+\[
+ \bigl((4,1),(-5,-1)\bigr),\quad \bigl((-5,3),(4,-1)\bigr),\quad
+ \bigl((-1,-4),(1,4)\bigr),\quad \bigl((1,-4),(-1,4)\bigr).
+\]
+该组的 $u+t$ 最小与最大点分别为 $(-4,-3)$ 和 $(3,3)$，均未接触盒面。
+
+$G$ 满列秩，左零向量 $(30,30,1,1)$ 与 $c$ 的内积为 $81000$。用上一节的方法取 $a_0=(1,1,72)$，放大平移，定义
+\[
+ K=w\cdot(Nc)-221,\qquad z=q-Ncr.
+\]
+由左零向量方向的连续性可使 $K>D+2$。第 $k$ 列在中央价的偏移为 $-r$，因而 $w\cdot q-Kr=w\cdot z+221r$。取首行 $(u,t,s,r,x)=(-2,0,3,-1,90)$。在任一报价上都有 $\alpha=7+w\cdot z+221r+x-90$，故在带内必有 $z=My$，从而
+\[
+ \alpha=7+u+t+72s+221r+x-90 .
+\]
+当 $r=-1$ 时只有首行留下。当 $r=0$ 时，$s=0$ 给出 $\tau=7+u+t$ 的 $L_\tau$，$s=1$ 给出 $\tau=19+u+t$ 的 $P_\tau$，$s=-1$ 全在带外。当 $r=1$ 时只有 $(u,t,s)=(0,\varepsilon,0)$，相应地得到 $Q_\varepsilon$。取 $Q_1(f)$ 作末行即实现所需结构。
+
+\subsection{七股及以上的平面构造}
+
+现在 $\ell\ge5$。目标是在一个二维整数多边形中为每个普通列找到一对独立的极点，再留一对给 $L_0,L_h$。用两个额外整数坐标把 $P$ 和 $Q$ 放在其他平面上。先给出构造所需的方向，再证明没有遗漏的报价。
+
+取五个平面向量
+\[
+ a_1=(8,-1),\quad a_2=(8,1),\quad a_3=(4,7),\quad
+ a_4=(-4,7),\quad a_5=(7,4).
+\]
+取 $\ell$ 个长度均为 $\sqrt{J}=\sqrt{65}\,S$ 的整数向量 $n_j$，每个向量的两坐标互素，各方向互异且不互为反向。前五个由 $a_j$ 同时旋转再放大 $S$ 倍，转角的绝对值小于 $0.01$ 弧度。其余方向与 $a_5$ 夹角也小于 $0.01$ 弧度。$\ell=5$ 时直接取 $n_j=a_j,\ S=1$。
+
+对 $\ell>5$，可使 $S$ 任意大。把平面向量视作复数，取足够多个正偶数 $b_j$，使 $b_1>1000$，$b_{j+1}>10b_j$，并使各 $b_j$ 都是 $65\prod_{v<j}(b_v^2+1)$ 的倍数。前五个向量同乘 $\prod_j(b_j+\mathrm i)$。其余向量取 $a_5\prod_j(b_j\pm\mathrm i)$，选用全正以外的不同符号组。各因子辐角的绝对值之和小于 $0.01$，且每项大于后续各项之和，故所得方向互异。平方范数 $65,b_1^2+1,\ldots$ 两两互素。若一个素数同时整除乘积的两个坐标，它只整除其中一个因子的平方范数。其余因子模该素数均有逆，故该素数必同时整除这一因子的两个坐标，矛盾。
+
+\textbf{盒内参数。} 写 $y=(u,t)$，取整数 $s,r$，置 $\delta=\lfloor S\rfloor$。用下列线性式定义盒 $|g_j|\le J$。
+\[
+\begin{aligned}
+ g_1&=n_1\cdot y+(J-\delta)(s+r),&
+ g_2&=n_2\cdot y-(J-\delta)(s+r),\\
+ g_3&=n_3\cdot y+(J-\delta)(s-r),&
+ g_4&=n_4\cdot y-(J-\delta)s+(J-8\delta)r,\\
+ g_j&=n_j\cdot y\quad(j\ge5).
+\end{aligned}
+\]
+把 $y$ 反向旋转同一角度，记结果为 $(U,V)$。前五个内积于是为 $S a_j\cdot(U,V)$。由前两行之和以及第三、四行之和，得
+\[
+ |U|\le65S/8,\qquad |V|\le65S/7+|r|/2 .
+\]
+再用相应的差以及 $J-\delta\ge64S^2$，得
+\[
+ 64|s+r|\le75+|r|/2,\qquad
+ 64|s-r|\le 195/2+7|r|/2 .
+\]
+两式相加先得 $|r|<2$，代回得 $|s+r|,|s-r|<2$。所以除 $(s,r)=(0,0)$ 外只需考虑 $(1,0),(0,1)$ 及其相反数。
+
+两种正向情形都有 $8|U|\le1+|V|$。当 $(s,r)=(1,0)$ 时还有 $7|V|\le1+4|U|$，故 $U^2+V^2<1$，只有 $y=0$。当 $(s,r)=(0,1)$ 时，
+\[
+ -\delta/S-4U\le7V\le8\delta/S+4U .
+\]
+所以 $|V|\le17/13,\ |U|\le15/52$，$u^2+t^2<2$。由转角小于 $0.01$，横向两个单位向量违反 $U$ 的界，向下的单位向量违反 $V$ 的下界。只余 $y=(0,0),(0,1)$。直接代入并用 $\delta/S\ge0.99$，以上保留的点均严格在盒内。
+
+\textbf{中心平面。} 当 $s=r=0$ 时，每个 $y=\pm n_j$ 都在盒内。若 $n_j\cdot y=J$，坐标互素给出 $y=n_j+a(-n_{j,2},n_{j,1})$，$a$ 为整数。若 $a\ne0$，其长度至少为 $\sqrt{2J}$。前五方向及其反向的相邻角间隔均小于 $\pi/2$，故至少有一个方向与该向量夹角小于 $\pi/4$，相应内积绝对值大于 $J$。因此每一面只有一个接触点，所有接触点互异。
+
+还需要一个整数线性式 $L(u,t)=Bu+t$，使中心平面上的最大值 $H$ 和最小值 $-H$ 各由一个未接触盒面的点唯一取得。$\ell=5$ 时取 $B=0$。由 $4|u|+7|t|\le65$ 可知 $H=9$，最大点为 $(0,9)$。其余情形下，每个方向的横坐标绝对值小于 $8.02S$，而 $(\lfloor8.1S\rfloor,0)$ 在盒内，因为 $8.1\cdot8.02<65$。此点横坐标超过所有接触点。取充分大的正整数 $B$ 使 $L$ 实现先按横坐标、再按纵坐标比较的顺序即可。
+
+\textbf{正手数与首行。} 将前四个 $g_j$ 反号，得到以 $(u,t,s,r)$ 为参数的矩阵 $G$。记其前四行组成的方阵为 $G_4$。共同旋转不改变行列式，沿最后两列展开得
+\[
+ \det G_4=448 S^2(J-\delta)(J-3\delta)>0 .
+\]
+前五行有下列严格正的左零向量，可按列直接核对。
+\[
+ (7(7J-9\delta),\,7(7J-25\delta),\,16(2J-9\delta),\,32(J-\delta),\,112(J-3\delta)).
+\]
+其余各行先赋充分小的正权。由于 $G_4$ 可逆，只需对前四个权作任意小的调整，即可恢复零和关系并保持所有权为正。
+
+置 $\eta=1$，并取
+\[
+ f=4H+1,\qquad D=20H+10,\qquad h=h'=2H,\qquad
+ a_0=(B,1,2f+H,D+2f-H).
+\]
+将上面的无平移价格盒放大到矩阵 $M$，记新盒下角为 $q_{\min}$。首行选 $q_o=q_{\min}+\mathbf1$，即每列比其最低点高一档。取
+\[
+ z=q-\nu q_o,\qquad K=-w\cdot q_o-H,\qquad
+ \alpha=H+w\cdot z+x-3f-H\nu .
+\]
+放大后 $q_o$ 各项均为负，故可使 $K>D+2$。带内必有 $z$ 属于 $M$ 的整数列格。当 $\nu=1$ 时，$z$ 各项均不小于 $-1$，且 $b_0\cdot z=0$。放大时可使 $b_0$ 的最大与最小分量之比一致有界，因为可在原正左零向量附近先求正解，再作有理逼近与整体放大。于是 $z$ 一致有界，而 $M$ 的任一非零格向量长度随放大倍数趋于无穷。因此只能有 $z=0$，继而 $x=3f$，恰得首行 $E$。
+
+当 $\nu=0$ 时，$w\cdot z=L(u,t)+(2f+H)s+(D+2f-H)r$。中心平面给出 $\tau=H+L(u,t)$ 的 $L_\tau$，$(s,r)=(1,0)$ 给出 $P_h$，$(s,r)=(0,1)$ 给出 $Q_0,Q_1$。两个负向情形低于带界。仍取 $Q_1(f)$ 为末行，至此实现了全部所需行。由前述计数及定理 \ref{thm:general}，定理 \ref{thm:exactn} 得证。
+
+\paragraph{有限核算。} 随文程序用扰动矩阵和最大子式的整数线性组合实现六股、七股的独立样例。逐一检验 $156^2$ 和 $229^2$ 个有序对，合法对分别为 12486 和 27760。原篮子与 $B_k$ 各只有一个达标对，$B_i$ 分别有 985 个和 1 个。六股必须计及不同 $P$ 行之间的下降。全部达标对都满足上述互斥要求，两条短路径和完整路径也均按精确分数复核。
+
+\section*{数据与计算}
+全部输入均为合成整数格。随文程序以整数交叉相乘和精确有理数复核有限枚举、构造路径与互斥条件，不依赖外部行情。
+
+\section*{人工智能辅助说明}
+Carbon 参与调整论文结构与表述。OpenAI Codex 参与数学推导、证明与引文核对、计算程序的编写和运行，以及中英文写作与排版。
+
+
+\begin{thebibliography}{9}
+\small
+\bibitem{proietti} T. Proietti.
+\href{https://ceistorvergata.it/RePEc/rpaper/RP576.pdf}{Ups and (Draw)Downs}.
+CEIS Research Paper 576 (2024), Section 6.1.
+\href{https://doi.org/10.1016/j.ijforecast.2025.07.008}{Journal version}, \emph{International Journal of Forecasting} \textbf{42} (2026), 457--473.
+
+\bibitem{ohlc} \emph{成分股的四个价格能确定组合最大回撤吗？同步报价下的精确上下界、有限采样与离散可达值}，未发表中文工作稿，2026。
+
+\bibitem{kt} H. A. Kierstead and W. T. Trotter.
+\href{https://doi.org/10.1016/S0012-365X(99)00178-8}{Interval orders and dimension}.
+\emph{Discrete Mathematics} \textbf{213} (2000), 179--188, Lemma 5.4.
+\end{thebibliography}
+\end{document}

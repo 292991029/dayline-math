@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\usepackage[hidelinks,unicode]{hyperref}
+\newtheoremstyle{result}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt plus 0.5pt}
+\linespread{1.11}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{10pt plus 2pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\makeatletter
+\renewcommand{\maketitle}{\begin{center}\LARGE\@title\par\end{center}}
+\makeatother
+\title{\bfseries Preserving Minimum Portfolio Drawdown and All Tied Minimizers under Row Deletion in Synchronous Quote Tables}
+\hypersetup{pdftitle={Preserving Minimum Portfolio Drawdown and All Tied Minimizers under Row Deletion in Synchronous Quote Tables}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The peak and trough of a portfolio can miss observations that determine drawdowns of alternative holdings. Given synchronous quotes for $n$ stocks, we may replace some or all lots of up to $s$ stocks by their initial cash values. Keeping the first and last observations, how few interior rows suffice to preserve the minimum achievable maximum drawdown and all tied minimizers? We bound the worst such size using the maximum number of points in convex position in integer boxes indexed by supports. For fixed $s\ge2$ and $B$ lots per stock, the order is $\Theta_s(\binom ns B^{s(s-1)/(s+1)})$. For $s=2$ we give unequal-holding bounds and the leading constant for equal holdings. Charging once per distinct interior row, ordinary and weighted greedy pair selection both have worst-case approximation ratio $\Theta(\sqrt K)$, where $K$ counts the candidates. A single family of positive integer quote tables gives both lower bounds. In a historical sample allowing one stock to change, removing duplicate and implied requirements preserves exact optima but reverses the greedy ranking by total rows.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad portfolio drawdown, quote compression, lattice points in convex position, integer Helly theorem, set cover with pairs, greedy approximation
+
+\noindent\textbf{MSC 2020}\quad 90C27, 52B20, 68W25
+
+\section{Introduction and main results}
+
+Hold one lot of each of two stocks. Three successive quote rows are $(10,10)$, $(6,9)$ and $(7,7)$. In common units the basket falls from 20 through 15 to 14. Its maximum drawdown is $3/10$, measured from the first row to the last. Keeping those two rows reproduces that loss exactly.
+
+Now allow either lot to be replaced from the start by 10 in cash. Replacing the first gives values 20, 19 and 17, with drawdown $3/20$. Replacing the second gives 20, 16 and 17, with drawdown $1/5$. Only the first replacement is optimal. Delete the middle row and both alternatives fall from 20 to 17. The optimum remains $3/20$, but a second choice joins the set of minimizers.
+
+The example separates three verification tasks. A peak and a trough certify the maximum drawdown of one portfolio. Preserving the optimum requires keeping every candidate at or above the original minimum. Preserving the minimizers as well requires a fall that strictly excludes each original nonwinner. Because the last two tasks may share observations across candidates, keeping a separate pair for each candidate can waste rows.
+
+Bayat et al.\ \cite{bayat} formulate integer nonlinear models for minimizing portfolio drawdown. We seek a small subset of observations that certifies the full set of optimal choices on a given table. A comparison needs two times, placing the problem within set cover with pairs as studied by Hassin and Segev \cite{hs}. A general system can freely specify which objects a pair covers. Here all comparisons must come from the same prices and holdings, and the endpoints of two chosen pairs also permit new cross-comparisons.
+
+This restriction works in two directions. At a fixed drawdown threshold each comparison becomes an affine inequality in the holdings. Integer geometry in low dimensions then limits the number of indispensable comparisons. Conversely, separating the price ranges of successive blocks allows many irreplaceable comparisons to coexist in a single table. We use these two observations to bound the worst row count and then study how many extra rows greedy selection can require.
+
+\subsection{Candidates, drawdown and deletion}
+
+Write $[n]=\{1,\ldots,n\}$. Column $i$ represents $w_i\in\mathbb Z_{>0}$ lots of 100 shares. At times $t=0,\ldots,T$, with $T\ge1$, the price $p_{ti}>0$ is in cents per share. For $1\le s<n$ let $k_i$ count the lots credited to cash at the initial price. Leaving the basket unchanged is admissible. The feasible set and static values in currency units are
+\begin{equation}\label{eq:table}
+\begin{aligned}
+ \mathcal K&=\{k\in\mathbb Z^n: 0\le k_i\le w_i,\ |\{i:k_i>0\}|\le s\},\qquad K=|\mathcal K|,\\
+ X_t(k)&=\sum_{i=1}^n\big[(w_i-k_i)p_{ti}+k_i p_{0i}\big].
+\end{aligned}
+\end{equation}
+For a retained set $E\subseteq\{0,\ldots,T\}$ containing both endpoints in their original order, put
+\begin{equation}\label{eq:loss}
+ D_E(k)=\max_{\substack{a,b\in E\\a\le b}}\left(1-\frac{X_b(k)}{X_a(k)}\right),\quad
+ M_E=\min_{k\in\mathcal K}D_E(k),\quad
+ \mathcal W_E=\{k:D_E(k)=M_E\}.
+\end{equation}
+We suppress subscripts for the full table. Self-comparisons ensure nonnegative drawdowns. Deletion removes comparisons, so $D_E(k)\le D(k)$. We call $E$ faithful if $M_E=M$ and $\mathcal W_E=\mathcal W$. Minimize $|E|-2$ for each table and take the supremum over all finite positive tables. Denote this worst-case number of interior rows by $R_s(w)$. Keeping a peak and trough for each candidate gives an upper bound of $2K$, so this integer supremum is attained.
+
+A candidate is a particular cash substitution. All candidates use the same retained rows, and the first row fixes the amount of cash throughout. Each time counts once even when several candidates use it.
+
+\subsection{Geometric bounds and approximation ratios}
+
+The support consists of the stocks whose holdings change. For a fixed support each change runs from one lot up to the full holding, so the choices fill an integer box. How many points can we select so that each is strictly separated from the others by a linear functional of its own? This geometric question determines the leading term.
+
+For a support $J\subseteq[n]$, let $H_J$ be the maximum size of a subset of $\prod_{i\in J}\{1,\ldots,w_i\}$ in convex position, meaning that each selected point is a vertex of their convex hull. Let $V_J=\prod_{i\in J}\min(2,w_i)$ count distinct corners and let $\delta_J=\mathbf 1_{\{\exists i\in J:\,w_i\ge3\}}$. Set $H_\varnothing=V_\varnothing=1$.
+
+\begin{theorem}[Worst-case number of interior rows]\label{thm:geo}
+For every $1\le s<n$ and every positive integer vector $w$,
+\begin{equation}\label{eq:geo}
+ 2\sum_{|J|=s}(H_J+\delta_J)\ \le\ R_s(w)
+ \le\ 2\sum_{|J|\le s}(H_J+V_J).
+\end{equation}
+The ratio of the bounds is at most $2^{s+1}$.
+\end{theorem}
+
+\begin{corollary}[Scale of holdings]\label{cor:scale}
+For $s=2$, put $d_{ij}=\min\{w_i,w_j,(w_iw_j)^{1/3}\}$ and $S=\sum_{i<j}d_{ij}$. Then $S/8\le R_2(w)\le32S$. Fix $s\ge2$ and write $\mathbf B=(B,\ldots,B)$. As $B\to\infty$, uniformly in $n\ge s+1$,
+\begin{equation}\label{eq:asympt}
+ R_s(\mathbf B)=\Theta_s\!\left(\binom ns B^{s(s-1)/(s+1)}\right),\qquad
+ R_2(\mathbf B)\sim\frac{24}{(2\pi)^{2/3}}\binom n2 B^{2/3}.
+\end{equation}
+\end{corollary}
+
+\begin{theorem}[Pair selection under a row cost]\label{thm:greedy}
+At each step exhaust all free comparisons among retained rows, then stop if all requirements are met. Otherwise, among pairs with positive direct gain, select one maximizing either its direct additional coverage or this coverage divided by the number of new interior rows. Over tables with at most $K$ candidates and a positive optimal interior row count, both rules have worst-case approximation ratio $\Theta(\sqrt K)$. A single family of positive integer quote tables gives both lower bounds, with every candidate tied in drawdown.
+\end{theorem}
+
+For example, with two changes allowed and $B$ lots per stock, each pair of stocks offers $B^2$ positive combinations of changes. Yet even in the worst case the required row count per stock pair, on average, has order $B^{2/3}$. The upper bound in \eqref{eq:geo} holds for arbitrary positive quotes. The lower construction allows arbitrary finite table lengths and sufficiently large integer quotes. We compare static valuations on a common basis, without modeling execution, slippage or fees.
+
+\section{Integer Helly argument and separation in convex position}\label{sec:upper}
+
+By positivity, the drawdown from a pair $(a,b)$ is compared with $M$ by the sign of the affine form
+\begin{equation}\label{eq:affine}
+ L_{ab}(k)=(1-M)X_a(k)-X_b(k).
+\end{equation}
+More precisely, $L_{ab}(k)\ge0$ means the fall is at least $M$, with strict positivity for a fall above $M$. Partition $\mathcal K$ into disjoint positive integer boxes by the positive coordinates $J$, setting the remaining coordinates to zero. Fix one box. We look for inclusion-minimal families that rule out values below the threshold and new ties, respectively. These two tasks require different strictness.
+
+\begin{proof}[Upper bound in Theorem \ref{thm:geo}]
+\textbf{Protecting the value.} If $M=0$, no extra row is needed. Otherwise the family $L_{ab}<0$ has no integer solution in the box. We use the parity argument for Doignon's integer Helly theorem \cite{doignon,aliev}. Take an inclusion-minimal infeasible subfamily $f_j(x)<b_j$. In turn increase each $b_j$ to the minimum of $f_j$ over the box integers satisfying all other current strict inequalities. Such points exist because the original subfamily becomes feasible upon deleting this inequality and the other bounds only increase. Infeasibility ensures the new bound is at least the old one. With strict inequality the system remains infeasible. A minimizing point gives equality in its own inequality and satisfies all others strictly, a property preserved by subsequent relaxations.
+
+Each retained inequality has a witness. Distinct inequalities have distinct witnesses, since otherwise one inequality would be both tight and strict at the same point. A coordinate fixed at 1 has only one parity, and every other coordinate has two. There are at most $V_J$ parity vectors. More witnesses would give two of the same parity, whose midpoint is an integer point of the box. Every inequality holds weakly at both ends and strictly at one or both. The midpoint satisfies all inequalities strictly, a contradiction. Returning to the original inequalities before relaxation, the corresponding at most $V_J$ pairs force every drawdown in the box to reach $M$.
+
+\textbf{Excluding new ties.} The integer solutions of the full family $L_{ab}\le0$ in the box are precisely the global minimizers in $\mathcal W$ that belong to this box. There may be none. Choose an inclusion-minimal subfamily preserving this solution set. Removing any retained inequality creates a new integer solution. Choose one such solution per inequality. It strictly violates that inequality while satisfying all others. Each inequality thus strictly separates its witness from the other witnesses. If that point were a convex combination of the others, affinity would force it to satisfy the inequality too. Hence the witnesses are in convex position, and at most $H_J$ pairs suffice.
+
+Take the union of the endpoints from both steps in every box. Each pair costs at most two rows. The first step puts every drawdown at or above $M$. Deletion cannot increase the original minimizers' drawdowns, so they equal $M$. The second step leaves each original nonwinner a fall strictly exceeding $M$. Endpoints chosen for different candidates may create cross-comparisons, but these too come from the full table and preserve the conclusions. Summing over boxes proves the upper bound.
+\end{proof}
+
+\section{Realizing affine constraints in a single quote table}
+
+The upper bound permits candidates to share observations. For the lower bound we must instead force particular pairs to be indispensable. We place each target inequality in a block of two rows, keeping every quote in one block above all quotes in the previous block. Once either observation in a block is lost, comparisons with other blocks cannot replace its fall.
+
+\begin{proposition}[Block realization]\label{prop:realize}
+Let $L_j(k)=c_j+a_j\cdot k$ be $N$ rational affine functions with $L_j(w)<0$. There is a positive integer table and a common threshold $\tau>0$ in which each function is realized by a dedicated pair of interior rows. The sign of $L_j(k)$ compares its drawdown with $\tau$. Cross-block pairs produce no positive drawdown.
+\end{proposition}
+\begin{proof}
+Our construction makes the comparison a positive multiple of $L_j$ on the entire holding space. The all-cash point $w$ lies outside $\mathcal K$, but its value is constant, so the comparison there is strictly negative at a positive threshold. This construction therefore requires $L_j(w)<0$. Matching signs on feasible candidates alone is less restrictive. For $w=(1,1)$ and $s=1$, the functions $k_1-1/2$ and $k_1-k_2-1/2$ agree in sign on the three feasible candidates and disagree at the all-cash point. Set
+\[
+ W=\sum_i w_i,\qquad P=20(N+2),\qquad
+ U=\max\left\{1,\max_{j,i}\frac{|a_{ji}|}{-L_j(w)}\right\},\qquad
+ \tau=\frac{1}{4WPU}.
+\]
+Take all components of the first and last rows to be $P$ and $P+N+1$, respectively. Insert the following rows in block $j$ in the indicated order,
+\begin{equation}\label{eq:quotes}
+ p^-_{ji}=P+j,\qquad
+ p^+_{ji}=P+(1-\tau)j+\tau WP\,\frac{a_{ji}}{-L_j(w)} .
+\end{equation}
+Since $\tau j<1/4$ and the last term has magnitude at most $1/4$, prices strictly increase between blocks in every column. Substitution in \eqref{eq:table} before clearing denominators gives
+\[
+ (1-\tau)X^-_j(k)-X^+_j(k)=\frac{\tau WP}{-L_j(w)}L_j(k).
+\]
+The multiplier is positive, preserving all three signs. Every candidate retains at least one stock, so its cash value stays fixed and its stock value strictly increases across blocks. Clearing all denominators by a common factor preserves every drawdown. Removing either row of a block destroys its comparison.
+\end{proof}
+
+\begin{proposition}[Supports of size $s$]\label{prop:lower}
+A single quote table forces $2(H_J+\delta_J)$ interior rows for each $|J|=s$, with disjoint requirements for distinct $J$.
+\end{proposition}
+\begin{proof}
+Choose a set $P_J$ of $H_J$ points in convex position in the positive integer box. Designate a reference candidate $v_0$. If $H_J>V_J$, two vertices have identical parities. Use their midpoint as $v_0$, an integer nonvertex. If $H_J=V_J$ and $\delta_J=1$, use all corners for $P_J$. Along an edge with $w_i\ge3$, take $v_0$ to have coordinate 2 at $i$ and 1 elsewhere. If $\delta_J=0$, every integer point is a corner. Choose any one as $v_0$.
+
+For each $v\in P_J\setminus\{v_0\}$ strict separation gives a linear function $g_v$ uniquely maximized at $v$ on $P_J\cup\{v_0\}$. Finitely many strict comparisons permit rational coefficients. Choose a rational $\epsilon_v>0$ smaller than the gap to every other value and set
+\[
+ f_v(x)=g_v(x)-g_v(v)+\epsilon_v,\qquad
+ C_v=1+\max\left\{0,\max_{0\le x_i\le w_i,\ i\in J} f_v(x)\right\}.
+\]
+The inner maximum is attained at a corner. Use one reference form and a family of exclusion forms for each support,
+\begin{equation}\label{eq:sep}
+ L_{J,0}(k)=-\sum_{\ell\notin J}k_\ell,\qquad
+ L_{J,v}(k)=f_v(k_J)-C_v\sum_{\ell\notin J}k_\ell .
+\end{equation}
+All these forms are strictly negative whenever at least one lot outside $J$ is credited to cash. Since $s<n$, the all-cash point satisfies this condition. Proposition \ref{prop:realize} realizes all the forms at once.
+
+Each candidate has support contained in some set of size $s$ and gives zero in the corresponding reference form. Thus the minimum drawdown is at least $\tau$. Extend $v_0$ by zeros. Its support is exactly $J$, so only its own reference form vanishes and all others are strictly negative. The minimum is therefore $\tau$, and deleting either row of its reference block lowers the minimum.
+
+Extend $v\ne v_0$ by zeros as well. It is positive only on its own exclusion form and zero on the reference form. Removing either row of its exclusive block reduces its drawdown to at most $\tau$. After any further deletions, if the minimum still equals $\tau$, this candidate is a new minimizer. If its drawdown drops lower, the minimum has changed. Thus each exclusion block is also indispensable. Each group forces $1+(H_J-1+\delta_J)=H_J+\delta_J$ blocks of two rows. A singleton box requires only the reference block.
+\end{proof}
+
+This proves the lower bound in Theorem \ref{thm:geo}. Corners are in convex position, so $V_J\le H_J$. If $J\subseteq I$, adjoining fixed positive coordinates gives $H_J\le H_I$. Assign each support of size at most $s$ to a superset of size $s$. Each superset receives at most $2^s$ subsets. The upper bound is thus at most $4\cdot2^s\sum_{|J|=s}H_J$, within a factor $2^{s+1}$ of the lower bound.
+
+\section{From convex position to the scale of holdings}
+
+Equation \eqref{eq:geo} reduces row deletion to counting vertices in integer boxes. Unequal holdings can produce a long, narrow rectangle in which the shorter side imposes a separate restriction. With equal holdings, candidates changing exactly $s$ stocks give the main term. Smaller supports enter only the error term.
+
+\begin{proposition}[Two columns with unequal holdings]\label{prop:two}
+In the notation of Corollary \ref{cor:scale}, $S/8\le R_2(w)\le32S$.
+\end{proposition}
+\begin{proof}
+For the upper bound use the closed box $[0,u]\times[0,v]$ including zeros for each pair of coordinates, where $u=w_i\le v=w_j$ after relabeling. Smaller supports may be covered repeatedly and need no separate charge. Traverse the convex hull of at least three lattice points in convex position. At most four edges are axis-parallel, and the remaining $m$ directed integer edge vectors are distinct. Total absolute changes in the two coordinates are at most $2u,2v$, respectively, so $m\le2\min(u,v)$. If $m>0$, at least half of these edges satisfy both
+\[
+ |dx|\le 8u/m,\qquad |dy|\le8v/m,
+\]
+since each condition excludes at most one quarter. At most $4(8u/m)(8v/m)$ integer vectors with both coordinates nonzero satisfy them, giving $m^3\le512uv$. The vertex count is at most $4+8d_{ij}\le12d_{ij}$, which also covers sets of one or two points. Including up to four further pairs for the minimum as in Section \ref{sec:upper} costs at most $2(4+12d_{ij})\le32d_{ij}$ rows per box.
+
+For the lower bound return to the positive integer box. Put $t=\min\{u,(uv)^{1/3}\}$, $a=\lfloor u/t\rfloor$ and $b=\lfloor t^2/u\rfloor$. Since $\sqrt u\le t\le u$, rounding down yields
+\[
+ ab\ge t/4,\qquad a^2b\le u,\qquad ab^2\le v .
+\]
+Among $1\le p\le a,\ 1\le q\le b$, at most $ab\sum_{d\ge2}d^{-2}\le3ab/4$ vectors are nonprimitive, using the first term and an integral bound. Sort the at least $t/16$ primitive vectors by increasing slope and add them successively starting at the origin. Each endpoint belongs to the positive integer box. For the $h$th slope take a rational $\eta_h$ between it and its successor, or larger than the last slope at the final step. The linear function $\eta_h x-y$ increases through step $h$ and then decreases. Thus every endpoint is a vertex. Proposition \ref{prop:lower} forces at least $2(t/16)$ rows per group.
+\end{proof}
+
+\begin{proposition}[Asymptotics for equal holdings]\label{prop:equal}
+Let $H_j(B)$ be the largest size of a set in convex position in $\{1,\ldots,B\}^j$. For fixed $s\ge2$,
+\begin{equation}\label{eq:order}
+ R_s(\mathbf B)=2\binom ns H_s(B)
+ \left(1+O_s\!\left(B^{-1+2/(s(s+1))}\right)\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $\beta_j=j(j-1)/(j+1)$. Andrews's volume bound \cite{andrews} and the integer ball construction of Bárány and Larman \cite{ball}, as stated in Theorems 3.1 and 3.3 of \cite{survey}, give $H_j(B)=\Theta_j(B^{\beta_j})$. Indeed, a full-dimensional lattice polytope has volume at most $B^j$. Its vertex count is bounded by a dimension-dependent constant times the volume to the power $(j-1)/(j+1)$. In dimension $d<j$ choose $d$ coordinates whose projection is injective on the affine hull. It preserves integrality and vertices, so the lower-dimensional bound applies. Dimensions zero and one are immediate. Conversely, place a ball of radius $\lfloor(B-1)/2\rfloor$ centered at a lattice point inside the box. Its integer hull gives the required lower bound.
+
+For $j\le s$ we have $\binom nj/\binom ns\le\binom sj$. In \eqref{eq:geo}, smaller supports contribute $O_s(\binom ns B^{\beta_{s-1}})$ and all corner terms contribute $O_s(\binom ns)$. Now $\beta_s-\beta_{s-1}=1-2/(s(s+1))$ gives \eqref{eq:order} with constants independent of $n$.
+
+For the classical square-grid asymptotic see Acketa and Žunić \cite{acketa}, with earlier work also attributed to Thiele \cite{pournin}. To fix the side-length convention put $L=B-1$. The number and total length of directed primitive integer vectors of $\ell_1$ length at most $q$ are
+\[
+ N(q)=4\sum_{h\le q}\varphi(h)\sim\frac{12}{\pi^2}q^2,\qquad
+ P(q)=4\sum_{h\le q}h\varphi(h)\sim\frac{8}{\pi^2}q^3.
+\]
+Here $\varphi$ is Euler's totient function. The first estimate follows from $2\sum_{h\le q}\varphi(h)-1=\sum_{d\le q}\mu(d)\lfloor q/d\rfloor^2$ and $\sum_{d\ge1}\mu(d)/d^2=6/\pi^2$, with $\mu$ the Möbius function. Partial summation gives the second. Let $q$ be the largest integer with $P(q)\le4L$. Adding these vectors in polar order gives a closed convex polygon with both widths equal to $P(q)/4$ by symmetry. Conversely, a convex lattice polygon in the square has distinct directed edge directions and perimeter at most $4L$ in this norm. Having $N(q+1)$ edges would require perimeter at least $P(q+1)$. Hence
+\[
+ N(q)\le H_2(B)<N(q+1),\qquad
+ H_2(B)\sim\frac{12}{(2\pi)^{2/3}}(B-1)^{2/3}.
+\]
+Substitution in \eqref{eq:order} proves Corollary \ref{cor:scale}.
+\end{proof}
+
+\section{Row approximation ratios for greedy pair selection}\label{sec:greedy}
+
+Each original minimizer needs a retained pair with decline $\ge M$, while each other candidate needs a pair with decline $>M$. For value preservation alone all requirements are weak. When $M=0$ every weak requirement holds automatically. A pair $(a,b)$ covers the candidates whose requirements it satisfies. Start with the fixed endpoints and mark all satisfied requirements. If any requirements remain, only pairs with positive direct gain are scored. Each adds one or two interior rows, so the denominator is positive. Ordinary greedy selects a pair directly covering the most remaining candidates. Weighted greedy divides that count by the number of new interior rows. Both rules credit all free comparisons between retained rows after each selection.
+
+If pairs are charged separately and only direct coverage is credited, the usual set cover greedy algorithm guarantees a factor $1+\log K$ \cite{chvatal}. Charging rows instead gives set cover with pairs \cite{hs}. Lemma 3 of Hassin and Segev already gives a square-root lower example in general set systems. Their rule credits all new comparisons induced by adding one or two objects. We first analyze direct pair selection under a row cost and then realize a common adverse instance for all three rules in a single table.
+
+\begin{proposition}[Upper bound]\label{prop:upgreedy}
+If $R$ is the minimum number of interior rows needed for fidelity, each direct pair rule retains $R_g\le4\sqrt{2K}\,R$ interior rows.
+\end{proposition}
+\begin{proof}
+If $R=0$, the endpoints suffice. For $R\ge1$ the optimal solution with endpoints supplies at most $p=\binom{R+2}{2}-1=R(R+3)/2\le2R^2$ useful pairs. We subtract one because the comparison of the fixed endpoints was already free. With $t$ candidates still uncovered, these optimal pairs cover them all. One pair covers at least $\max(1,t/p)$ of them and costs at most two rows. The ordinary rule does at least as well in direct coverage, and the weighted rule does at least as well in direct coverage per new row. Either way the average charge per newly covered candidate is at most $2\min(1,p/t)$, and free cross-comparisons can only reduce it. For a step covering several candidates we may decrease the remaining count one at a time, only increasing the bound. Hence
+\[
+ R_g\le2\sum_{t=1}^K\min(1,p/t)
+ \le 2\sqrt p\sum_{t=1}^K t^{-1/2}
+ \le4\sqrt{2K}\,R. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[A common lower example]\label{prop:bad}
+For any even $m\ge4$, let $n=2m$ with one lot per stock and $s=2$, so $K=1+2m+\binom{2m}{2}$. There is a positive integer quote table on which all candidates tie. Excluding the two mandatory endpoints, the optimum uses $2m+4$ rows and ordinary, weighted and all-new-comparisons greedy each use $m^2+4$ rows under any tie-breaking rule.
+\end{proposition}
+\begin{proof}
+Partition the columns into equal groups $A,B$. All forms below are nonpositive on candidates and strictly negative at the all-cash point. Zero means coverage. Two reference blocks with forms $-\sum_{i\in A}k_i$ and $-\sum_{i\in B}k_i$ together cover all candidates not crossing the groups. There are also $m$ shared peaks and $m$ shared troughs. Each pair $p\in A,q\in B$ produces
+\[
+ -2+2k_p+2k_q-\sum_i k_i,
+\]
+covering precisely the cross-group candidate $(p,q)$. Partition $B$ into disjoint doubletons $\{q,q'\}$. For each $p\in A$ and each doubleton create an independent block with form
+\[
+ 2k_p+k_q+k_{q'}-3-\sum_{i\notin\{p,q,q'\}}k_i,
+\]
+covering exactly the two candidates $(p,q)$ and $(p,q')$.
+
+Take $N=3+m^2/2$, $P=20(N+2)$, $\tau=1/(4nP)$ and $\rho=\tau nP/(n-2)$. Realize the two reference blocks and blocks 4 through $N$ by \eqref{eq:quotes}. They can use this common threshold since $|a_{ji}|\le-L_j(w)$ for these forms. In block three place all peaks before all troughs. With $\mathbf1$ the all-ones vector and $e_i$ a unit vector, set
+\[
+ P_p=(P+3)\mathbf1-\frac{2\rho}{1-\tau}e_p,\qquad
+ Q_q=(P+3(1-\tau)-\rho)\mathbf1+2\rho e_q .
+\]
+Write $X(p;k)$ for the value at a quote row $p$. Substituting the remaining position $\mathbf1-k$ and the initial-price cash gives
+\[
+ (1-\tau)X(P_p;k)-X(Q_q;k)
+ =\rho\left(-2+2k_p+2k_q-\sum_i k_i\right).
+\]
+Two peaks or two troughs differ in value by at most $2\rho/(1-\tau)<1/4$, while the threshold requires a loss of at least $\tau nP=1/4$. Every price is within half a unit of its block center and strictly increases across blocks. Clearing denominators preserves drawdown $\tau$ for every candidate, with no further useful comparisons.
+
+Each reference block has exclusive noncrossing candidates. Even after the other is selected it still covers more than two new candidates, so all three rules select both reference blocks first. Each independent block then covers two new candidates, whereas a shared pair covers one. Inductively, the retained rows come only from complete independent and reference blocks and cannot form useful new comparisons with unselected rows. Adding two rows can help only through their mutual comparison. Every tie-breaking rule therefore selects all $m^2/2$ independent blocks, retaining $m^2+4$ interior rows.
+
+If $x$ shared peaks are selected and the selected troughs contain $y$ complete doubletons, at most $xy$ independent blocks can be omitted. Both reference blocks are necessary, so the interior row count is at least
+\[
+ 4+x+2y+m^2-2xy\ \ge\ 4+2m .
+\]
+For $y=0$ the bound is immediate. For $y\ge1$ the coefficient of $x$ in the row count is $1-2y<0$, so take $x=m$ and then $y=m/2$ to minimize it. Both reference blocks and all shared peaks and troughs attain the bound. The ratio is therefore $\Omega(m)=\Omega(\sqrt K)$. Candidate counts for successive even values of $m$ have ratio tending to one. For every sufficiently large cap on the number of candidates we can thus choose an instance with count of the same order as the cap. Proposition \ref{prop:upgreedy} completes Theorem \ref{thm:greedy}.
+\end{proof}
+
+\section{Numerical comparisons and scope}
+
+\subsection{Constructions and short tables}
+
+Integer and rational calculations checked the convex chains in all 3,240 rectangles with $1\le u\le v\le80$. Across 10 constructed tables with $s=2,3,4$, we enumerated 5,844 candidates and deleted 652 dedicated rows individually to test their witnesses. Corners, chains and sphere points supplied the test sets, which need not attain the maximum for each box. For $m=4,6,8,12$, the greedy and optimal interior row counts in Proposition \ref{prop:bad} were $20/12,40/16,68/20,148/28$, respectively. All four cases checked every candidate and pair. The first two additionally enumerated every shared-row subset. The last two used the counting proof for optimality.
+
+Using seed 2612262 we generated 240 more tables with 3 to 5 columns, 4 to 10 rows, 1 to 3 lots per stock and at most two changes. Table entries were first drawn independently and uniformly from the integers 993 to 1007. For zero-based indices divisible by 10 each column was sorted in ascending order. At other indices divisible by 7 the final row was set equal to the first. Enumerating all subsequences retaining both endpoints and recomputing \eqref{eq:loss} gave 38 tables with ties. To preserve the value and all ties, the exact optimum, ordinary greedy, weighted greedy and the union of one peak--trough pair per candidate used a total of 604, 643, 640 and 910 interior rows, respectively. The last three attained the optimum on 205, 206 and 84 tables.
+
+Across the 2703 support boxes in the same tables we also deleted redundant inequalities one by one as in Section \ref{sec:upper}. The two stages selected 2586 and 2657 comparisons, counting separately by box. For the first we relaxed each inequality and checked witness parities. For the second we checked strict separation and computed the maximum convex-position size independently by examining all subsets of each box of at most nine points. The union used 843 interior rows in total and preserved the value and all ties on every table. This construction controls worst-case size but need not yield a short subsequence on a given table.
+
+\subsection{Paired comparison of the full and reduced requirements}
+
+The historical sample uses archived BaoStock five-minute bars and TongdaXin daily records. It covers 80 designated dates in 16 quarterly windows from January 2023 through October 2026. We checked five-minute bars against daily data for time alignment, open, high, low, close, volume, turnover and the sample price bands, excluding invalid names and risk warnings. Of 1,600 stock-days, 838 passed. Removing four ex-distribution observations left 834. Each day used all 4 to 20 eligible stocks, valued separately on 48 synchronous five-minute closing quotes from 09:35 to 15:00. The initial price is the first five-minute close.
+
+Only one stock could change. Unequal holdings were $w_i=\max\{2,\lfloor10000/p_{0i}\rfloor\}$ and the control used two lots per stock. The unchanged basket and all lot substitutions gave 12\,277 and 1\,748 candidates across days, respectively. Write $E_k$ for the set of valid time pairs for candidate $k$. Its requirement is met by retaining both endpoints of one pair in $E_k$. If $E_k\subseteq E_\ell$, meeting the former implies the latter. Reduction removes free requirements, merges identical pair sets and retains only inclusion-minimal sets.
+
+This reduction preserves every feasible row set. Choosing one pair per remaining set and adding the fixed endpoints to the union of their endpoints gives a feasible solution. Every feasible solution in turn contains such a union. Enumerating these choices and comparing union sizes therefore gives the exact optimum.
+
+Both greedy rules used three scoring systems, counting all candidates, merging only identical requirements, or retaining only minimal requirements. Ties were resolved by lexicographic order of the original time pairs. The peak union took the first maximizing pair found by a forward scan, retaining the earliest equal peak. Zero drawdown required no extra row. For full and minimal scoring we recomputed every candidate's drawdown from the original quotes. Candidate-level pair sets provided a separate check for all three scoring systems. Table \ref{tab:real} counts only interior rows.
+
+\begin{table}[htbp]
+\centering
+\caption{Total interior rows for two holdings and two targets on the same 80 days}\label{tab:real}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Full} & \multicolumn{2}{c}{Reduced} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Holdings & Target & Exact & Plain & Weighted & Plain & Weighted & Peaks \\
+\midrule
+Unequal & Value & 188 & 193 & 196 & 196 & 194 & 293 \\
+Unequal & Value and ties & 189 & 193 & 196 & 197 & 195 & 293 \\
+Two lots & Value & 187 & 200 & 205 & 198 & 195 & 291 \\
+Two lots & Value and ties & 187 & 200 & 205 & 198 & 195 & 291 \\
+\midrule
+Total & & 751 & 786 & 802 & 789 & 779 & 1168 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across these 320 instances ordinary and weighted greedy attained the optimum 285 and 275 times with all candidates, and 282 and 294 times after reduction. In total interior rows, ordinary greedy went from using 16 fewer to using 10 more. Reduction changed the selected row sets in 29 and 69 instances, respectively, including 17 and 57 changes in row count. Each unmet candidate contributes one vote to each of its valid pairs. Reducing the requirements changes these counts and may affect subsequent free coverage and the cost of adding rows.
+
+Separating the two reductions locates the reversal. Of 28\,050 candidate requirements across the four groups, 2218 required no extra rows. Merging identical pair sets removed 17\,465 more. At this point ordinary and weighted greedy used 789 and 801 rows, respectively, so ordinary greedy was still shorter. Removing another 7867 strict supersets left 500 requirements and totals of 789 and 779 rows. The ranking changed at this second step.
+
+In the second step the four changes in the ordinary greedy counts, in table order, were $+2,+2,-2,-2$ interior rows, summing to zero. Weighted greedy saved 22 rows in total. Table \ref{tab:paired} compares scoring with and without reduction on the same instances. With two lots per stock and all ties protected, reduction saved rows for weighted greedy on 13 days and cost extra rows on 5. Even with identical feasible row sets, reduction can increase or decrease the number of rows used by the same rule on different days.
+
+\begin{table}[htbp]
+\centering
+\caption{Daily row counts with full requirements compared with reduced ones}\label{tab:paired}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Ordinary greedy} & \multicolumn{3}{c}{Weighted greedy} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Holdings & Target & Fewer & Same & More & Fewer & Same & More \\
+\midrule
+Unequal & Value & 5 & 73 & 2 & 5 & 69 & 6 \\
+Unequal & Value and ties & 5 & 74 & 1 & 5 & 70 & 5 \\
+Two lots & Value & 0 & 78 & 2 & 5 & 62 & 13 \\
+Two lots & Value and ties & 0 & 78 & 2 & 5 & 62 & 13 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Fewer means that full scoring retained fewer rows than reduced scoring. Counts are in days.}
+\end{table}
+
+The four comparisons reuse the same dates and do not provide 320 independent market samples. The quotes serve only to compare row selections on common inputs. No trading account was simulated.
+
+\newpage
+\section{Conclusions and open questions}
+
+Preserving the optimum requires a fall reaching the original threshold for each candidate. Recovering the full set of minimizers additionally requires a fall strictly exceeding it for each original nonwinner. Separating these tasks gives two bounds on the number of comparisons, one from parity in integer boxes and one from points in convex position. With equal holdings, the leading term comes from candidates changing exactly $s$ stocks because strict separation for every such support can be realized on one quote table.
+
+Exact minimization permits the removal of duplicate and implied requirements. Coverage-based scores can change under the same reduction. The observed ranking reversal shows why reports of greedy performance should specify which requirements were counted. The square-root lower bounds come from a constructed family of quotes. They neither estimate errors on typical data nor exclude stronger guarantees for other algorithms.
+
+For unequal holdings the general bounds leave the exact worst row count open for individual holding vectors. It is also unclear how large a lower bound the block construction can retain under further restrictions on price ranges, available price levels or table length. The historical comparison allowed only one stock to change. The savings from cross-comparisons when several stocks can change remain an empirical question.
+
+\section*{Data and computation}
+The supplement contains the constructions, random short tables and anonymized candidate-level pair incidences with multiplicity. These incidences reproduce all row-selection results in Tables \ref{tab:real} and \ref{tab:paired}. The original intraday and daily archive is not distributed. Verifying the price screen and reconstructing incidences from quotes require that archive.
+
+\section*{AI assistance}
+Carbon assisted with the structure and exposition. OpenAI Codex contributed to mathematical derivations, proof and reference checks, implementation and execution of the computations, bilingual drafting and typesetting.
+
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{bayat} M. Bayat, F. Hooshmand and S. A. MirHassani.
+\href{https://doi.org/10.1111/itor.13588}{Drawdown minimization in asset portfolio selection: MINLP models and efficient cross-entropy algorithm}.
+\emph{International Transactions in Operational Research} \textbf{33} (2026), 1806--1830.
+
+\bibitem{hs} R. Hassin and D. Segev.
+\href{https://doi.org/10.1007/11590156_13}{The set cover with pairs problem}.
+In \emph{FSTTCS 2005}, Lecture Notes in Computer Science \textbf{3821}, Springer (2005), 164--176.
+
+\bibitem{doignon} J.-P. Doignon.
+\href{https://doi.org/10.1007/BF01949705}{Convexity in crystallographic lattices}.
+\emph{Journal of Geometry} \textbf{3} (1973), 71--85.
+
+\bibitem{aliev} I. Aliev, R. Bassett, J. A. De Loera and Q. Louveaux.
+\href{https://doi.org/10.1007/s00493-015-3266-9}{A quantitative Doignon--Bell--Scarf theorem}.
+\emph{Combinatorica} \textbf{37} (2017), 313--332.
+
+\bibitem{andrews} G. E. Andrews.
+\href{https://doi.org/10.1090/S0002-9947-1963-0143105-7}{A lower bound for the volume of strictly convex bodies with many boundary lattice points}.
+\emph{Transactions of the American Mathematical Society} \textbf{106} (1963), 270--279.
+
+\bibitem{ball} I. Bárány and D. G. Larman.
+\href{https://doi.org/10.1007/s002080050217}{The convex hull of the integer points in a large ball}.
+\emph{Mathematische Annalen} \textbf{312} (1998), 167--181.
+
+\bibitem{survey} I. Bárány.
+\href{https://www.renyi.hu/~barany/cikkek/psurveyAMS.pdf}{Extremal problems for convex lattice polytopes: a survey}.
+In \emph{Surveys on Discrete and Computational Geometry}, Contemporary Mathematics \textbf{453}, American Mathematical Society (2008), 87--103.
+
+\bibitem{acketa} D. M. Acketa and J. D. Žunić.
+\href{https://doi.org/10.1016/0097-3165(95)90058-6}{On the maximal number of edges of convex digital polygons included into an $m\times m$-grid}.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{69} (1995), 358--368.
+
+\bibitem{pournin} L. Pournin.
+\href{https://semflajolet.math.cnrs.fr/wp-content/uploads/2022/03/Pournin-slides-IHP.pdf}{Geometric and combinatorial questions on lattice polytopes}.
+Lecture slides, section on vertices, p.~5.
+
+\bibitem{chvatal} V. Chvátal.
+\href{https://doi.org/10.1287/moor.4.3.233}{A greedy heuristic for the set-covering problem}.
+\emph{Mathematics of Operations Research} \textbf{4} (1979), 233--235.
+\end{thebibliography}
+\end{document}

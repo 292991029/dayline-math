@@ -1,0 +1,153 @@
+\section{\pair{An extremum for a fixed outer sphere}%
+     {固定外球面时的极值}}\label{app:radial}
+\pair{A general benchmark is useful before imposing the mixture structure. Suppose all hyperplane projections of a law $\mu$ of covariance $\Sigma$ are $n$-CM. For singular $\Sigma$ a hyperplane containing the centred support already tests the full law. Otherwise}%
+     {在限定混合结构前，先给出一般基准。设协方差为 $\Sigma$ 的分布 $\mu$ 的所有超平面投影均为 $n$-CM。若 $\Sigma$ 奇异，取一个包含中心化支撑的超平面就能检验整体。否则}
+\begin{equation}\label{eq:benchmark}
+ V_d(\mu)\le \frac{n^2}{\operatorname{tr}(\Sigma^{-1})}
+              \le \frac{n^2\operatorname{tr}(\Sigma)}{d^2}.
+\end{equation}
+\pair{For each unit eigenvector $u_i$ in an orthonormal eigenbasis, lift a constant-sum coupling of the projection onto $u_i^\perp$. Then $S$ is parallel to $u_i$ and its variance in that direction is at most $n^2\lambda_i$ by the $L^2$ triangle inequality, where $\lambda_i$ is the corresponding eigenvalue. Mixing with probabilities proportional to $1/\lambda_i$ gives the first bound for all unit directions simultaneously. Cauchy--Schwarz gives the second.}%
+     {对标准正交特征基中的每个单位特征向量 $u_i$，提升 $u_i^\perp$ 上的常数和耦合。此时 $S$ 与 $u_i$ 平行，由 $L^2$ 三角不等式，沿该方向的方差至多为 $n^2\lambda_i$，其中 $\lambda_i$ 为相应特征值。取正比于 $1/\lambda_i$ 的混合概率，在所有单位方向上同时得到第一个界。第二个界来自 Cauchy--Schwarz 不等式。}
+
+\subsection{\pair{Extremising over inner radial distributions}%
+     {在内层径向分布上取极值}}
+\pair{In \eqref{eq:law} fix $v=e$ and the outer law uniform on the unit sphere. Allow $c\ge1$ and any rotationally invariant inner law on the closed unit ball, subject to complete mixability of every hyperplane projection. For a hyperplane $L$ put $T=\norm{P_L Z}$, $\nu=\Law(T)$ and}%
+     {在 \eqref{eq:law} 中固定 $v=e$，外层分布为单位球面均匀分布。允许改变 $c\ge1$ 以及闭单位球内任意旋转不变的内层分布，要求所有超平面投影完全可混合。对超平面 $L$ 记 $T=\norm{P_L Z}$，$\nu=\Law(T)$，并设}
+\begin{equation}\label{eq:score}
+ a=\E T,\quad b=\E T^2=\frac{d-1}{d},\qquad H(t)=1-\frac{2t}{a}+\frac{t^2}{b}.
+\end{equation}
+\pair{The beta law of $T^2$ has parameters $(d-1)/2,1/2$.}%
+     {$T^2$ 的 Beta 分布参数为 $(d-1)/2,1/2$。}
+
+\begin{thm}[\pair{Sharp radial bound}%
+     {最优径向上界}]\label{thm:sharp}
+\pair{There is a unique $\lambda_d>0$ solving}%
+     {存在唯一的 $\lambda_d>0$ 满足}
+\begin{equation}\label{eq:fixed}
+              \E\big[(H(T)-\lambda_d)_+\big]=\lambda_d .
+\end{equation}
+\pair{Within this class the maximum of $V_d$ is $2\lambda_d/d$. The maximising pair consisting of $c$ and the law of $Y$ is unique. Let $\rho\in(0,1)$ satisfy $H(\rho)=\lambda_d$. Then $c=1/\Prob(T<\rho)$ and the maximising $Y$ has Lebesgue density}%
+     {在该类中，$V_d$ 的最大值为 $2\lambda_d/d$，达到最大值的 $c$ 和 $Y$ 的分布唯一。令 $\rho\in(0,1)$ 满足 $H(\rho)=\lambda_d$。则 $c=1/\Prob(T<\rho)$，最优 $Y$ 的 Lebesgue 密度为}
+\begin{equation}\label{eq:lift}
+ f_\rho(y)=
+ \frac{c\,\Gamma(d/2)\sqrt{1-\rho^2}}
+ {\pi^{d/2+1}(1-\norm{y}^2)\sqrt{\rho^2-\norm{y}^2}}
+ \quad (\norm{y}<\rho)
+\end{equation}
+\pair{and zero density outside that open ball. Its projected law on each hyperplane is the projected sphere law conditioned to have radius below $\rho$.}%
+     {在该开球外密度为零。它在每个超平面上的投影分布等于球面投影在半径小于 $\rho$ 条件下的分布。}
+\end{thm}
+
+\begin{proof}
+\pair{Write $R=\norm Y$. The sphere radius is one, so for any second marginal dominated by $c\Law(Z)$ the squared cost per pair is at least $(1-R)^2$. Matching directions with a uniform sphere point attains this lower bound, using an independent direction at $R=0$. The resulting residual is isotropic. Comparing the maximum coordinate variance with the average, and using \eqref{eq:transport}, gives}%
+     {记 $R=\norm Y$。外球面半径为一，所以在第二边缘由 $c\Law(Z)$ 控制的任意方案下，每对的平方代价至少为 $(1-R)^2$。与均匀球面点作同方向匹配可达此下界，$R=0$ 时独立生成方向。由此得到各向同性残差。比较坐标方差的最大值与平均值，再用 \eqref{eq:transport} 得}
+\[
+             V_d=\frac{2}{d(1+c)}\E(1-R)^2 .
+\]
+\pair{With $R,T$ independent the projected radius of $Y$ has law $\Law(RT)$. Applying \eqref{eq:transport} on a hyperplane containing $e$ shows that $\Law(RT)\le c\nu$ is necessary. It is sufficient on every hyperplane by rotational invariance and the diagonal coupling.}%
+     {令 $R,T$ 独立，$Y$ 的投影半径分布为 $\Law(RT)$。在包含 $e$ 的超平面上应用 \eqref{eq:transport} 即知 $\Law(RT)\le c\nu$ 必要。由旋转不变性和对角耦合，该条件对所有超平面均充分。}
+
+\pair{Put $M=\Law(RT)/c$. Then $0\le M\le\nu$ and $\E[H(RT)\mid R]=(1-R)^2$. Hence}%
+     {令 $M=\Law(RT)/c$，则 $0\le M\le\nu$ 且 $\E[H(RT)\mid R]=(1-R)^2$。所以}
+\begin{equation}\label{eq:fraction}
+              \frac{d}{2}V_d=\frac{\int H\sd M}{1+M([0,1])}.
+\end{equation}
+\pair{The ratio can now be treated by the standard parametric form of fractional programming \cite{Dink}. The main issue is whether the optimal submeasure has a radial preimage.}%
+     {此比值可用分式规划的标准参数化方法处理 \cite{Dink}。主要问题在于最优子测度是否具有径向原像。}
+
+\pair{The left-hand side of \eqref{eq:fixed} is continuous nonincreasing in $\lambda_d$, positive at zero and zero for large arguments. Thus a unique positive root exists. For any submeasure $M\le\nu$,}%
+     {式 \eqref{eq:fixed} 左端关于 $\lambda_d$ 连续非增，在零处为正，当自变量充分大时为零，因此存在唯一正根。对任意子测度 $M\le\nu$，}
+\[
+       \int (H-\lambda_d)\sd M\le\int(H-\lambda_d)_+\sd\nu=\lambda_d.
+\]
+\pair{Equality forces $M$ to coincide with $\nu$ where $H>\lambda_d$ and to vanish where $H<\lambda_d$. Level sets have zero $\nu$-mass.}%
+     {取等迫使 $M$ 在 $H>\lambda_d$ 处与 $\nu$ 相同，在 $H<\lambda_d$ 处为零。各水平集的 $\nu$ 测度皆为零。}
+
+\pair{We show $H(1)<0$. Write $a_d=a$ and $s_d=2(d-1)/(2d-1)$. The beta integral gives $a_d=\Gamma(d/2)^2/(\Gamma((d-1)/2)\Gamma((d+1)/2))$ and}%
+     {下面证明 $H(1)<0$。记 $a_d=a$，$s_d=2(d-1)/(2d-1)$。由 Beta 积分得 $a_d=\Gamma(d/2)^2/(\Gamma((d-1)/2)\Gamma((d+1)/2))$，且}
+\[
+ \frac{a_{d+2}}{a_d}=\frac{d^2}{d^2-1}
+       >\frac{(d+1)(2d-1)}{(d-1)(2d+3)}=\frac{s_{d+2}}{s_d}.
+\]
+\pair{Since $b\le a_d\le1$, both $a_d$ and $s_d$ tend to one. The ratio $a_d/s_d$ increases strictly to one along each parity, so $a_d<s_d$, as required. Convexity now gives $H\le1$ and the root lies strictly between zero and one. Its strict superlevel set is $[0,\rho)$ for a unique $\rho\in(0,1)$. This proves the upper bound and identifies $M$ uniquely.}%
+     {由于 $b\le a_d\le1$，$a_d$ 和 $s_d$ 都趋于一。比值 $a_d/s_d$ 沿奇数与偶数子序列分别严格递增至一，所以 $a_d<s_d$，结论成立。由凸性 $H\le1$，根严格位于零和一之间。相应严格上水平集为 $[0,\rho)$，其中 $\rho\in(0,1)$ 唯一。这就证明了上界并唯一确定 $M$。}
+
+\pair{To lift the optimal submeasure, put $K_d=\Gamma(d/2)/\pi^{d/2}$. The beta density gives the projected sphere density $K_d(1-\norm x^2)^{-1/2}$ inside the unit ball of $L$. For \eqref{eq:lift} at projected radius $t<\rho$ integrate along the normal coordinate $s$. With $A=1-t^2$ and $B=\rho^2-t^2$ the integral is}%
+     {为提升最优子测度，令 $K_d=\Gamma(d/2)/\pi^{d/2}$。由 Beta 密度，在 $L$ 的开单位球内，球面投影密度为 $K_d(1-\norm x^2)^{-1/2}$。当投影半径 $t<\rho$ 时，沿法向坐标 $s$ 对 \eqref{eq:lift} 积分。令 $A=1-t^2$，$B=\rho^2-t^2$，所需积分为}
+\[
+ \int_{-\sqrt B}^{\sqrt B}\frac{ds}{(A-s^2)\sqrt{B-s^2}}
+ =\int_{-\pi/2}^{\pi/2}\frac{du}{A-B\sin^2 u}
+ =\frac{\pi}{\sqrt{A(A-B)}} .
+\]
+\pair{Use $s=\sqrt B\sin u$ and then the tangent substitution. The projection density is therefore $c K_d/\sqrt{1-t^2}$ for $t<\rho$ and zero for $t>\rho$. It integrates to one by the choice of $c$, so \eqref{eq:lift} is a probability density. This attains the bound. Rotational invariance and the unique projected radius law determine all line projections, hence the original law uniquely.}%
+     {这里先代入 $s=\sqrt B\sin u$ 再作正切代换。故当 $t<\rho$ 时投影密度为 $c K_d/\sqrt{1-t^2}$，当 $t>\rho$ 时为零。由 $c$ 的选取知其积分为一，故 \eqref{eq:lift} 为概率密度，且达到上界。旋转不变性与唯一的投影半径分布确定所有直线投影，从而唯一确定原分布。}
+\end{proof}
+
+\subsection{\pair{Dependence on the dimension}%
+     {维数的影响}}
+\pair{The sharp value in Theorem~\ref{thm:sharp} has order $d^{-3}$. For comparison, keeping the uniform ball forces $c\ge d$, so the largest value in that smaller family is $4/[d(d+1)^2(d+2)]$, of order $d^{-4}$.}%
+     {定理~\ref{thm:sharp} 的最优值为 $d^{-3}$ 阶。作为比较，若保持内层均匀球不变，必须有 $c\ge d$，故在该较小分布族中的最大值为 $4/[d(d+1)^2(d+2)]$，即 $d^{-4}$ 阶。}
+
+\begin{cor}\label{cor:limit}
+\pair{For $X\sim\chi_1^2$, put $J(x)=(x^2-2x-1)/4$ and let $\Lambda$ be the unique positive solution of $\E[(J(X)-\Lambda)_+]=\Lambda$. Then}%
+     {对 $X\sim\chi_1^2$，令 $J(x)=(x^2-2x-1)/4$，以 $\Lambda$ 表示 $\E[(J(X)-\Lambda)_+]=\Lambda$ 的唯一正解。则}
+\[
+ d^3\max V_d=2d^2\lambda_d\ \longrightarrow\ 2\Lambda .
+\]
+\pair{Here the maximum is over the class of Theorem~\ref{thm:sharp}.}%
+     {这里的最大值取遍定理~\ref{thm:sharp} 中的分布族。}
+\end{cor}
+\begin{proof}
+\pair{Set $X_d=d(1-T^2)$. The Gaussian representation gives $X_d\Rightarrow X$. From the beta moments,}%
+     {令 $X_d=d(1-T^2)$。由高斯表示得 $X_d\Rightarrow X$。由 Beta 矩，}
+\[
+ \E X_d=1,\quad \E X_d^2=\frac{3d}{d+2},\qquad
+ \E X_d^3=\frac{15d^2}{(d+2)(d+4)} .
+\]
+\pair{Expanding $\sqrt{1-u}$ to second order, with remainder bounded by a constant times $u^3$ on $[0,1]$, yields}%
+     {对 $\sqrt{1-u}$ 展开至二阶，余项在 $[0,1]$ 上由 $u^3$ 的常数倍控制，得到}
+\[
+ a=1-\frac{1}{2d}-\frac{3}{8d^2}+O(d^{-3}).
+\]
+\pair{Together with $b=1-1/d$, this gives $d^2 H(1)\to-1/4$ and $d H'(1)\to1$. Since $H$ is quadratic, $d^2 H(\sqrt{1-x/d})\to J(x)$ locally uniformly in $x\ge0$. Its absolute value on $[0,d]$ is bounded by a constant times $1+x^2$, using $1-\sqrt{1-x/d}\le x/d$. The third-moment bound therefore implies uniform integrability. For each real $z$,}%
+     {结合 $b=1-1/d$，可得 $d^2 H(1)\to-1/4$ 及 $d H'(1)\to1$。因 $H$ 为二次多项式，故 $d^2 H(\sqrt{1-x/d})\to J(x)$ 在 $x\ge0$ 上局部一致成立。由 $1-\sqrt{1-x/d}\le x/d$，其绝对值在 $[0,d]$ 上不超过 $1+x^2$ 的常数倍。三阶矩界因而保证一致可积性。对每个实数 $z$，}
+\[
+ \E[(d^2 H(T)-z)_+]-z\ \longrightarrow\ \E[(J(X)-z)_+]-z.
+\]
+\pair{These functions are strictly decreasing with unique zeros. Evaluating just to either side of $\Lambda$ proves convergence of the zeros $d^2\lambda_d$.}%
+     {这些函数严格递减且有唯一零点。在 $\Lambda$ 的左右两侧分别取值即可证明零点 $d^2\lambda_d$ 收敛。}
+\end{proof}
+
+\pair{Rational interval calculation gives $0.571695693347\le 2\Lambda\le0.571695693348$. Table~\ref{tab:radial} compares the two classes. The supplied code encloses the truncated moments and checks all displayed roundings.}%
+     {有理区间计算给出 $0.571695693347\le 2\Lambda\le0.571695693348$。表~\ref{tab:radial} 比较两个分布族。随附代码对截断矩作区间包围，并核验所有列示的舍入值。}
+
+\begin{table}[tb]
+\caption{\pair{Maximum variance compatible with complete mixability of every hyperplane projection for the fixed locations and outer sphere of \eqref{eq:law}.}%
+     {固定 \eqref{eq:law} 中各位置和外球面时，在每个超平面投影均完全可混合的条件下所能达到的最大方差。}}\label{tab:radial}
+\centering\small
+\begin{tabular}{@{}rcrrr@{}}
+\toprule
+$d$ & $\rho$ & \pair{optimal $c$}{最优 $c$} & \pair{maximum $V_d$}{最大 $V_d$} & \pair{uniform ball at $c=d$}{$c=d$ 的均匀球}\\
+\midrule
+3 & 0.56490 & 5.71939 & 0.0267721 & 0.0166667\\
+5 & 0.73096 & 7.39258 & 0.0053292 & 0.0031746\\
+10 & 0.86313 & 8.84069 & 0.0006199 & 0.0002755\\
+20 & 0.93108 & 9.61975 & 0.0000745 & 0.0000206\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\pair{Why the normalisation matters}%
+     {归一化条件的作用}}
+\pair{For $n=d=c=3$ keep the probabilities $1/6,1/6,1/2,1/6$ of $\mu_c$ but use $6e+Y,-4e,2e+Z,0$. Denote the resulting vector by $X'$. The two row types from the introduction to this supplement, with their centres adjusted, now both have expected sum $4e$. The projection constructions still work. In full dimension assign $(1-\norm y)^2$ to each A offset and zero elsewhere. The reverse triangle inequality gives a lower bound on matched rows. On unmatched rows with $i\ge1$ entries of type A, $j$ of type B and $h$ of type C, the minimum of}%
+     {对 $n=d=c=3$，保持 $\mu_c$ 中的概率 $1/6,1/6,1/2,1/6$，但改用 $6e+Y,-4e,2e+Z,0$。记所得向量为 $X'$。本补充材料开头的两类行调整中心后，期望和均为 $4e$，投影构造仍然成立。全维时，给每个 A 的偏移量赋值 $(1-\norm y)^2$，其余赋零。反三角不等式给出匹配行的下界。对于包含 $i\ge1$ 个 A 项、$j$ 个 B 项和 $h$ 个 C 项的非匹配行，考虑}
+\[
+                  |6i-4j+2h-4|-i-h
+\]
+\pair{over the remaining counts equals $1,2,11$ for $i=1,2,3$ respectively, excluding $(1,1,1)$. Its square therefore covers the sum of the assignments. Radial matching gives equality and an isotropic residual, so $V_3(\Law(X'))=1/60$. The vector}%
+     {排除 $(1,1,1)$ 后，当 $i=1,2,3$ 时，对其余计数最小化的结果分别为 $1,2,11$。故其平方不小于赋值之和。径向匹配给出等号与各向同性残差，因而 $V_3(\Law(X'))=1/60$。现在考虑向量}
+\[
+                   2e+\frac{24}{17}(X'-4e/3)
+\]
+\pair{has mean $2e$ and maximal distance eight from its mean, as does the original $\mu_3$ in dimension three. Its $V_3$ is $48/1445$, strictly above the first maximum in Table~\ref{tab:radial}. It changes the locations, the outer radius and the covariance.}%
+     {它的均值为 $2e$，距均值的最大距离为八，与三维下原来的 $\mu_3$ 一致。此时 $V_3$ 为 $48/1445$，严格超过表~\ref{tab:radial} 中第一个最大值。这里分量位置、外球面半径与协方差均有变化。}

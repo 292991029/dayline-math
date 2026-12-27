@@ -1,0 +1,90 @@
+\subsection{\pair{A symmetric density with a unique mode}%
+     {具有唯一众数的中心对称密度}}\label{sec:star}
+\begin{proof}[\pair{Proof of Theorem~\ref{thm:star}}%
+     {定理~\ref{thm:star} 的证明}]
+\pair{We first separate the amounts of mass that can participate in zero-sum triples before and after projection. We then preserve the separation while arranging strict decrease on rays. Two closure facts will be used. On a fixed compact set the centred $3$-CM laws form a weakly closed convex set, by compactness of couplings and mixing with a common index. Consequently arbitrary mixtures of such laws remain $3$-CM, by approximation with finite mixtures. Independent sums also preserve the property.}%
+     {先比较投影前后可参与零和三元组的质量，再在保留差距的同时使密度沿射线严格递减。下面用到两个封闭性事实。在固定紧集上，均值为零的 $3$-CM 分布构成弱闭凸集，原因是耦合集紧，混合时又能共用同一个指标。用有限混合逼近便知，这些分布的任意混合仍为 $3$-CM。独立相加也保持该性质。}
+
+\pair{\emph{A mass criterion.} For a compactly supported law $F$ symmetric about zero let $M(F)$ be the greatest mass of a measure on $\{x_1+x_2+x_3=0\}$ whose three marginals are dominated by $F$. A maximiser exists by compactness and may be averaged over permutations and simultaneous negation, giving a common symmetric marginal. For $a\ge0$,}%
+     {\emph{质量判据。} 对紧支撑中心对称分布 $F$，记 $M(F)$ 为支撑在 $\{x_1+x_2+x_3=0\}$ 上且三个边缘测度均由 $F$ 控制的测度的最大质量。由紧性，最大值可达。对坐标置换和同时取负作平均，可令三个边缘测度相同且中心对称。若 $a\ge0$，则}
+\begin{equation}\label{eq:neutral}
+ M(F)+2a\ge1
+ \quad\Longrightarrow\quad
+ (F+a\delta_0)/(1+a)\ \text{\pair{is $3$-CM}{为 $3$-CM}} .
+\end{equation}
+\pair{For the proof, use the maximiser and put the remaining symmetric mass $1-M(F)$ into uniformly permuted triples $(X,-X,0)$. In units of one marginal, this consumes $(1-M(F))/2$ of the atom. Any surplus gives zero triples. If $F\{0\}=0$ the condition is also necessary, since triples involving a zero consume at most two nonzero entries per zero. This is the neutral-atom argument of \cite{IU}. After projection we only use sufficiency, allowing an atom to appear at zero.}%
+     {取上述最大化测度，将余下质量 $1-M(F)$ 的对称部分放进均匀置换的三元组 $(X,-X,0)$ 中。按单个边缘的质量计算，这需要消耗 $(1-M(F))/2$ 的零原子，剩余原子组成全零三元组。若 $F\{0\}=0$，此条件也是必要的，因为含零的三元组中每个零至多配两个非零项。这是文献 \cite{IU} 中的零原子论证。投影后只用充分性，故允许在零点产生原子。}
+
+\pair{\emph{A uniform gain on planes.} Let $F_0$ be the law of a fair sign times an independent radius with density $3t^2$ on $(0,1)$. Put $M_0=M(F_0)$. In a scalar zero-sum triple in $[-1,1]$ at least one absolute value is at most $1/2$, since the largest equals the sum of the other two. Thus $M_0\le 3F_0([-1/2,1/2])=3/8$. In a symmetrised maximiser write $g$ for the density of the absolute value of one marginal, a measure of mass $M_0$. Then $\int_{1/2}^1g(t)\sd t\le2M_0/3$.}%
+     {\emph{平面上的一致增益。} 设 $F_0$ 为等概率正负号乘以独立半径所得的分布，半径密度在 $(0,1)$ 上为 $3t^2$。令 $M_0=M(F_0)$。取值于 $[-1,1]$ 的标量零和三元组中，最大的绝对值是其余两个绝对值之和，故至少一个绝对值不超过 $1/2$。因此 $M_0\le 3F_0([-1/2,1/2])=3/8$。在对称化的最大化测度中，以 $g$ 表示一个边缘取绝对值后的密度，其总质量为 $M_0$。于是 $\int_{1/2}^1g(t)\sd t\le2M_0/3$。}
+
+\pair{Let $h(t)=3t^2-g(t)$ on $(0,1)$, zero elsewhere, and $D=[49/50,1]^3$. For $(a_1,a_2,a_3)\in D$, all $a_jt$ lie in $(1/2,1)$ when $25/49<t<1$. On this interval the pointwise minimum of the three rescaled unused densities is at least $3(49/50)^3t^2-\sum_j a_j g(a_jt)$. Integrating gives}%
+     {令 $h(t)=3t^2-g(t)$ 于 $(0,1)$ 上，其他地方取零。设 $D=[49/50,1]^3$。对 $(a_1,a_2,a_3)\in D$，当 $25/49<t<1$ 时，所有 $a_jt$ 都属于 $(1/2,1)$。在该区间上，三个经伸缩的剩余密度的逐点最小值至少为 $3(49/50)^3t^2-\sum_j a_j g(a_jt)$。积分得到}
+\begin{equation}\label{eq:overlap}
+ \int_0^\infty \min_{1\le j\le3} a_j h(a_j t)\sd t
+     \ge (49/50)^3-1/8-2M_0>1/16.
+\end{equation}
+
+\pair{Choose finitely many unit vectors $v_1,\ldots,v_N$ in $\R^3$, every three linearly independent, such that for every plane $L$ three distinct indices $i_j$ satisfy}%
+     {可以在 $\R^3$ 中选择有限个单位向量 $v_1,\ldots,v_N$，使任意三个线性无关，并使得对每个平面 $L$ 都存在三个不同的指标 $i_j$，满足}
+\[
+              \sum_{j=1}^3 a_j P_L v_{i_j}=0,\qquad (a_1,a_2,a_3)\in D .
+\]
+\pair{Start with a $1/2000$-net on the sphere and perturb by less than $1/2000$ into general position, avoiding previous lines and pairwise spans in turn. Approximate three unit vectors in $L$ forming a centred equilateral triangle by three net points. The first two projected columns differ in operator norm by at most $\sqrt2/1000$ from a matrix with least singular value $1/\sqrt2$. The inverse norm is therefore less than two. Solving with $a_3=1$ changes the first two coefficients from one by at most $6/1000$, since the sum of the three projected vectors has norm at most $3/1000$. Dividing by the largest coefficient puts the triple in $D$.}%
+     {先在球面上取一个 $1/2000$ 网，各点扰动小于 $1/2000$，依次避开已有直线和每对向量的张成平面，使之处于一般位置。在 $L$ 中取以原点为中心的单位正三角形，用三个网点逼近其顶点。前两个投影列组成的矩阵，与一个最小奇异值为 $1/\sqrt2$ 的矩阵之差的算子范数至多为 $\sqrt2/1000$，故其逆矩阵范数小于二。三个投影向量之和的范数至多为 $3/1000$，所以固定 $a_3=1$ 求解时，前两个系数与一之差至多为 $6/1000$。同除以最大系数就使三元组进入 $D$。}
+
+\pair{Let $F$ choose a direction $v_i$ uniformly and multiply it by an independent draw from $F_0$. A zero-sum triple of nonzero vectors must use just one line, since any three distinct lines are independent and two distinct lines cannot occur with one used only once. Restriction to each line therefore gives $M(F)=M_0$. In projection we retain these linewise triples. For the three selected lines add the triples $\pm t(a_1P_Lv_{i_1},a_2P_Lv_{i_2},a_3P_Lv_{i_3})$ with a fair common sign and a uniform permutation. Give $t$ the unnormalised density}%
+     {令 $F$ 先等概率选取一个方向 $v_i$，再乘以独立的 $F_0$ 样本。非零向量组成的零和三元组只能来自同一条直线。三条不同的直线线性无关，只用两条直线时又必有一条仅出现一次。逐线限制可得 $M(F)=M_0$。投影后先保留这些逐线三元组，再对选定的三条直线加入三元组 $\pm t(a_1P_Lv_{i_1},a_2P_Lv_{i_2},a_3P_Lv_{i_3})$，取共同的等概率正负号并作均匀置换。赋予 $t$ 的未归一化密度为}
+\[
+                        \frac{3}{N}\min_j a_j h(a_jt).
+\]
+\pair{Each selected line supplies one third of this extra marginal. Changing variables to $a_jt$ bounds its use by $h/N$, even if projected lines overlap. It follows that}%
+     {每条选中直线各承担新增边缘测度的三分之一。换元到 $a_jt$ 后，相应使用量由 $h/N$ 控制，即使投影直线重合也成立。因此}
+\[
+ M((P_L)\push F)\ge M_0+\Delta,\qquad \Delta=3/(16N)>0.
+\]
+\pair{Choosing $1-M_0-\Delta<2a<1-M_0$ gives a law $\nu=(F+a\delta_0)/(1+a)$ with the desired separation by \eqref{eq:neutral}.}%
+     {取 $1-M_0-\Delta<2a<1-M_0$，由 \eqref{eq:neutral} 知 $\nu=(F+a\delta_0)/(1+a)$ 具有所需的投影与整体之差。}
+
+\pair{Here the strict inequalities have opposite roles. Each projected law has enough mass at zero by the left inequality, uniformly in the plane. The full law fails the necessary condition by the right inequality because $F$ has no mass at zero. The argument needs no joint choice of the projected couplings.}%
+     {这里两个严格不等式的作用不同。左侧的不等式保证加入的原点质量对每个投影都足够，且对平面有一致的余量。右侧的不等式与 $F$ 在原点无质量这一事实说明，整体不满足必要条件。此处无需同时选取所有投影的耦合。}
+
+\pair{\emph{Smoothing and radial monotonicity.} Average $\nu$ under small rotations with a smooth density near the identity in $\mathrm{SO}(3)$ and independent positive dilations with a smooth density near one. For a rotation $O$ one has $P_LO=OP_{O^{-1}L}$. Thus each rotated and dilated law retains mixability on every plane. For a fixed plane the projected mixtures are centred on a common compact set, so the closure argument applies. The averaged law remains outside the closed set of centred $3$-CM laws if the neighbourhoods are small enough. Fix such an average. It has an atom at zero and, away from zero, an even density}%
+     {\emph{平滑与径向单调性。} 对 $\nu$ 施加随机旋转和独立的正伸缩后取平均，其中旋转在 $\mathrm{SO}(3)$ 的恒等元附近有光滑密度，伸缩因子在一附近有光滑密度。对旋转 $O$ 有 $P_LO=OP_{O^{-1}L}$，故旋转和伸缩后每个平面投影仍然可混合。固定任一平面，所得投影的中心均为零，支撑落在同一个紧集内，因而可用上述闭性论证。只要邻域足够小，平均分布仍在均值为零的 $3$-CM 分布的闭集之外。固定这样的平均分布。它在原点有一个原子，在原点之外有偶密度}
+\[
+ f(r\theta)=w(\theta)b(r),\quad r>0,\qquad
+ b(r)=\int_r^\infty s^{-3}k(s)\sd s ,
+\]
+\pair{where $k$ is the dilation density and $w\ge0$ is smooth on the sphere. The angular density is smooth by integrating over rotations fixing a direction. The factor $t^2$ in the radius density cancels the polar Jacobian, with constants absorbed into $w$. Thus $b$ is nonincreasing and constant near zero, and $\norm{D^2 f(x)}\le C/\norm x^2$ off the origin.}%
+     {这里 $k$ 是伸缩密度，$w\ge0$ 在球面上光滑。对固定某方向的旋转子群积分便知角密度光滑。半径密度中的 $t^2$ 恰好抵消极坐标雅可比因子，常数吸收到 $w$ 中。因此 $b$ 非增且在零附近为常数，原点之外有 $\norm{D^2 f(x)}\le C/\norm x^2$。}
+
+\pair{Convolve the whole law with an even, radially decreasing smooth probability kernel $\varphi_\epsilon$ obtained by scaling a fixed bump to radius $\epsilon$. The atom contributes a radial nonincreasing term. For $f_\epsilon=f*\varphi_\epsilon$, uniformly in $\theta$,}%
+     {将整个分布与径向递减的光滑偶概率核 $\varphi_\epsilon$ 卷积，后者由固定的光滑紧支撑函数缩放至半径 $\epsilon$ 得到。原子贡献径向非增项。令 $f_\epsilon=f*\varphi_\epsilon$，则关于 $\theta$ 一致地有}
+\begin{equation}\label{eq:derivative}
+ \partial_r f_\epsilon(r\theta)\le
+ \begin{cases}
+ C_1 r/\epsilon^2,&0<r\le 2\epsilon,\\
+ C_2\epsilon/r^2,&r>2\epsilon .
+ \end{cases}
+\end{equation}
+\pair{The first bound uses evenness and $\norm{D^2 f_\epsilon}_\infty\le\norm f_\infty\norm{D^2\varphi_\epsilon}_1$. For the second, compare the averaged gradient with $\nabla f(r\theta)$ using the Hessian bound on the averaging ball and $\partial_r f\le0$.}%
+     {第一项由偶性及 $\norm{D^2 f_\epsilon}_\infty\le\norm f_\infty\norm{D^2\varphi_\epsilon}_1$ 得到。第二项利用平均球上的二阶导数界，将平均后的梯度同 $\nabla f(r\theta)$ 比较，再用 $\partial_r f\le0$。}
+\pair{More explicitly, the gradient at zero vanishes and the convolution bound for the Hessian is $\norm f_\infty\epsilon^{-2}\norm{D^2\varphi}_1$. Integrating along the radius gives the factor $r$. For $r>2\epsilon$ the averaging ball stays at distance at least $r/2$ from the origin, so that the gradient changes by at most $4C\epsilon/r^2$. Neither constant depends on the direction.}%
+     {具体而言，原点处的梯度为零，卷积后二阶导数的上界为 $\norm f_\infty\epsilon^{-2}\norm{D^2\varphi}_1$。沿半径积分即得因子 $r$。当 $r>2\epsilon$ 时，取平均的球到原点的距离至少为 $r/2$，故梯度的变化量至多为 $4C\epsilon/r^2$。两个常数均与方向无关。}
+
+\pair{Fix $R$ containing all these supports in the open ball of radius $R$. Choose a smooth radial cutoff $\chi$, equal to one on $[0,R]$, nonincreasing and positive on $[0,2R)$, and zero on $[2R,\infty)$. Before normalising, add the radial density}%
+     {固定 $R$，使以上各支撑都包含于半径为 $R$ 的开球。取光滑径向截断函数 $\chi$，在 $[0,R]$ 上等于一，在 $[0,2R)$ 上非增且为正，在 $[2R,\infty)$ 上为零。归一化前加入径向密度}
+\[
+             u_\epsilon(r)=A\epsilon\chi(r)/(r^2+\epsilon^2).
+\]
+\pair{On $(0,R]$ the magnitude of its negative derivative is $2A\epsilon r/(r^2+\epsilon^2)^2$. It is at least $2Ar/(25\epsilon^3)$ in the first range of \eqref{eq:derivative} and at least $A\epsilon/r^3$ in the second. A fixed sufficiently large $A$ thus gives strict decrease everywhere inside the ball of radius $2R$. Its added mass is at most $8\pi AR\epsilon$.}%
+     {在 $(0,R]$ 上，负导数的绝对值为 $2A\epsilon r/(r^2+\epsilon^2)^2$。在 \eqref{eq:derivative} 的第一区间它至少为 $2Ar/(25\epsilon^3)$，在第二区间至少为 $A\epsilon/r^3$。固定充分大的 $A$ 即可在半径 $2R$ 的球内保证严格递减。新增质量至多为 $8\pi AR\epsilon$。}
+\pair{Indeed, for $0<\epsilon\le1$ one may fix $A>\max\{25C_1/2,RC_2\}$ before taking the limit. For the later Gaussian smoothing, an error of at most $\rho$ in the uniform Hessian norm gives a radial derivative error of at most $\rho r$ by evenness. Thus the same argument also controls radii tending to zero.}%
+     {事实上，对 $0<\epsilon\le1$，可在取极限之前固定 $A>\max\{25C_1/2,RC_2\}$。在随后的高斯平滑中，若二阶导数矩阵的一致误差不超过 $\rho$，则由偶性，径向导数误差至多为 $\rho r$。因此趋于零的半径也受同一估计控制。}
+
+\pair{Every spherically symmetric law in $\R^3$ is $3$-CM by applying a common uniform rotation and common random radius to an equilateral triple of unit vectors. Hence the convolution and the normalised mixture preserve all the projected couplings. The resulting smooth densities converge weakly to the fixed average as $\epsilon\downarrow0$. Closedness excludes full mixability for all sufficiently small $\epsilon$. This proves the compact case.}%
+     {在 $\R^3$ 中，对单位正三角形的三个顶点施加共同的均匀旋转和随机半径，即知每个球对称分布都是 $3$-CM。因此卷积与归一化混合均保持全部投影的常数和耦合。当 $\epsilon\downarrow0$ 时，所得光滑密度对应的分布弱收敛到先前固定的平均分布。由闭性，充分小的 $\epsilon$ 下整体仍不可混合。这就证明了紧支撑情形。}
+
+\pair{\emph{An analytic version.} Keep $A$ fixed as above, with strict slack in the derivative bounds, and then fix $\epsilon$ small enough to exclude full mixability. For the normalised smooth density $p$, these bounds give $\partial_r p(r\theta)\le-c_\epsilon r$ on $0<r\le R$ for some $c_\epsilon>0$. Convolve with an isotropic Gaussian of standard deviation $\sigma$. Uniform convergence of the Hessians as $\sigma\downarrow0$, together with vanishing gradients at zero by evenness, preserves strict decrease for $0<r\le R$. For $r>R$ the convolution of the part supported inside $R$ has strictly negative radial derivative, since $r-\theta^\top y>0$ on its support. The Gaussian convolution of $u_\epsilon$ is radially nonincreasing. To see this, integrate over its ball superlevel sets and slice each ball along $\theta$, observing that the Gaussian mass of a translated centred interval decreases with the displacement. The new density is positive and real analytic. Projected mixability persists, while full mixability remains impossible for small $\sigma$ by \eqref{eq:stability} applied to the three coordinate weights.}%
+     {\emph{解析版本。} 沿用前述固定的 $A$，使导数估计留有严格余量，再固定充分小的 $\epsilon$，使整体仍不可混合。于是存在 $c_\epsilon>0$，使归一化的光滑密度 $p$ 在 $0<r\le R$ 时满足 $\partial_r p(r\theta)\le-c_\epsilon r$。再与标准差为 $\sigma$ 的各向同性高斯分布卷积。由于 $\sigma\downarrow0$ 时二阶导数矩阵一致收敛，且偶性保证原点的梯度均为零，在 $0<r\le R$ 上严格递减性得以保持。对 $r>R$，支撑于半径 $R$ 内的部分经卷积后径向导数严格为负，因为支撑上有 $r-\theta^\top y>0$。$u_\epsilon$ 的高斯卷积沿半径非增。按其球形上水平集积分，再沿 $\theta$ 对每个球切片即可看出这一点，因为平移一个以零为中心的区间，所得高斯质量随平移距离递减。新密度处处为正且实解析。投影可混合性仍然保持，对三个坐标权重应用 \eqref{eq:stability} 则知，当 $\sigma$ 足够小时，整体仍不可混合。}
+\end{proof}
