@@ -1,0 +1,50 @@
+name: Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify SHA-256 manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' manifest; do
+            dir=$(dirname "$manifest")
+            echo "Checking $manifest"
+            (cd "$dir" && sha256sum -c SHA256SUMS.txt)
+            count=$((count + 1))
+          done < <(find papers technical-notes -name 'SHA256SUMS.txt' -print0 | sort -z)
+          echo "Verified $count SHA256SUMS manifests."
+      - name: Run fast Borda committee turnover checks
+        working-directory: papers/social-choice/borda-committee-turnover
+        run: |
+          python -B code/frontier.py --example 10 9 21 --votes 5
+          python -B code/frontier.py --example 10 9 21 --votes 6
+          python -B code/frontier.py --example 10 9 22 --votes 6
+          python -B code/overlap.py --example 10 9 21 6 9
+      - name: Run portfolio drawdown quick & bilingual checks
+        working-directory: papers/optimization/portfolio-drawdown
+        run: |
+          python -B -X utf8 复算/verify.py --quick
+          python -B -X utf8 复算/bilingual.py
+      - name: Run discrete call auction offline checks
+        working-directory: papers/market-microstructure/discrete-call-auction
+        run: python -B check.py
